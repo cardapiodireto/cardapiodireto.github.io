@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://cardapio-direto.cardapio-direto-servidor.workers.dev; frame-src 'self' https://cardapiodireto.github.io; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio Direto · cardápio digital com pedido no WhatsApp</title>
+<meta name="description" content="Cardápio digital com QR code e pedido direto no seu WhatsApp. Sem comissão, sem mensalidade. Monte em minutos e publique na hora, com pagamento único.">
+<meta property="og:title" content="Cardápio Direto · pedido direto no seu WhatsApp">
+<meta property="og:description" content="Sem comissão, sem mensalidade. Monte em minutos e publique na hora, com pagamento único.">
+<meta property="og:image" content="https://cardapiodireto.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d04'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1a1a1a;--sub:#5f5a54;--linha:#e8e2d9;--marca:#e85d04;--marca-esc:#c24d03;--zap:#1faa59;--suave:#f3ece2}
+@media (prefers-color-scheme:dark){:root{--bg:#141210;--card:#1e1b18;--ink:#f5f1ea;--sub:#b3aba0;--linha:#2f2a25;--suave:#24201c}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.c{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:14px 20px;border-radius:14px;font-size:15.5px;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:19px;height:19px}
+.b-zap{background:var(--zap);color:#fff}
+.b-zap:hover{background:#18924b}
+.b-sec{background:var(--card);border:1.5px solid var(--linha)}
+.b-sec:hover{border-color:var(--ink)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+nav .c{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
+.marca i{width:28px;height:28px;border-radius:8px;background:var(--marca);display:grid;place-items:center}
+.marca i svg{width:16px;height:16px}
+nav .btn{padding:9px 14px;font-size:14px}
+.hero{padding:44px 0 56px}
+.hero .c{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.selo{display:inline-block;font-size:13px;font-weight:600;background:var(--suave);border:1px solid var(--linha);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--marca)}
+.hero .lead{font-size:clamp(16px,2vw,19px);color:var(--sub);margin-top:18px;max-width:34ch}
+.preco{display:flex;align-items:baseline;gap:10px;margin-top:24px}
+.preco b{font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;letter-spacing:-.03em}
+.preco span{color:var(--sub);font-size:15px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.garantia{font-size:14px;color:var(--sub);margin-top:14px;display:flex;gap:6px;align-items:center}
+.garantia svg{width:17px;height:17px;color:var(--zap);flex:none}
+.celular{justify-self:center;width:min(330px,88vw);aspect-ratio:9/18.5;border-radius:44px;background:#111;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.1)}
+.celular iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.dica-cel{text-align:center;font-size:13px;color:var(--sub);margin-top:12px}
+section{padding:64px 0;border-top:1px solid var(--linha)}
+.tit{max-width:640px;margin-bottom:32px}
+.tit h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.tit p{color:var(--sub);font-size:17px;margin-top:10px}
+.zapdemo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.chat{background:#e5ddd5;border-radius:20px;padding:20px;max-width:380px}
+@media (prefers-color-scheme:dark){.chat{background:#0b141a}}
+.bolha{background:#fff;color:#111;border-radius:4px 14px 14px 14px;padding:10px 12px 18px;font-size:14px;line-height:1.45;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){.bolha{background:#202c33;color:#e9edef}}
+.bolha small{position:absolute;right:10px;bottom:4px;font-size:11px;color:#888}
+.lista-v{list-style:none;display:grid;gap:14px}
+.lista-v li{display:flex;gap:12px;font-size:16px}
+.lista-v svg{width:22px;height:22px;color:var(--zap);flex:none;margin-top:1px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.passo{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:24px}
+.passo .n{width:36px;height:36px;border-radius:10px;background:var(--marca);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.passo h3{font-size:20px;margin-bottom:6px}
+.passo p{color:var(--sub);font-size:15px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grade div{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px}
+.grade b{display:block;font-size:16px;margin-bottom:4px}
+.grade span{color:var(--sub);font-size:14.5px}
+.calc{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.calc label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=range]{width:100%;accent-color:var(--marca)}
+.calc .val{float:right;font-weight:700;color:var(--marca)}
+.result{background:var(--suave);border-radius:18px;padding:24px;text-align:center}
+.result p{color:var(--sub);font-size:15px}
+.result b{display:block;font-family:"Bricolage Grotesque";font-size:clamp(36px,5vw,50px);font-weight:800;letter-spacing:-.03em;color:var(--marca);margin:6px 0}
+.result small{color:var(--sub);font-size:13px}
+details{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--marca)}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);margin-top:10px;font-size:15px}
+.final{text-align:center;background:var(--ink);color:var(--bg);border-radius:28px;padding:48px 20px}
+.b-marca{background:var(--ink);color:#fff}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plano{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.plano.dest{border:2px solid var(--zap)}
+.plano .ic{font-size:28px}
+.plano b{font-size:18px}
+.plano span{color:var(--sub);font-size:14.5px;flex:1}
+.plano .v{font-family:"Bricolage Grotesque";font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.plano .v small{font-family:Inter;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:0}
+@media (max-width:860px){.planos{grid-template-columns:1fr}}
+.final h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;max-width:18ch;margin:0 auto}
+.final p{opacity:.75;margin:12px auto 24px;max-width:44ch}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:32px 16px 48px}
+@media (max-width:860px){.hero .c,.zapdemo,.calc{grid-template-columns:1fr}.passos,.grade{grid-template-columns:1fr}.hero{padding-top:28px}.celular{margin-top:8px}}
+@media (min-width:561px) and (max-width:860px){.grade{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><div class="c">
+  <a class="marca" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
+  <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a>
+</div></nav>
+
+<header class="hero"><div class="c">
+  <div>
+    <span class="selo">Para lanchonetes, pizzarias, açaí, bares e restaurantes</span>
+    <h1>Seu cardápio no celular do cliente. O pedido cai <em>pronto</em> no seu WhatsApp.</h1>
+    <p class="lead">Sem comissão de aplicativo e sem mensalidade. Você monta em poucos minutos e a nossa IA publica na hora.</p>
+    <div class="preco"><b>R$ 297</b><span>pagamento único</span></div>
+    <div class="ctas">
+      <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar o meu cardápio</a>
+      <a class="btn b-sec" href="https://cardapiodireto.github.io/demo-hamburgueria/" target="_blank" rel="noopener">Testar o exemplo</a>
+    </div>
+    <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Você vê tudo pronto antes de pagar.</p>
+  </div>
+  <div>
+    <div class="celular"><iframe src="https://cardapiodireto.github.io/demo-hamburgueria/" title="Cardápio de exemplo" loading="lazy"></iframe></div>
+    <p class="dica-cel">Exemplo funcionando: toque nos itens e monte um pedido.</p>
+  </div>
+</div></header>
+
+<section><div class="c zapdemo">
+  <div>
+    <div class="tit"><h2>O pedido chega organizado. Sem "oi, qual o cardápio?"</h2><p>O cliente escolhe, coloca observação, endereço e forma de pagamento. Você recebe a mensagem pronta e só confirma.</p></div>
+    <ul class="lista-v">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Acaba o vai e volta de mensagens pra fechar um pedido</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Total, taxa de entrega e troco já calculados</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Mostra sozinho se a loja está aberta ou fechada</li>
+    </ul>
+  </div>
+  <div class="chat"><div class="bolha"><b>*Novo pedido: Brasa &amp; Pão*</b>
+
+2x Clássico (R$ 59,80)
+   Obs.: sem cebola
+1x Batata frita média (R$ 16,90)
+
+Subtotal: R$ 76,70
+Entrega: R$ 6,00
+<b>*Total: R$ 82,70*</b>
+
+Nome: Mariana
+Entregar em: Rua das Flores, 45, Centro
+Pagamento: Pix<small>20:41</small></div></div>
+</div></section>
+
+<section><div class="c">
+  <div class="tit"><h2>Como funciona</h2><p>Você não precisa entender nada de site. A IA faz o trabalho pesado.</p></div>
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><h3>Monte a sua loja</h3><p>Nome, WhatsApp, horários e produtos. Dá pra colar a lista pronta e enviar fotos.</p></div>
+    <div class="passo"><div class="n">2</div><h3>Peça do seu jeito</h3><p>Veja a prévia ao vivo e escreva pra IA como você quer o site: o tom, o que destacar, até um site escuro.</p></div>
+    <div class="passo"><div class="n">3</div><h3>Pague e publique</h3><p>Pix ou cartão, uma vez só. A IA capricha nos textos e a sua loja vai pro ar na hora, com link e QR code.</p></div>
+  </div>
+</div></section>
+
+<section><div class="c">
+  <div class="tit"><h2>O que vem incluso</h2></div>
+  <div class="grade">
+    <div><b>Link próprio</b><span>Pra colocar na bio do Instagram, no status e no Google.</span></div>
+    <div><b>QR code pra imprimir</b><span>Cartões prontos pra mesa, balcão e embalagem de entrega.</span></div>
+    <div><b>Carrinho de pedido</b><span>Cliente monta o pedido com observações e quantidade.</span></div>
+    <div><b>Entrega e retirada</b><span>Taxa de entrega, pedido mínimo e opção de retirar no local.</span></div>
+    <div><b>Aberto / fechado</b><span>Mostra o horário de funcionamento automaticamente.</span></div>
+    <div><b>Sem app, sem cadastro</b><span>Abre em qualquer celular, direto no navegador.</span></div>
+  </div>
+</div></section>
+
+<section><div class="c">
+  <div class="tit"><h2>Escolha o que levar</h2><p>Pagamento único, sem mensalidade. Leve um, dois ou os três.</p></div>
+  <div class="planos">
+    <div class="plano dest"><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega pronto no seu WhatsApp, sem comissão.</span><div class="v">R$ 297 <small>uma vez</small></div></div>
+    <div class="plano"><span class="ic">🌐</span><b>Site da loja</b><span>Site completo com a sua marca: fotos, destaques, horários, mapa, perguntas frequentes e botão do WhatsApp. Escrito pela IA.</span><div class="v">R$ 399 <small>uma vez</small></div></div>
+    <div class="plano"><span class="ic">✏️</span><b>Logo</b><span>A logo em alta qualidade, pronta pro Instagram, a fachada e as embalagens.</span><div class="v">R$ 99 <small>uma vez</small></div></div>
+  </div>
+  <p style="text-align:center;margin-top:22px"><a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a></p>
+</div></section>
+
+<section><div class="c">
+  <div class="tit"><h2>Faça a conta da comissão</h2><p>Quanto sai do seu bolso por mês quando o pedido passa por aplicativo.</p></div>
+  <div class="calc">
+    <div>
+      <label>Pedidos por mês <span class="val" id="vPed"></span></label><input type="range" id="ped" min="20" max="1500" step="10" value="200">
+      <label>Valor médio do pedido <span class="val" id="vTic"></span></label><input type="range" id="tic" min="15" max="150" step="1" value="45">
+      <label>Comissão do aplicativo <span class="val" id="vCom"></span></label><input type="range" id="com" min="5" max="30" step="1" value="12">
+    </div>
+    <div class="result"><p>Você paga de comissão</p><b id="res">R$ 0</b><p>por mês. O Cardápio Direto custa <strong>R$ 297 uma vez</strong>.</p><small>Simulação. Ajuste os valores para o seu caso.</small></div>
+  </div>
+</div></section>
+
+<section><div class="c" style="max-width:760px">
+  <div class="tit"><h2>Perguntas frequentes</h2></div>
+  <details><summary>Tem mensalidade?</summary><p>Não. Você paga uma vez e a sua loja fica no ar.</p></details>
+  <details><summary>Preciso largar o iFood?</summary><p>Não. Muita loja usa os dois: o aplicativo pra ser encontrado e o Cardápio Direto pros clientes que já conhecem você e podem pedir direto, sem comissão.</p></details>
+  <details><summary>O cliente precisa baixar alguma coisa?</summary><p>Não. Ele abre o link ou aponta a câmera pro QR code e o cardápio aparece no navegador.</p></details>
+  <details><summary>Como eu pago?</summary><p>Por Pix ou cartão, pelo Mercado Pago, depois de ver a prévia pronta. A loja vai pro ar logo depois do pagamento.</p></details>
+  <details><summary>Preciso de um domínio?</summary><p>Não é obrigatório: o seu link já funciona. Pro site ficar mais profissional, recomendamos comprar um domínio próprio (por exemplo, sualoja.com.br).</p></details>
+  <details><summary>Ficou alguma dúvida?</summary><p>Toque em "Tirar uma dúvida" no fim da página e a nossa assistente responde na hora.</p></details>
+</div></section>
+
+<section style="border:0;padding-top:16px"><div class="c">
+  <div class="final">
+    <h2>Sua loja no ar hoje.</h2>
+    <p>Monte em poucos minutos, veja a prévia, pague e publique na hora.</p>
+    <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a> <button type="button" class="btn b-sec js-ajuda" style="margin-left:6px">Tirar uma dúvida</button>
+  </div>
+</div></section>
+
+<footer>Cardápio Direto · cardápio digital com pedido no WhatsApp</footer>
+
+<script>
+if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
+const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0});
+const ped = document.getElementById('ped'), tic = document.getElementById('tic'), com = document.getElementById('com');
+function calc() {
+  document.getElementById('vPed').textContent = ped.value;
+  document.getElementById('vTic').textContent = brl(+tic.value);
+  document.getElementById('vCom').textContent = com.value + '%';
+  document.getElementById('res').textContent = brl(ped.value * tic.value * com.value / 100);
+}
+[ped, tic, com].forEach(i => i.addEventListener('input', calc)); calc();
+</script>
+<script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
+   Fonte: template/ajuda.js. O gerar.py põe este código dentro das duas páginas e troca o endereço do servidor. */
+(function (api) {
+  const botoes = document.querySelectorAll('.js-ajuda');
+  if (!api) { botoes.forEach(b => b.remove()); return; }
+  const css = document.createElement('style');
+  css.textContent = `
+.aj-bt{position:fixed;left:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 18px;font:700 14.5px Inter,system-ui,sans-serif;background:var(--ink,#1a1a1a);color:var(--bg,#fff);box-shadow:0 12px 30px -12px rgba(0,0,0,.55);cursor:pointer}
+.aj-bt:hover{transform:translateY(-1px)}
+.aj{position:fixed;left:16px;bottom:16px;z-index:90;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 32px));display:none;flex-direction:column;background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--linha,#e8e2d9);border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif}
+.aj.on{display:flex}
+.aj-top{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--linha,#e8e2d9)}
+.aj-top i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--marca,#e85d04);color:#fff;font-style:normal;font-size:17px;flex:none}
+.aj-top b{display:block;font-size:15px}.aj-top small{color:var(--sub,#5f5a54);font-size:12.5px}
+.aj-top button{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:var(--sub,#5f5a54);cursor:pointer;padding:4px 8px}
+.aj-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.aj-m{max-width:86%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.aj-m.ia{background:var(--suave,#f3ece2);align-self:flex-start;border-bottom-left-radius:6px}
+.aj-m.eu{background:var(--ink,#1a1a1a);color:var(--bg,#fff);align-self:flex-end;border-bottom-right-radius:6px}
+.aj-m.erro{background:none;color:var(--erro,#c0392b);font-size:13.5px;padding:2px 4px}
+.aj-dig{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--suave,#f3ece2);border-radius:16px}
+.aj-dig span{width:7px;height:7px;border-radius:50%;background:var(--sub,#5f5a54);animation:ajd 1s infinite}.aj-dig span:nth-child(2){animation-delay:.15s}.aj-dig span:nth-child(3){animation-delay:.3s}
+@keyframes ajd{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.aj-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.aj-sug button{border:1.5px solid var(--linha,#e8e2d9);background:var(--card,#fff);color:inherit;border-radius:99px;padding:6px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.aj-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--linha,#e8e2d9)}
+.aj-form textarea{flex:1;resize:none;height:44px;min-height:44px;border:1.5px solid var(--linha,#e8e2d9);border-radius:12px;padding:10px 12px;font:inherit;background:var(--card,#fff);color:inherit;outline:none}
+.aj-form textarea:focus{border-color:var(--marca,#e85d04)}
+.aj-form button{border:0;border-radius:12px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;background:var(--marca,#e85d04);color:#fff;cursor:pointer}
+.aj-form button:disabled{opacity:.5;cursor:default}
+.aj-pe{font-size:11.5px;color:var(--sub,#5f5a54);text-align:center;padding:0 12px 10px}
+@media (max-width:520px){.aj-bt{padding:12px 14px;font-size:18px}.aj-bt .aj-t{display:none}.aj{left:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}`;
+  document.head.append(css);
+
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const bt = el('button', 'aj-bt', '💬'); bt.append(el('span', 'aj-t', 'Dúvidas?')); bt.type = 'button'; bt.setAttribute('aria-label', 'Abrir a assistente de dúvidas');
+  const caixa = el('div', 'aj'); caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-label', 'Assistente do Cardápio Direto');
+  const topo = el('div', 'aj-top'), fechar = el('button', '', '×');
+  fechar.type = 'button'; fechar.setAttribute('aria-label', 'Fechar');
+  const tit = el('div'); tit.append(el('b', '', 'Assistente do Cardápio Direto'), el('small', '', 'IA · responde na hora'));
+  topo.append(el('i', '', '✨'), tit, fechar);
+  const msgs = el('div', 'aj-msgs'); msgs.setAttribute('aria-live', 'polite');
+  const sug = el('div', 'aj-sug');
+  const form = el('form', 'aj-form'), campo = el('textarea'), enviar = el('button', '', 'Enviar');
+  campo.maxLength = 600; campo.placeholder = 'Escreva a sua dúvida...'; campo.setAttribute('aria-label', 'Sua dúvida'); enviar.type = 'submit';
+  form.append(campo, enviar);
+  caixa.append(topo, msgs, sug, form, el('p', 'aj-pe', 'Respostas geradas por IA podem ter erros. Não mande senhas nem dados de cartão.'));
+  document.body.append(bt, caixa);
+
+  const conversa = [];
+  let ocupado = false;
+  const rolar = () => { msgs.scrollTop = msgs.scrollHeight; };
+  const fala = (txt, quem) => { msgs.append(el('div', 'aj-m ' + quem, txt)); rolar(); };
+  fala('Oi! Sou a assistente do Cardápio Direto. Posso tirar dúvidas sobre o cardápio digital, o site, a logo, os preços e o pagamento.', 'ia');
+  ['Quanto custa?', 'Como funciona o pagamento?', 'Preciso de um domínio?', 'Em quanto tempo fica pronto?'].forEach(q => {
+    const b = el('button', '', q); b.type = 'button'; b.onclick = () => perguntar(q); sug.append(b);
+  });
+
+  async function perguntar(txt) {
+    txt = String(txt || '').trim().slice(0, 600);
+    if (!txt || ocupado) return;
+    ocupado = true; enviar.disabled = true; sug.remove();
+    fala(txt, 'eu'); conversa.push({role:'user', content:txt});
+    const dig = el('div', 'aj-dig'); dig.append(el('span'), el('span'), el('span')); msgs.append(dig); rolar();
+    try {
+      const r = await fetch(api + '/api/ajuda', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({mensagens:conversa.slice(-12)})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || typeof j.resposta !== 'string') throw new Error(j.erro || 'Não consegui responder agora. Tente de novo em instantes.');
+      conversa.push({role:'assistant', content:j.resposta});
+      fala(j.resposta, 'ia');
+    } catch (e) {
+      conversa.pop();
+      fala(e instanceof TypeError ? 'Sem conexão. Confira a internet e tente de novo.' : e.message, 'erro');
+    } finally {
+      dig.remove(); ocupado = false; enviar.disabled = false;
+    }
+  }
+  const abrir = txt => { caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
+  const fecharCaixa = () => { caixa.classList.remove('on'); bt.hidden = false; };
+  bt.onclick = () => abrir();
+  fechar.onclick = fecharCaixa;
+  botoes.forEach(b => b.addEventListener('click', () => abrir()));
+  caixa.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCaixa(); });
+  form.addEventListener('submit', e => { e.preventDefault(); const t = campo.value; campo.value = ''; perguntar(t); });
+  campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  window.abrirAjuda = abrir;
+})("https://cardapio-direto.cardapio-direto-servidor.workers.dev");
+</script>
+</body>
+</html>

@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src https://cardapio-direto.cardapio-direto-servidor.workers.dev; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio Direto · Monte a sua loja: cardápio, site e logo</title>
+<meta name="description" content="Preencha os dados da sua loja e veja na hora o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf7f2">
+<meta property="og:title" content="Monte a sua loja: cardápio, site e logo">
+<meta property="og:description" content="Preencha os dados da loja e veja tudo pronto na hora. Você só paga pelo que escolher.">
+<meta property="og:image" content="https://cardapiodireto.github.io/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d04'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Fredoka:wght@500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1a1a1a;--sub:#5f5a54;--linha:#e8e2d9;--marca:#e85d04;--marca-esc:#b84a03;--zap:#1faa59;--suave:#f3ece2;--ok:#1f9d55;--erro:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.c{max-width:1200px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:13px 20px;border-radius:14px;font-size:15px;border:0;text-decoration:none;transition:transform .1s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px}
+.b-pri{background:var(--ink);color:#fff}
+.b-pri:hover{background:#000}
+.b-marca{background:var(--marca);color:#fff}
+.b-marca:hover{background:var(--marca-esc)}
+.b-zap{background:var(--zap);color:#fff}
+.b-zap:hover{background:#18924b}
+.b-sec{background:var(--card);border:1.5px solid var(--linha)}
+.b-sec:hover{border-color:var(--ink)}
+.b-mini{padding:8px 13px;font-size:13.5px;border-radius:11px}
+nav.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+nav.topo .c{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.marca{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.marca i{width:28px;height:28px;border-radius:8px;background:var(--marca);display:grid;place-items:center}
+.marca i svg{width:16px;height:16px}
+.proto{font-family:Inter;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px;border-radius:99px;margin-left:4px}
+.hero{padding:36px 0 22px}
+.hero .c{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--marca)}
+.hero .lead{font-size:clamp(16px,1.9vw,18.5px);color:var(--sub);margin-top:14px;max-width:46ch}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tres{display:grid;gap:10px}
+.tres div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px -18px rgba(0,0,0,.25)}
+.tres b{font-family:"Bricolage Grotesque";font-size:17px;grid-column:2}
+.tres span{font-size:13.5px;color:var(--sub);grid-column:2}
+.tres .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--suave);grid-row:1/3;grid-column:1}
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start;padding:10px 0 90px;scroll-margin-top:72px}
+.wiz.largo{grid-template-columns:minmax(0,1fr)}
+.wiz.largo .lado{display:none}
+.passos{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.passos::-webkit-scrollbar{display:none}
+.passos button{flex:1;min-width:max-content;border:0;background:var(--suave);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;color:var(--sub);display:flex;gap:8px;align-items:center;justify-content:center}
+.passos button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:12px;flex:none}
+.passos button.on{background:var(--ink);color:#fff}
+.passos button.on b{background:var(--marca);color:#fff}
+.passos button.feito b{background:var(--ok);color:#fff}
+.painel{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:26px;box-shadow:0 14px 40px -26px rgba(0,0,0,.25)}
+.passo{display:none;animation:entra .25s ease}
+.passo.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.passo h2{font-size:27px;font-weight:800}
+.passo>.sub{color:var(--sub);margin:4px 0 22px}
+.campo{margin-bottom:18px}
+.campo>label,.rot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:7px}
+.rot small,.campo>label small{font-weight:500;color:var(--sub)}
+.dica{font-size:12.5px;color:var(--sub);margin-top:6px}
+input[type=text],input[type=tel],input[type=time],textarea{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:11px 13px;background:var(--card);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 14%,transparent)}
+input:disabled{opacity:.45}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tipos label{position:relative;display:flex;align-items:center;gap:9px;border:1.5px solid var(--linha);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.tipos label:hover{border-color:#cfc6b8}
+.tipos input{position:absolute;opacity:0;pointer-events:none}
+.tipos .e{font-size:20px}
+.tipos label:has(input:checked){border-color:var(--ink);background:var(--suave)}
+.ia{display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--marca) 11%,transparent);color:var(--marca-esc);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:99px}
+.ia:hover{background:color-mix(in srgb,var(--marca) 18%,transparent)}
+.ia svg{width:13px;height:13px}
+.horas{display:grid;gap:6px}
+.hr{display:grid;grid-template-columns:96px 1fr auto 1fr;gap:8px;align-items:center}
+.hr span.as{font-size:13px;color:var(--sub)}
+.hr input[type=time]{padding:8px 10px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--linha);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chips input{display:none}
+.chips label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
+.up{display:flex;align-items:center;gap:14px;border:1.5px dashed #d6ccbd;border-radius:16px;padding:12px;cursor:pointer;background:var(--bg);width:100%;text-align:left}
+.up:hover{border-color:var(--ink)}
+.up .img{width:64px;height:64px;border-radius:14px;background:var(--card) center/contain no-repeat;border:1px solid var(--linha);display:grid;place-items:center;font-size:24px;flex:none}
+.up.capa .img{width:110px;background-size:cover}
+.up b{display:block;font-size:14.5px}
+.up small{color:var(--sub);font-size:12.5px}
+.tirar{border:0;background:none;color:var(--erro);font-weight:600;font-size:13px;margin-top:6px}
+.mini-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mini-logos button,.logos button{border:2px solid var(--linha);border-radius:16px;background:#fff;padding:6px;position:relative;transition:border-color .15s,box-shadow .15s}
+.mini-logos button.on,.logos button.on{border-color:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 16%,transparent)}
+.mini-logos img,.logos img{width:100%;aspect-ratio:1;display:block}
+.cores{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cores button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--linha)}
+.cores button.on{box-shadow:0 0 0 2.5px var(--ink)}
+.cores label{position:relative;width:32px;height:32px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);box-shadow:0 0 0 1.5px var(--linha);cursor:pointer}
+.cores label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.estilos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.estilos label{border:1.5px solid var(--linha);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer}
+.estilos input{display:none}
+.estilos label:has(input:checked){border-color:var(--ink);background:var(--suave)}
+.estilos .aa{display:block;font-size:30px;line-height:1.1}
+.estilos small{font-size:12.5px;font-weight:600;color:var(--sub)}
+.cat{border:1.5px solid var(--linha);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.cat-top{display:grid;grid-template-columns:54px 1fr 38px;gap:8px;margin-bottom:4px}
+.cat-top .emo{text-align:center;font-size:20px;padding:8px 4px}
+.cat-top input[data-f=nome]{font-weight:700}
+.item{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--linha)}
+.foto{width:66px;height:66px;border-radius:14px;background:var(--card) center/cover;border:1.5px dashed #d6ccbd;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.2;padding:4px}
+.foto.tem{border-style:solid;border-color:var(--linha)}
+.item .lin{display:grid;grid-template-columns:1fr 104px 38px;gap:8px;margin-bottom:6px}
+.item textarea{min-height:42px;padding:8px 12px;font-size:14px}
+.x{border:0;background:var(--card);border:1.5px solid var(--linha);border-radius:12px;color:var(--sub);font-size:14px}
+.x:hover{color:var(--erro);border-color:var(--erro)}
+.acoes-cat{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.colar{display:none;margin:4px 0 16px;padding:14px;border-radius:16px;background:var(--suave)}
+.colar.on{display:block}
+.colar textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px;margin:8px 0}
+.nav-passo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--linha)}
+.erro-msg{color:var(--erro);font-size:13.5px;font-weight:600;margin-top:10px;min-height:1.2em}
+.lado{position:sticky;top:76px}
+.cel{width:340px;height:min(690px,calc(100vh - 150px));min-height:520px;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 60px -22px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.1);margin:0 auto}
+.cel iframe{width:100%;height:100%;border:0;border-radius:35px;background:#fff;display:block}
+.leg{text-align:center;font-size:13px;color:var(--sub);margin-top:10px}
+.leg b{color:var(--ink)}
+.fechar-prev{display:none}
+.ver-prev{display:none}
+.res-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.abas{display:flex;gap:4px;background:var(--suave);padding:5px;border-radius:14px}
+.abas button{border:0;background:none;padding:9px 18px;border-radius:10px;font-weight:700;color:var(--sub);font-size:14.5px}
+.abas button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.aba{display:none}
+.aba.on{display:block;animation:entra .25s ease}
+.aba-card{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+.aba-card>div:first-child{padding-top:48px}
+.aba-card .cel{height:680px}
+.lista-ok{list-style:none;display:grid;gap:10px;margin-top:16px}
+.lista-ok li{display:flex;gap:10px;align-items:flex-start;color:var(--sub)}
+.lista-ok li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.lista-ok b{color:var(--ink)}
+.navegador{border-radius:16px;overflow:hidden;border:1px solid var(--linha);background:#fff;box-shadow:0 24px 60px -30px rgba(0,0,0,.35);margin:0 auto;transition:max-width .3s}
+.navegador.cel-modo{max-width:400px}
+.navegador .barra{height:38px;background:#f1efec;display:flex;align-items:center;gap:6px;padding:0 12px}
+.navegador .barra i{width:11px;height:11px;border-radius:50%;background:#dcd7d0}
+.navegador .barra span{margin-left:10px;font-size:12.5px;color:#7b756e;background:#fff;border-radius:8px;padding:4px 12px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.navegador iframe{width:100%;height:680px;border:0;display:block}
+.tam-site{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.logos button{padding:12px;border-radius:20px}
+.logos span{display:block;font-weight:700;font-size:14px;margin-top:8px}
+.logos .sel{position:absolute;top:10px;right:10px;background:var(--marca);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;display:none}
+.logos button.on .sel{display:block}
+.logo-usos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.uso{border-radius:20px;overflow:hidden;border:1px solid var(--linha);background:#fff;aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.uso small{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;color:var(--sub);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:99px}
+.uso.insta .av{width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 7px #e1306c}
+.uso.insta .av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.uso.saco{background:linear-gradient(#efe7dc,#e2d6c5)}
+.uso.saco .pac{width:52%;aspect-ratio:3/4;background:#fff;border-radius:6px 6px 10px 10px;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(0,0,0,.35);position:relative}
+.uso.saco .pac::before{content:"";position:absolute;top:-10px;left:28%;right:28%;height:20px;border:4px solid #cdbfa9;border-bottom:0;border-radius:12px 12px 0 0}
+.uso.saco .pac img{width:70%}
+.uso.fach{background:linear-gradient(#cfd8dc,#b0bec5)}
+.uso.fach .placa{width:76%;padding:12px;border-radius:12px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 24px -12px rgba(0,0,0,.45)}
+.uso.fach .placa img{width:56px;height:56px;border-radius:10px;background:#fff;object-fit:contain}
+.uso.fach .placa b{color:#fff;font-size:15px;line-height:1.15}
+.levar{margin-top:30px;padding-top:26px;border-top:1px solid var(--linha)}
+.levar h3{font-size:24px}
+.levar>.sub{color:var(--sub);margin:4px 0 16px}
+.produtos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prod{border:2px solid var(--linha);border-radius:20px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:6px;text-align:left;position:relative;transition:border-color .15s,box-shadow .15s}
+.prod.on{border-color:var(--ink);box-shadow:0 12px 30px -20px rgba(0,0,0,.4)}
+.prod .ck{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:8px;border:2px solid var(--linha);display:grid;place-items:center;color:#fff}
+.prod.on .ck{background:var(--ink);border-color:var(--ink)}
+.prod .ck svg{width:14px;height:14px;opacity:0}
+.prod.on .ck svg{opacity:1}
+.prod .ic{font-size:24px}
+.prod b{font-family:"Bricolage Grotesque";font-size:18px}
+.prod p{font-size:13.5px;color:var(--sub);flex:1}
+.prod .p{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;letter-spacing:-.02em}
+.prod .p small{font-family:Inter;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:0}
+.total{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;padding:16px 18px;border-radius:20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.total .v small{display:block;font-size:13px;opacity:.75}
+.total .v b{font-family:"Bricolage Grotesque";font-size:30px;letter-spacing:-.02em}
+.garantia{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--sub);margin-top:12px}
+.garantia svg{width:18px;height:18px;color:var(--ok);flex:none}
+.baixar{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;margin-top:8px}
+.priv{font-size:12.5px;color:var(--sub);margin-top:10px;max-width:70ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.gerando{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:none;place-items:center;z-index:70}
+.gerando.on{display:grid}
+.gerando .bx{text-align:center}
+.gerando .sp{width:54px;height:54px;border-radius:50%;border:5px solid var(--linha);border-top-color:var(--marca);animation:gira .8s linear infinite;margin:0 auto 16px}
+.gerando p{font-weight:700;font-size:17px}
+.gerando small{color:var(--sub)}
+.acomp{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;place-items:center;z-index:75;padding:16px}
+.acomp.on{display:grid}
+.acomp .bx{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.acomp .sp{width:46px;height:46px;border-radius:50%;border:5px solid var(--linha);border-top-color:var(--marca);animation:gira .8s linear infinite;margin:0 auto 12px}
+.acomp .ok{font-size:42px;line-height:1;margin-bottom:6px}
+.acomp h3{font-size:20px;margin:4px 0 8px}
+.acomp p{color:var(--sub);font-size:14.5px;margin:0 0 6px}
+.acomp .cod{font-size:12.5px;color:var(--sub);margin-top:10px}
+.acomp .links{display:grid;gap:8px;margin-top:16px}
+.acomp .links a{text-decoration:none;justify-content:center}
+.acomp .nota-ia{margin-top:14px;font-size:13.5px;color:var(--sub);text-align:left;background:var(--suave);padding:10px 12px;border-radius:12px}
+.acomp .dom{margin-top:14px;padding:14px;border-radius:14px;border:1.5px dashed var(--linha);text-align:left;font-size:14px}.acomp .dom p{color:var(--sub);margin:4px 0 10px}.acomp .dom a{text-decoration:none}
+.pedido-ia{margin:0 0 22px;padding:16px;border-radius:16px;background:var(--suave)}.pedido-ia label{display:block;font-weight:700;margin-bottom:8px}.pedido-ia label small{font-weight:500;color:var(--sub)}.pedido-ia textarea{background:var(--card)}
+@keyframes gira{to{transform:rotate(360deg)}}
+footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+@media (max-width:1020px){
+  .wiz{grid-template-columns:1fr}
+  .lado{display:none;position:fixed;inset:0;z-index:60;background:rgba(20,18,16,.72);padding:16px;place-items:center;top:0}
+  .lado.aberto{display:grid}
+  .lado .cel{height:min(680px,calc(100vh - 110px));width:min(340px,92vw)}
+  .lado .leg{color:#eee}
+  .lado .leg b{color:#fff}
+  .fechar-prev{display:inline-flex;margin:10px auto 0}
+  .ver-prev{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+  .wiz.largo~.ver-prev{display:none}
+  .aba-card{grid-template-columns:1fr}
+  .aba-card>div:first-child{padding-top:0}
+  .aba-card .cel{width:min(340px,92vw);height:640px}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .produtos{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hero .c{grid-template-columns:1fr}
+  .painel{padding:18px;border-radius:20px}
+  .dupla{grid-template-columns:1fr}
+  .estilos{grid-template-columns:repeat(2,1fr)}
+  .hr{grid-template-columns:84px 1fr auto 1fr}
+  .logo-usos{grid-template-columns:1fr}
+  .passos button span{display:none}
+  .navegador iframe{height:600px}
+  .marca{font-size:17px}
+  .aba-card .cel{width:100%;max-width:340px}
+}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="c">
+  <a class="marca" href="https://cardapiodireto.github.io/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
+  <button class="btn b-sec b-mini" data-acao="recomecar">Recomeçar</button>
+</div></nav>
+
+<header class="hero"><div class="c">
+  <div>
+    <h1>Preencha uma vez. Veja a sua loja <em>pronta na hora.</em></h1>
+    <p class="lead">Conte como é a sua loja, mande a logo e as fotos dos produtos, e veja ao vivo o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.</p>
+    <div class="ctas">
+      <a class="btn b-marca" href="#criar">Montar a minha loja</a>
+      <button class="btn b-sec" data-acao="exemplo" data-tipo="hamburgueria">Ver um exemplo de lanchonete</button>
+      <button class="btn b-sec" data-acao="exemplo" data-tipo="estetica">Ver um exemplo de estética</button>
+    </div>
+  </div>
+  <div class="tres">
+    <div><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega no seu WhatsApp.</span></div>
+    <div><span class="ic">🌐</span><b>Site da loja</b><span>Com a sua marca, fotos, horários e endereço.</span></div>
+    <div><span class="ic">✏️</span><b>Logo</b><span>Opções na hora, com as cores da sua loja.</span></div>
+  </div>
+</div></header>
+
+<main class="c">
+<div class="wiz" id="criar">
+  <div>
+    <div class="passos" id="passos">
+      <button data-acao="passo" data-n="1"><b>1</b><span>Sua loja</span></button>
+      <button data-acao="passo" data-n="2"><b>2</b><span>Contato</span></button>
+      <button data-acao="passo" data-n="3"><b>3</b><span>Visual</span></button>
+      <button data-acao="passo" data-n="4"><b>4</b><span id="rot-passo4">Produtos</span></button>
+      <button data-acao="passo" data-n="5"><b>5</b><span>Pronto</span></button>
+    </div>
+    <div class="painel">
+
+      <section class="passo" data-p="1">
+        <h2>Sua loja</h2>
+        <p class="sub">O básico pra gente começar. Dá pra mudar tudo depois.</p>
+        <div class="campo"><label for="f-nome">Nome da loja</label><input type="text" id="f-nome" data-k="nome" placeholder="Ex.: Brasa &amp; Pão" maxlength="60" autocomplete="organization"></div>
+        <div class="campo"><div class="rot">O que a loja faz?</div><div class="tipos" id="tipos"></div></div>
+        <div class="campo"><label for="f-slogan">Frase da loja <button type="button" class="ia" data-acao="slogan">✨ Sugerir</button></label><input type="text" id="f-slogan" data-k="slogan" placeholder="Ex.: Hambúrguer artesanal na brasa" maxlength="80"></div>
+        <div class="campo"><label for="f-desc">Sobre a loja <button type="button" class="ia" data-acao="descricao">✨ Escrever pra mim</button></label><textarea id="f-desc" data-k="descricao" rows="3" placeholder="Conte um pouco da história, do que é especial, há quanto tempo atende..." maxlength="600"></textarea><p class="dica">Aparece no site. Se preferir, clique em "Escrever pra mim" e ajuste.</p></div>
+        <div class="nav-passo"><span></span><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
+        <p class="erro-msg"></p>
+      </section>
+
+      <section class="passo" data-p="2">
+        <h2>Contato e horários</h2>
+        <p class="sub">É pra cá que os pedidos vão chegar.</p>
+        <div class="dupla">
+          <div class="campo"><label for="f-zap">WhatsApp da loja</label><input type="tel" id="f-zap" data-k="whatsapp" maxlength="20" placeholder="(16) 99999-9999" inputmode="tel" autocomplete="tel"></div>
+          <div class="campo"><label for="f-insta">Instagram <small>opcional</small></label><input type="text" id="f-insta" data-k="instagram" maxlength="40" placeholder="@sualoja"></div>
+        </div>
+        <div class="campo"><label for="f-end">Endereço <small>opcional</small></label><input type="text" id="f-end" data-k="endereco" maxlength="120" placeholder="Rua, número" autocomplete="street-address"></div>
+        <div class="dupla">
+          <div class="campo"><label for="f-bairro">Bairro</label><input type="text" id="f-bairro" data-k="bairro" maxlength="60" placeholder="Ex.: Jardim Botânico"></div>
+          <div class="campo"><label for="f-cidade">Cidade</label><input type="text" id="f-cidade" data-k="cidade" maxlength="60" placeholder="Ribeirão Preto"></div>
+        </div>
+        <div class="campo"><div class="rot">Horário de funcionamento</div><div class="horas" id="horas"></div></div>
+        <div class="campo" id="bloco-entrega"><div class="rot">Como o cliente recebe?</div>
+          <div class="chips"><label><input type="checkbox" data-k="delivery">🛵 Entrega</label><label><input type="checkbox" data-k="retirada">🏪 Retirada no local</label></div>
+          <div class="dupla" style="margin-top:10px"><div><label class="dica" for="f-taxa">Taxa de entrega (opcional)</label><input type="text" id="f-taxa" data-k="taxa" maxlength="10" placeholder="R$ 0,00" inputmode="decimal"></div><div></div></div>
+        </div>
+        <div class="campo"><div class="rot">Formas de pagamento</div><div class="chips" id="pags"></div></div>
+        <div class="nav-passo"><button class="btn b-sec" data-acao="voltar">Voltar</button><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
+        <p class="erro-msg"></p>
+      </section>
+
+      <section class="passo" data-p="3">
+        <h2>Visual</h2>
+        <p class="sub">A cara da sua loja. Se não tiver logo, a gente cria opções agora mesmo.</p>
+        <div class="campo"><div class="rot">Logo</div>
+          <button type="button" class="up" data-acao="arquivo" data-alvo="logo"><span class="img" id="up-logo">🏷️</span><span><b id="up-logo-t">Enviar a minha logo</b><small>PNG ou JPG. A cor da loja sai da própria logo.</small></span></button>
+          <button type="button" class="tirar" data-acao="tirar" data-alvo="logo" id="tirar-logo" hidden>Tirar a logo enviada</button>
+          <p class="dica" id="dica-logos">Ainda não tem logo? Escolha uma destas, feitas com o nome e as cores da loja:</p>
+          <div class="mini-logos" id="mini-logos"></div>
+        </div>
+        <div class="campo"><div class="rot">Foto de capa <small>opcional</small></div>
+          <button type="button" class="up capa" data-acao="arquivo" data-alvo="capa"><span class="img" id="up-capa">📷</span><span><b>Enviar uma foto</b><small>Da fachada, do ambiente ou do produto mais bonito.</small></span></button>
+          <button type="button" class="tirar" data-acao="tirar" data-alvo="capa" id="tirar-capa" hidden>Tirar a foto de capa</button>
+        </div>
+        <div class="campo"><div class="rot">Cor da loja <small id="cor-orig"></small></div><div class="cores" id="cores"></div></div>
+        <div class="campo"><div class="rot">Estilo das letras</div><div class="estilos" id="estilos"></div></div>
+        <div class="nav-passo"><button class="btn b-sec" data-acao="voltar">Voltar</button><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
+        <p class="erro-msg"></p>
+      </section>
+
+      <section class="passo" data-p="4">
+        <h2 id="tit-passo4">Produtos</h2>
+        <p class="sub" id="sub-passo4">Coloque cada produto com preço e, se tiver, uma foto. A foto aparece do lado do item no cardápio.</p>
+        <div class="acoes-cat" style="margin-bottom:14px">
+          <button class="btn b-sec b-mini" data-acao="colar">📋 Colar uma lista pronta</button>
+          <button class="btn b-sec b-mini" data-acao="exemplo-itens">✨ Começar com um exemplo</button>
+        </div>
+        <div class="colar" id="colar">
+          <b>Cole a lista do jeito que você já tem</b>
+          <p class="dica">Uma linha por item, com o preço no fim. Linhas terminadas em ":" viram categorias.</p>
+          <textarea id="txt-colar" maxlength="20000" placeholder="Lanches:&#10;X-Salada - 18,00 - hambúrguer, queijo, alface e tomate&#10;X-Tudo 26&#10;Bebidas:&#10;Coca lata 6"></textarea>
+          <button class="btn b-pri b-mini" data-acao="importar">Transformar em itens</button>
+        </div>
+        <div id="lista"></div>
+        <button class="btn b-sec b-mini" data-acao="add-cat">+ Nova categoria</button>
+        <div class="nav-passo"><button class="btn b-sec" data-acao="voltar">Voltar</button><button class="btn b-marca" data-acao="proximo">Ver tudo pronto</button></div>
+        <p class="erro-msg"></p>
+      </section>
+
+      <section class="passo" data-p="5">
+        <div class="res-top">
+          <div><h2 id="res-tit">Sua loja está pronta</h2><p class="sub" style="margin:4px 0 0">Veja o cardápio, o site e a logo. Mudou de ideia? Volte em qualquer etapa.</p></div>
+          <div class="abas" id="abas"><button class="on" data-acao="aba" data-aba="cardapio" id="aba-c">Cardápio</button><button data-acao="aba" data-aba="site">Site</button><button data-acao="aba" data-aba="logo">Logo</button></div>
+        </div>
+
+        <div class="aba on" data-aba="cardapio">
+          <div class="aba-card">
+            <div>
+              <h3 style="font-size:24px" id="card-tit">Seu cardápio digital</h3>
+              <ul class="lista-ok" id="card-lista"></ul>
+              <div class="ctas" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button class="btn b-sec b-mini" data-acao="aba" data-aba="site">Ver o site →</button><button class="btn b-sec b-mini" data-acao="aba" data-aba="logo">Ver a logo →</button></div>
+            </div>
+            <div><div class="cel"><iframe id="res-cardapio" title="Prévia do cardápio" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div><p class="leg">Pode clicar: <b>é o cardápio funcionando</b></p></div>
+          </div>
+        </div>
+
+        <div class="aba" data-aba="site">
+          <div class="tam-site"><div class="abas"><button class="on" data-acao="tam-site" data-t="pc">Computador</button><button data-acao="tam-site" data-t="cel">Celular</button></div></div>
+          <div class="navegador" id="navegador"><div class="barra"><i></i><i></i><i></i><span id="site-url">sualoja.com.br</span></div><iframe id="res-site" title="Prévia do site" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div>
+        </div>
+
+        <div class="aba" data-aba="logo">
+          <div class="logos" id="logos"></div>
+          <p class="dica" id="dica-minha" style="margin-top:10px"></p>
+          <div class="logo-usos" id="usos"></div>
+        </div>
+
+        <div class="levar">
+          <div class="pedido-ia"><label for="f-ia">✨ Peça do seu jeito pra IA <small>opcional</small></label><textarea id="f-ia" data-k="pedidoIA" rows="3" maxlength="600" placeholder="Ex.: Quero um site escuro e chique. Destaque o X-Bacon e o açaí de 500 ml. Conte que atendemos desde 2015 e que tudo é feito na hora."></textarea><p class="dica">Quando você pagar, a IA escreve os textos, os destaques e as perguntas frequentes do site seguindo o seu pedido. Preços, itens, fotos, cores e logo ficam como você deixou nas etapas.</p></div>
+          <h3>Escolha o que você quer levar</h3>
+          <p class="sub">Pagamento único, sem mensalidade. Pague por Pix ou cartão e a nossa IA publica a sua loja na hora, do jeito que você pediu.</p>
+          <div class="produtos" id="produtos"></div>
+          <div class="total"><div class="v"><small id="tot-qtd">Nada escolhido</small><b id="tot-val">R$ 0,00</b></div><button class="btn b-marca" data-acao="pedir">🔒 Pagar e publicar agora</button></div>
+          <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Pagamento seguro pelo Mercado Pago. Os dados do cartão ficam só com eles.</p>
+          <p class="priv">Ao pagar, o que você preencheu (textos, logo e fotos) vai pro nosso servidor só pra montar e publicar a sua loja. Ao mandar logo e fotos, você confirma que pode usá-las.</p>
+          <p class="erro-msg"></p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <aside class="lado" id="lado">
+    <div>
+      <div class="cel"><iframe id="cel-frame" title="Prévia ao vivo do cardápio" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div>
+      <p class="leg" id="leg-prev"><b>Prévia ao vivo.</b> Muda enquanto você preenche.</p>
+      <div style="text-align:center"><button class="btn b-sec b-mini fechar-prev" data-acao="fechar-prev">Fechar a prévia</button></div>
+    </div>
+  </aside>
+</div>
+<button class="btn b-pri ver-prev" data-acao="ver-prev">👀 Ver prévia</button>
+</main>
+<footer>Cardápio Direto.<br>Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga, pra montar e publicar a sua loja. Pra apagar tudo, toque em "Recomeçar".</footer>
+<input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<div class="toast" id="toast"></div>
+<div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
+<div class="gerando" id="gerando"><div class="bx"><div class="sp"></div><p>Montando a sua loja...</p><small id="ger-txt">Cardápio, site e logo</small></div></div>
+
+<script>
+if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
+const MODELO = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'\">\n<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>__TITULO__<\/title>\n<meta name=\"description\" content=\"__DESCRICAO__\">\n<meta name=\"theme-color\" content=\"__COR__\">\n<meta property=\"og:title\" content=\"__TITULO__\">\n<meta property=\"og:description\" content=\"__DESCRICAO__\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:image\" content=\"__OGIMG__\">\n__ROBOTS__\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">\n<style>\n:root{--cor:__COR__;--cor2:color-mix(in srgb,var(--cor) 40%,#fff);--bg:#f6f4f1;--card:#fff;--txt:#1b1b1b;--sub:#6b6b6b;--linha:#ece8e3;--ok:#1f9d55;--fechado:#c0392b;--r:18px;--sombra:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}\n@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--txt:#f2f2f2;--sub:#a3a3a3;--linha:#2b2b2b;--sombra:0 1px 2px rgba(0,0,0,.4)}}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{-webkit-text-size-adjust:100%}\nbody{font-family:Inter,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.4;padding-bottom:110px;-webkit-font-smoothing:antialiased}\na{color:inherit;text-decoration:none}\nbutton{font:inherit;color:inherit;background:none;border:0;cursor:pointer}\ninput,select,textarea{font:inherit;color:var(--txt)}\n.wrap{max-width:640px;margin:0 auto}\n.demo{background:#111;color:#fff;font-size:13px;text-align:center;padding:9px 16px;line-height:1.35}\n.demo b{color:#ffd166}\n\n/* capa */\n.capa{position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,var(--cor),color-mix(in srgb,var(--cor) 50%,#000))}\n.capa.foto{background-size:cover;background-position:center}\n.capa .marca{position:absolute;z-index:1;left:50%;top:38%;transform:translate(-50%,-50%);width:min(54%,270px);filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}\n.capa::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.30))}\n.bolha{position:absolute;border-radius:50%;background:var(--cor2);opacity:.35;animation:flutua 9s ease-in-out infinite}\n.b1{width:170px;height:170px;left:-50px;top:-60px}\n.b2{width:70px;height:70px;right:16%;top:34px;background:#fff;opacity:.18;animation-delay:-3s}\n.b3{width:240px;height:240px;right:-80px;bottom:-140px;opacity:.22;animation-delay:-6s}\n.b4{width:26px;height:26px;left:38%;top:58px;background:#fff;opacity:.25;animation-delay:-1.5s}\n@keyframes flutua{50%{transform:translate(10px,-12px) scale(1.06)}}\n\n/* cabeçalho */\n.topo{position:relative;z-index:2;background:var(--card);margin:-34px 12px 0;border-radius:24px;padding:0 16px 16px;box-shadow:var(--sombra);border:1px solid var(--linha)}\n.logo{width:92px;height:92px;border-radius:26px;margin-top:-46px;background:var(--cor);color:#fff;display:grid;place-items:center;font-weight:800;font-size:32px;border:4px solid var(--card);box-shadow:0 6px 18px rgba(0,0,0,.14);overflow:hidden}\n.logo.img{background:var(--logo-bg,#fff)}\n.logo img{width:100%;height:100%;object-fit:var(--logo-fit,cover);padding:var(--logo-pad,0)}\nh1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:10px;line-height:1.15}\n.slogan{color:var(--sub);font-size:14px;margin-top:4px}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}\n.chip{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--linha)}\n.chip.aberto{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}\n.chip.fechado{color:var(--fechado);border-color:color-mix(in srgb,var(--fechado) 35%,transparent);background:color-mix(in srgb,var(--fechado) 9%,transparent)}\n.selos{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--cor) 80%,var(--txt))}\n.selos span::before{content:\"✓\";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:color-mix(in srgb,var(--cor2) 45%,var(--card));font-size:11px}\n.acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin-top:14px}\n.acoes a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;padding:9px 4px;text-align:center;line-height:1.15;border-radius:12px;border:1px solid var(--linha);background:var(--card);transition:background .15s}\n.acoes a:hover{background:var(--bg)}\n.acoes svg{width:18px;height:18px;flex:none;color:var(--cor)}\n.aviso{margin:12px 12px 0;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--cor2) 22%,var(--card));border:1px solid color-mix(in srgb,var(--cor) 22%,transparent);font-size:13.5px}\n\n/* destaques */\n.dest{padding:20px 0 2px}\n.dest h2,.sec-tit{font-size:19px;font-weight:800;letter-spacing:-.01em}\n.dest h2{padding:0 16px;margin-bottom:10px}\n.trilho{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}\n.trilho::-webkit-scrollbar{display:none}\n.mini{position:relative;flex:none;width:152px;scroll-snap-align:start;background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow:hidden;text-align:left;box-shadow:var(--sombra);cursor:pointer;transition:transform .15s}\n.mini:hover{transform:translateY(-2px)}\n.mini .fig{width:100%;height:116px;border-radius:0}\n.mini b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;padding:9px 10px 0;line-height:1.25;min-height:2.5em}\n.mini .pr{padding:3px 10px 11px;font-weight:700;color:var(--cor);font-size:13.5px}\n.mini .mais{top:84px;bottom:auto}\n\n/* barra fixa */\n.barra-topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);margin-top:10px}\n.busca{padding:10px 16px 0}\n.busca input{width:100%;padding:10px 14px 10px 38px;border-radius:12px;border:1px solid var(--linha);background:var(--card) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E\") 12px center no-repeat;outline:none}\n.busca input:focus{border-color:var(--cor)}\n.cats{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}\n.cats::-webkit-scrollbar{display:none}\n.cats button{white-space:nowrap;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--linha);transition:background .2s,color .2s}\n.cats button.ativo{background:var(--cor);border-color:var(--cor);color:#fff}\n\n/* lista */\nsection{padding:18px 16px 4px;scroll-margin-top:110px}\n.sec-tit{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}\n.sec-tit small{font-size:12.5px;font-weight:600;color:var(--sub)}\n.item{position:relative;display:flex;gap:12px;align-items:stretch;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:12px;margin-bottom:10px;text-align:left;width:100%;cursor:pointer;box-shadow:var(--sombra);transition:transform .15s,box-shadow .15s}\n.item:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08)}\n.item:active{transform:scale(.99)}\n.item .txt{flex:1;min-width:0;display:flex;flex-direction:column}\n.item h3{font-size:15.5px;font-weight:700;line-height:1.25}\n.item p{font-size:13px;color:var(--sub);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n.item .preco{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--cor)}\n.item .preco small{font-weight:500;color:var(--sub);font-size:12px}\n.item .preco s{color:var(--sub);font-weight:500;font-size:13px;margin-left:6px}\n.item .lado{position:relative;flex:none}\n.item .fig{width:108px;height:108px;border-radius:14px}\n.fig{display:block;object-fit:cover;background:var(--bg)}\n.tile{display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--cor2) 40%,var(--card)),color-mix(in srgb,var(--cor) 16%,var(--card)));font-size:36px;font-weight:800;color:color-mix(in srgb,var(--cor) 70%,#fff)}\n.mais{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;border-radius:50%;background:var(--cor);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;border:3px solid var(--card);box-shadow:0 4px 12px color-mix(in srgb,var(--cor) 40%,transparent);transition:transform .15s}\n.mini .mais{right:8px}\n.mais:hover{transform:scale(1.08)}\n.tams-mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:8px}\n.tams-mini span{font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:7px;background:var(--bg);border:1px solid var(--linha);color:var(--sub)}\n.tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--cor2) 35%,var(--card));color:color-mix(in srgb,var(--cor) 85%,#000);margin-bottom:5px}\n.mini .tag{position:absolute;left:8px;top:8px;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.12)}\n.esgotado{opacity:.5;pointer-events:none}\n.vazio{padding:40px 16px;text-align:center;color:var(--sub)}\n.rev{opacity:0;transform:translateY(12px)}\n.rev.vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}\n@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.bolha{animation:none}}\nfooter{text-align:center;color:var(--sub);font-size:12px;padding:28px 16px}\nfooter a{text-decoration:underline}\n\n/* botão do pedido, aviso e folha */\n.flutuante{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}\n.flutuante button{pointer-events:auto;max-width:608px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cor);color:#fff;font-weight:700;padding:15px 18px;border-radius:18px;box-shadow:0 10px 28px color-mix(in srgb,var(--cor) 45%,transparent)}\n.flutuante button.pulo{animation:pulo .5s}\n@keyframes pulo{30%{transform:scale(1.04)}60%{transform:scale(.98)}}\n.flutuante .qtd{background:rgba(255,255,255,.22);border-radius:8px;padding:2px 8px;font-size:13px}\n.flutuante[hidden]{display:none}\n.toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translate(-50%,16px);opacity:0;background:#1b1b1b;color:#fff;padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:600;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}\n.toast.on{opacity:1;transform:translate(-50%,0)}\n.fundo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}\n.fundo.on{opacity:1;pointer-events:auto}\n.folha{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}\n.folha.on{transform:none}\n.folha:not(.on){pointer-events:none}\n.folha .cab{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--linha);z-index:2}\n.folha .cab h3{font-size:17px;font-weight:800}\n.fechar{width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:18px;line-height:1}\n.corpo{padding:16px}\n.det-img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:16px;margin-bottom:12px;background:var(--bg)}\n.det-img.contain{object-fit:contain;background:linear-gradient(135deg,color-mix(in srgb,var(--cor2) 25%,var(--card)),var(--card))}\n.det-desc{color:var(--sub);font-size:14px;margin-bottom:6px}\n.det-preco{font-weight:800;font-size:18px;color:var(--cor);margin:6px 0 4px}\nlabel.campo{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}\n.campo-in{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg);outline:none}\n.campo-in:focus{border-color:var(--cor)}\ntextarea.campo-in{resize:vertical;min-height:64px}\n.linha-acao{display:flex;gap:10px;align-items:center;margin-top:16px}\n.contador{display:flex;align-items:center;border:1px solid var(--linha);border-radius:12px;overflow:hidden}\n.contador button{width:40px;height:44px;font-size:20px;font-weight:600}\n.contador span{min-width:28px;text-align:center;font-weight:700}\n.btn{flex:1;background:var(--cor);color:#fff;font-weight:700;padding:13px 16px;border-radius:12px;display:flex;justify-content:space-between;gap:8px}\n.btn.cheio{width:100%;justify-content:center;gap:8px;align-items:center}\n.btn svg{width:20px;height:20px}\n.ln{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--linha);align-items:center}\n.ln .fig{width:48px;height:48px;border-radius:10px;flex:none;font-size:20px}\n.ln .nm{flex:1;min-width:0}\n.ln .nm b{font-size:14.5px}\n.ln .nm small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}\n.ln .vl{font-weight:700;font-size:14px;white-space:nowrap}\n.ln .contador button{width:32px;height:32px;font-size:17px}\n.ln .contador span{min-width:22px;font-size:14px}\n.tot{padding:12px 0;font-size:14px}\n.tot div{display:flex;justify-content:space-between;padding:3px 0;color:var(--sub)}\n.tot .g{color:var(--txt);font-weight:800;font-size:17px;padding-top:8px}\n.opcoes{display:flex;flex-wrap:wrap;gap:8px}\n.opcoes label{flex:1;position:relative;min-width:30%}\n.opcoes input{position:absolute;opacity:0}\n.opcoes span{display:block;text-align:center;padding:11px 8px;border-radius:12px;border:1px solid var(--linha);background:var(--bg);font-weight:600;font-size:14px;transition:all .15s}\n.opcoes span small{display:block;font-weight:500;font-size:12px;color:var(--sub)}\n.opcoes input:checked+span{border-color:var(--cor);background:color-mix(in srgb,var(--cor) 12%,var(--card));color:var(--cor)}\n.erro{color:var(--fechado);font-size:13px;margin-top:10px;min-height:1em}\n.nota{font-size:12.5px;color:var(--sub);margin-top:10px;text-align:center}\n<\/style>\n<\/head>\n<body>\n<div id=\"app\"><\/div>\n<script>\nconst D = /*__DADOS__*/;\nconst VITRINE = \"__VITRINE__\";\n(() => { // segurança: só aceita endereços, cores e ajustes nos formatos esperados\n  const img = u => typeof u === 'string' && !/[\\s'\"()<>\\\\`]/.test(u) && (/^https:\\/\\//i.test(u) || /^data:image\\/(png|jpe?g|webp|gif);base64,[a-z0-9+\\/=]+$/i.test(u) || /^[\\w.\\/-]+(\\?[\\w=&.-]*)?$/.test(u)) ? u : undefined;\n  const link = u => typeof u === 'string' && /^https:\\/\\/[^\\s'\"<>\\\\`]+$/i.test(u) ? u : undefined;\n  const cor = c => typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c) ? c : undefined;\n  const ajuste = a => /^(contain|cover)$/.test(a) ? a : undefined;\n  ['capa', 'capaLogo', 'logo'].forEach(k => { if (D[k]) D[k] = img(D[k]); });\n  ['site', 'maps'].forEach(k => { if (D[k]) D[k] = link(D[k]); });\n  if (D.cor2) D.cor2 = cor(D.cor2);\n  if (D.logoFundo) D.logoFundo = D.logoFundo === 'transparent' ? 'transparent' : cor(D.logoFundo);\n  if (D.logoAjuste) D.logoAjuste = ajuste(D.logoAjuste);\n  if (D.logoMargem && !/^\\d{1,2}px$/.test(D.logoMargem)) D.logoMargem = undefined;\n  D.whatsapp = String(D.whatsapp || '').replace(/\\D/g, '');\n  D.instagram = String(D.instagram || '').replace(/[^\\w.]/g, '');\n  (D.categorias || []).forEach(c => (c.itens || []).forEach(it => { if (it.img) it.img = img(it.img); if (it.imgAjuste) it.imgAjuste = ajuste(it.imgAjuste); }));\n})();\nconst $ = s => document.querySelector(s);\nconst esc = s => String(s ?? '').replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst brl = v => Number(v).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});\nconst DIAS = ['dom','seg','ter','qua','qui','sex','sab'];\nconst NOMES = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];\nconst ICO = {\n  zap:'<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z\"/><\/svg>',\n  insta:'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/><\/svg>',\n  mapa:'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/><\/svg>',\n  site:'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18\"/><\/svg>'\n};\n\nconst itens = [];\nD.categorias.forEach((c, ci) => c.itens.forEach((it, ii) => { it.id = ci + '-' + ii; it.cat = ci; it.emoji = it.emoji || c.emoji; itens.push(it); }));\nconst porId = id => itens.find(i => i.id === id);\nconst CHAVE = 'cardapio-' + D.slug;\nlet carrinho = [];\ntry { carrinho = JSON.parse(localStorage.getItem(CHAVE) || '[]').filter(l => porId(l.id)); } catch (e) { carrinho = []; }\nconst salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); } catch (e) {} };\n\nconst min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };\nfunction status() {\n  const H = D.horarios; if (!H) return null;\n  const n = new Date(), d = n.getDay(), m = n.getHours() * 60 + n.getMinutes();\n  const ontem = H[DIAS[(d + 6) % 7]], hoje = H[DIAS[d]];\n  if (ontem) { const a = min(ontem[0]), f = min(ontem[1]); if (f < a && m < f) return {on:true, t:'Aberto até ' + ontem[1]}; }\n  if (hoje) {\n    const a = min(hoje[0]), f = min(hoje[1]);\n    if (m >= a && (f < a || m < f)) return {on:true, t:'Aberto até ' + hoje[1]};\n    if (m < a) return {on:false, t:'Fechado · abre hoje às ' + hoje[0]};\n  }\n  for (let i = 1; i <= 7; i++) { const h = H[DIAS[(d + i) % 7]]; if (h) return {on:false, t:'Fechado · abre ' + (i === 1 ? 'amanhã' : NOMES[(d + i) % 7]) + ' às ' + h[0]}; }\n  return {on:false, t:'Fechado'};\n}\n\nconst E = D.entrega || {};\nconst AG = D.modo === 'agenda';      // estética, salão etc.: tabela de serviços com pedido de agendamento\nconst ORC = D.modo === 'orcamento';  // distribuidora, atacado: catálogo sem preço, pedido de orçamento\nconst iniciais = D.nome.split(/\\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();\nconst TXT = {\n  ver: ORC ? 'Ver orçamento' : AG ? 'Ver agendamento' : 'Ver pedido',\n  add: ORC ? 'Adicionar ao orçamento' : 'Adicionar',\n  folha: ORC ? 'Seu pedido de orçamento' : AG ? 'Seu agendamento' : 'Seu pedido',\n  busca: AG ? 'Buscar serviço' : ORC ? 'Buscar produto' : 'Buscar no cardápio',\n  rodape: AG ? 'Tabela de serviços' : ORC ? 'Catálogo digital' : 'Cardápio digital'\n};\nif (D.cor2) document.documentElement.style.setProperty('--cor2', D.cor2);\nif (D.logoFundo) document.documentElement.style.setProperty('--logo-bg', D.logoFundo);\nif (D.logoAjuste) document.documentElement.style.setProperty('--logo-fit', D.logoAjuste);\nif (D.logoMargem) document.documentElement.style.setProperty('--logo-pad', D.logoMargem);\n\n// tamanhos: [{nome, preco}] ; preço da linha vem do tamanho escolhido\nconst tamDe = (it, t) => it.tamanhos && it.tamanhos[t];\nconst precoDe = (it, t) => { const tm = tamDe(it, t); return tm && tm.preco != null ? tm.preco : (it.preco || 0); };\nconst temPreco = it => !ORC && (it.preco != null || (it.tamanhos || []).some(t => t.preco != null));\nfunction precoTxt(it) {\n  if (!temPreco(it)) return '';\n  if (it.tamanhos && it.tamanhos.some(t => t.preco != null)) return '<small>a partir de <\/small>' + brl(Math.min(...it.tamanhos.filter(t => t.preco != null).map(t => t.preco)));\n  return (it.aPartir ? '<small>a partir de <\/small>' : '') + brl(it.preco) + (it.de ? `<s>${brl(it.de)}<\/s>` : '');\n}\nconst fig = (it, cls) => it.img\n  ? `<img class=\"fig ${cls}\" src=\"${esc(it.img)}\" alt=\"${esc(it.nome)}\" loading=\"lazy\"${it.imgAjuste ? ` style=\"object-fit:${esc(it.imgAjuste)}\"` : ''}>`\n  : `<div class=\"fig tile ${cls}\" aria-hidden=\"true\">${esc(it.emoji || it.nome.trim()[0].toUpperCase())}<\/div>`;\nconst rapido = it => !it.esgotado && !(it.tamanhos && it.tamanhos.length > 1);\n\nfunction render() {\n  const st = status();\n  const chips = [];\n  if (st) chips.push(`<span class=\"chip ${st.on ? 'aberto' : 'fechado'}\">● ${esc(st.t)}<\/span>`);\n  if (E.delivery) chips.push(`<span class=\"chip\">Entrega ${E.taxa ? brl(E.taxa) : (ORC ? '' : 'grátis')}<\/span>`.replace('Entrega <\/span>', 'Entrega<\/span>'));\n  if (E.retirada) chips.push(`<span class=\"chip\">Retirada no local<\/span>`);\n  if (E.pedidoMinimo) chips.push(`<span class=\"chip\">Pedido mín. ${brl(E.pedidoMinimo)}<\/span>`);\n  if (E.tempo) chips.push(`<span class=\"chip\">${esc(E.tempo)}<\/span>`);\n  if (AG) chips.push('<span class=\"chip\">Agendamento pelo WhatsApp<\/span>');\n  if (ORC) chips.push('<span class=\"chip\">Orçamento pelo WhatsApp<\/span>');\n  const acoes = [];\n  if (D.whatsapp) acoes.push(`<a href=\"https://wa.me/${esc(D.whatsapp)}\" target=\"_blank\" rel=\"noopener\">${ICO.zap}WhatsApp<\/a>`);\n  if (D.instagram) acoes.push(`<a href=\"https://instagram.com/${esc(D.instagram)}\" target=\"_blank\" rel=\"noopener\">${ICO.insta}Instagram<\/a>`);\n  if (D.site) acoes.push(`<a href=\"${esc(D.site)}\" target=\"_blank\" rel=\"noopener\">${ICO.site}Site<\/a>`);\n  if (D.endereco) acoes.push(`<a href=\"${esc(D.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.nome + ' ' + D.endereco))}\" target=\"_blank\" rel=\"noopener\">${ICO.mapa}Como chegar<\/a>`);\n\n  let faixa = '';\n  if (D.faixa) faixa = `<div class=\"demo\">${D.faixaTitulo ? `<b>${esc(D.faixaTitulo)}<\/b> ` : ''}${esc(D.faixa)}<\/div>`;\n  else if (D.demo) faixa = AG ? '<div class=\"demo\"><b>Tabela de serviços de demonstração.<\/b> Escolha os serviços e veja como o pedido de agendamento chega no WhatsApp.<\/div>'\n                              : '<div class=\"demo\"><b>Cardápio de demonstração.<\/b> Monte um pedido e veja como ele chega no WhatsApp.<\/div>';\n\n  // destaques: itens marcados com \"destaque\" (ou, se nenhum, os que têm etiqueta)\n  let dest = itens.filter(i => i.destaque && !i.esgotado);\n  if (!dest.length) dest = itens.filter(i => i.tag && !i.esgotado);\n  const destHtml = dest.length >= 2 ? `<div class=\"dest wrap\"><h2>${esc(D.destaquesTitulo || (AG ? 'Mais procurados' : 'Mais pedidos'))}<\/h2><div class=\"trilho\">${dest.slice(0, 10).map(it => `\n      <div class=\"mini\" data-id=\"${it.id}\" role=\"button\" tabindex=\"0\">\n        ${fig(it, '')}${it.tag ? `<span class=\"tag\">${esc(it.tag)}<\/span>` : ''}\n        ${rapido(it) ? '<span class=\"mais\" data-add aria-label=\"Adicionar\">+<\/span>' : ''}\n        <b>${esc(it.nome)}<\/b><div class=\"pr\">${temPreco(it) ? precoTxt(it).replace(/<small>a partir de <\\/small>/, 'a partir de ') : (it.tamanhos ? esc(it.tamanhos.map(t => t.nome).join(' · ')) : 'Sob consulta')}<\/div>\n      <\/div>`).join('')}<\/div><\/div>` : '';\n\n  $('#app').innerHTML = `\n  ${faixa}\n  <div class=\"wrap\">\n    <div class=\"capa${D.capa ? ' foto' : ''}\"${D.capa ? ` style=\"background-image:url('${esc(D.capa)}')\"` : ''}>${D.capa ? '' : '<i class=\"bolha b1\"><\/i><i class=\"bolha b2\"><\/i><i class=\"bolha b3\"><\/i><i class=\"bolha b4\"><\/i>'}${D.capaLogo ? `<img class=\"marca\" src=\"${esc(D.capaLogo)}\" alt=\"\">` : ''}<\/div>\n    <header class=\"topo\">\n      <div class=\"logo${D.logo ? ' img' : ''}\">${D.logo ? `<img src=\"${esc(D.logo)}\" alt=\"${esc(D.nome)}\">` : esc(iniciais)}<\/div>\n      <h1>${esc(D.nome)}<\/h1>\n      ${D.slogan ? `<p class=\"slogan\">${esc(D.slogan)}<\/p>` : ''}\n      ${D.endereco ? `<p class=\"slogan\">${esc(D.endereco)}<\/p>` : ''}\n      ${D.selos && D.selos.length ? `<div class=\"selos\">${D.selos.map(s => `<span>${esc(s)}<\/span>`).join('')}<\/div>` : ''}\n      <div class=\"chips\">${chips.join('')}<\/div>\n      ${acoes.length ? `<div class=\"acoes\">${acoes.join('')}<\/div>` : ''}\n    <\/header>\n    ${D.aviso ? `<div class=\"aviso\">${esc(D.aviso)}<\/div>` : ''}\n  <\/div>\n  ${destHtml}\n  <div class=\"barra-topo\"><div class=\"wrap\">\n    <div class=\"busca\"><input id=\"busca\" type=\"search\" placeholder=\"${TXT.busca}\" autocomplete=\"off\"><\/div>\n    <nav class=\"cats\" id=\"cats\">${D.categorias.map((c, i) => `<button data-cat=\"${i}\">${c.emoji ? esc(c.emoji) + ' ' : ''}${esc(c.nome)}<\/button>`).join('')}<\/nav>\n  <\/div><\/div>\n  <main class=\"wrap\" id=\"lista\"><\/main>\n  <footer class=\"wrap\">${D.rodape ? esc(D.rodape) + '<br>' : ''}${TXT.rodape} por <a href=\"${VITRINE}\" target=\"_blank\" rel=\"noopener\">Cardápio Direto<\/a><\/footer>\n  <div class=\"flutuante\" id=\"flut\" hidden><button id=\"abrirCarrinho\"><span class=\"qtd\" id=\"flutQtd\"><\/span><span>${TXT.ver}<\/span><span id=\"flutTot\"><\/span><\/button><\/div>\n  <div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"><\/div>\n  <div class=\"fundo\" id=\"fundo\"><\/div>\n  <div class=\"folha\" id=\"folha\" role=\"dialog\" aria-modal=\"true\"><\/div>`;\n\n  lista('');\n  $('#busca').addEventListener('input', e => lista(e.target.value));\n  $('#cats').addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    const s = document.getElementById('cat-' + b.dataset.cat);\n    if (s) window.scrollTo({top: s.getBoundingClientRect().top + scrollY - 108, behavior: 'smooth'});\n  });\n  const clique = e => {\n    const b = e.target.closest('[data-id]'); if (!b) return;\n    const it = porId(b.dataset.id);\n    if (e.target.closest('[data-add]') && rapido(it)) adicionar(it.id, 0, 1, '');\n    else abrirItem(it.id);\n  };\n  $('#lista').addEventListener('click', clique);\n  const tr = document.querySelector('.trilho');\n  if (tr) { tr.addEventListener('click', clique); tr.addEventListener('keydown', e => { if (e.key === 'Enter') clique(e); }); }\n  $('#lista').addEventListener('keydown', e => { if (e.key === 'Enter') clique(e); });\n  $('#abrirCarrinho').addEventListener('click', abrirCarrinho);\n  $('#fundo').addEventListener('click', fecharFolha);\n  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharFolha(); });\n  atualizarBarra();\n}\n\nfunction cardItem(it) {\n  const tams = ORC && it.tamanhos ? `<div class=\"tams-mini\">${it.tamanhos.map(t => `<span>${esc(t.nome)}<\/span>`).join('')}<\/div>` : '';\n  return `<div class=\"item rev${it.esgotado ? ' esgotado' : ''}\" data-id=\"${it.id}\" role=\"button\" tabindex=\"0\">\n    <div class=\"txt\">\n      ${it.esgotado ? '<span class=\"tag\">Esgotado<\/span>' : it.tag ? `<span class=\"tag\">${esc(it.tag)}<\/span>` : ''}\n      <h3>${esc(it.nome)}<\/h3>\n      ${it.desc ? `<p>${esc(it.desc)}<\/p>` : ''}\n      ${temPreco(it) ? `<div class=\"preco\">${precoTxt(it)}<\/div>` : tams}\n    <\/div>\n    <div class=\"lado\">${fig(it, '')}${rapido(it) ? '<span class=\"mais\" data-add aria-label=\"Adicionar\">+<\/span>' : ''}<\/div>\n  <\/div>`;\n}\n\nlet obs = null, obsRev = null;\nfunction lista(q) {\n  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');\n  const termo = norm(q.trim());\n  let html = '';\n  D.categorias.forEach((c, ci) => {\n    const its = c.itens.filter(it => !termo || norm(it.nome + ' ' + (it.desc || '')).includes(termo));\n    if (!its.length) return;\n    html += `<section id=\"cat-${ci}\"><h2 class=\"sec-tit\">${c.emoji ? esc(c.emoji) + ' ' : ''}${esc(c.nome)}<small>${its.length} ${its.length === 1 ? 'item' : 'itens'}<\/small><\/h2>${its.map(cardItem).join('')}<\/section>`;\n  });\n  $('#lista').innerHTML = html || '<div class=\"vazio\">Nada encontrado.<\/div>';\n  if (obs) obs.disconnect();\n  obs = new IntersectionObserver(ents => {\n    ents.forEach(en => {\n      if (!en.isIntersecting) return;\n      const i = en.target.id.split('-')[1];\n      document.querySelectorAll('#cats button').forEach(b => b.classList.toggle('ativo', b.dataset.cat === i));\n      const ativo = document.querySelector('#cats button.ativo');\n      if (ativo) ativo.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});\n    });\n  }, {rootMargin: '-120px 0px -65% 0px'});\n  document.querySelectorAll('#lista section').forEach(s => obs.observe(s));\n  if (obsRev) obsRev.disconnect();\n  obsRev = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); obsRev.unobserve(en.target); } }), {rootMargin: '0px 0px -30px 0px'});\n  document.querySelectorAll('.rev').forEach(el => obsRev.observe(el));\n}\n\nfunction abrirFolha(html) { $('#folha').innerHTML = html; $('#folha').scrollTop = 0; $('#folha').classList.add('on'); $('#fundo').classList.add('on'); document.body.style.overflow = 'hidden'; }\nfunction fecharFolha() { $('#folha').classList.remove('on'); $('#fundo').classList.remove('on'); document.body.style.overflow = ''; }\n\nlet toastT = null;\nfunction toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }\n\nfunction adicionar(id, t, q, o) {\n  const ex = carrinho.find(l => l.id === id && (l.t || 0) === t && l.obs === o);\n  if (ex) ex.q += q; else carrinho.push({id, t, q, obs: o});\n  salvar(); atualizarBarra();\n  const b = $('#abrirCarrinho'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo');\n  const it = porId(id), tm = tamDe(it, t);\n  toast('✓ ' + q + 'x ' + it.nome + (tm ? ' · ' + tm.nome : '') + (ORC ? ' no orçamento' : ' no pedido'));\n}\n\nfunction abrirItem(id) {\n  const it = porId(id); let q = 1, t = 0;\n  const tams = it.tamanhos && it.tamanhos.length ? it.tamanhos : null;\n  const valor = () => temPreco(it) ? brl(precoDe(it, t) * q) : '';\n  abrirFolha(`\n    <div class=\"cab\"><h3>${esc(it.nome)}<\/h3><button class=\"fechar\" data-f aria-label=\"Fechar\">×<\/button><\/div>\n    <div class=\"corpo\">\n      ${it.img ? `<img class=\"det-img${it.imgAjuste === 'contain' ? ' contain' : ''}\" src=\"${esc(it.img)}\" alt=\"${esc(it.nome)}\">` : ''}\n      ${it.desc ? `<p class=\"det-desc\">${esc(it.desc)}<\/p>` : ''}\n      ${temPreco(it) && !tams ? `<p class=\"det-preco\">${precoTxt(it).replace(/<s>.*<\\/s>/, '')}<\/p>` : ''}\n      ${tams ? `<label class=\"campo\">${esc(it.tamanhosTitulo || 'Escolha o tamanho')}<\/label>\n      <div class=\"opcoes\">${tams.map((tm, i) => `<label><input type=\"radio\" name=\"tam\" value=\"${i}\"${i === 0 ? ' checked' : ''}><span>${esc(tm.nome)}${!ORC && tm.preco != null ? `<small>${brl(tm.preco)}<\/small>` : ''}<\/span><\/label>`).join('')}<\/div>` : ''}\n      <label class=\"campo\" for=\"obs\">Alguma observação?<\/label>\n      <textarea id=\"obs\" class=\"campo-in\" placeholder=\"${AG ? 'Ex.: primeira vez, região, alguma dúvida...' : ORC ? 'Ex.: sabor, quantidade por semana, alguma dúvida...' : 'Ex.: sem cebola, ponto da carne...'}\" maxlength=\"140\"><\/textarea>\n      <div class=\"linha-acao\">\n        <div class=\"contador\"><button data-m aria-label=\"Menos\">−<\/button><span id=\"q\">1<\/span><button data-p aria-label=\"Mais\">+<\/button><\/div>\n        <button class=\"btn\" id=\"add\"${temPreco(it) ? '' : ' style=\"justify-content:center\"'}><span>${TXT.add}<\/span><span id=\"addv\">${valor()}<\/span><\/button>\n      <\/div>\n    <\/div>`);\n  const f = $('#folha');\n  f.querySelector('[data-f]').onclick = fecharFolha;\n  const up = () => { $('#q').textContent = q; $('#addv').textContent = valor(); };\n  f.querySelectorAll('input[name=tam]').forEach(r => r.onchange = () => { t = +r.value; up(); });\n  f.querySelector('[data-m]').onclick = () => { q = Math.max(1, q - 1); up(); };\n  f.querySelector('[data-p]').onclick = () => { q = Math.min(99, q + 1); up(); };\n  $('#add').onclick = () => { adicionar(id, t, q, $('#obs').value.trim()); fecharFolha(); };\n}\n\nconst subtotal = () => carrinho.reduce((s, l) => s + precoDe(porId(l.id), l.t || 0) * l.q, 0);\nconst qtdTotal = () => carrinho.reduce((s, l) => s + l.q, 0);\nfunction atualizarBarra() {\n  const n = qtdTotal();\n  $('#flut').hidden = !n;\n  $('#flutQtd').textContent = n;\n  $('#flutTot').textContent = ORC ? (n === 1 ? '1 item' : n + ' itens') : brl(subtotal());\n}\n\nlet tipo = E.delivery ? 'entrega' : 'retirada';\nfunction abrirCarrinho() {\n  const pags = D.pagamentos && D.pagamentos.length ? D.pagamentos : ['Pix', 'Cartão', 'Dinheiro'];\n  const linhas = carrinho.map((l, i) => {\n    const it = porId(l.id), tm = tamDe(it, l.t || 0), pu = precoDe(it, l.t || 0);\n    return `<div class=\"ln\">${fig(it, '')}<div class=\"nm\"><b>${esc(it.nome)}<\/b>${tm ? `<small>${esc(tm.nome)}<\/small>` : ''}${l.obs ? `<small>Obs.: ${esc(l.obs)}<\/small>` : ''}${ORC ? '' : `<small>${brl(pu)} cada<\/small>`}<\/div>\n      <div style=\"display:flex;flex-direction:column;align-items:flex-end;gap:6px\">${ORC ? '' : `<span class=\"vl\">${brl(pu * l.q)}<\/span>`}\n      <div class=\"contador\"><button data-menos=\"${i}\">−<\/button><span>${l.q}<\/span><button data-mais=\"${i}\">+<\/button><\/div><\/div><\/div>`;\n  }).join('');\n  const taxa = tipo === 'entrega' && !ORC ? (E.taxa || 0) : 0;\n  abrirFolha(`\n    <div class=\"cab\"><h3>${TXT.folha}<\/h3><button class=\"fechar\" data-f aria-label=\"Fechar\">×<\/button><\/div>\n    <div class=\"corpo\">\n      ${linhas}\n      ${ORC ? '<p class=\"nota\" style=\"text-align:left\">A loja responde pelo WhatsApp com os valores e o prazo de entrega.<\/p>' : `<div class=\"tot\">\n        <div><span>Subtotal<\/span><span>${brl(subtotal())}<\/span><\/div>\n        ${tipo === 'entrega' ? `<div><span>Taxa de entrega<\/span><span>${taxa ? brl(taxa) : 'Grátis'}<\/span><\/div>` : ''}\n        <div class=\"g\"><span>${AG ? 'Total estimado' : 'Total'}<\/span><span>${brl(subtotal() + taxa)}<\/span><\/div>\n      <\/div>`}\n      ${E.delivery && E.retirada ? `<label class=\"campo\">Como prefere receber?<\/label><div class=\"opcoes\">\n        <label><input type=\"radio\" name=\"tipo\" value=\"entrega\"${tipo === 'entrega' ? ' checked' : ''}><span>Entrega<\/span><\/label>\n        <label><input type=\"radio\" name=\"tipo\" value=\"retirada\"${tipo === 'retirada' ? ' checked' : ''}><span>Retirar no local<\/span><\/label><\/div>` : ''}\n      <label class=\"campo\" for=\"nome\">Seu nome<\/label>\n      <input id=\"nome\" class=\"campo-in\" autocomplete=\"name\" maxlength=\"60\">\n      ${ORC ? `<label class=\"campo\" for=\"empresa\">Nome da sua loja (se tiver)<\/label>\n      <input id=\"empresa\" class=\"campo-in\" autocomplete=\"organization\" maxlength=\"80\" placeholder=\"Ex.: Açaiteria do Bairro\">` : ''}\n      ${AG ? `<label class=\"campo\" for=\"quando\">Dia e horário de preferência<\/label>\n      <input id=\"quando\" class=\"campo-in\" maxlength=\"80\" placeholder=\"Ex.: terça à tarde ou sábado de manhã\">` : ''}\n      ${tipo === 'entrega' ? `<label class=\"campo\" for=\"end\">${ORC ? 'Endereço ou cidade para entrega' : 'Endereço de entrega'}<\/label>\n      <textarea id=\"end\" class=\"campo-in\" autocomplete=\"street-address\" maxlength=\"200\" placeholder=\"Rua, número, bairro${ORC ? ' e cidade' : ' e ponto de referência'}\"><\/textarea>` : ''}\n      ${ORC ? '' : `<label class=\"campo\" for=\"pag\">Forma de pagamento<\/label>\n      <select id=\"pag\" class=\"campo-in\">${pags.map(p => `<option>${esc(p)}<\/option>`).join('')}<\/select>\n      <div id=\"trocoBox\" hidden><label class=\"campo\" for=\"troco\">Troco para quanto?<\/label><input id=\"troco\" class=\"campo-in\" inputmode=\"decimal\" placeholder=\"Ex.: 50\" maxlength=\"10\"><\/div>`}\n      <p class=\"erro\" id=\"erro\"><\/p>\n      <button class=\"btn cheio\" id=\"enviar\">${ICO.zap}${ORC ? 'Pedir orçamento pelo WhatsApp' : AG ? 'Pedir agendamento pelo WhatsApp' : 'Enviar pedido pelo WhatsApp'}<\/button>\n      <p class=\"nota\">Você vai revisar a mensagem no WhatsApp antes de enviar.<\/p>\n    <\/div>`);\n  const f = $('#folha');\n  const lembrar = () => { try { sessionStorage.setItem(CHAVE + '-f', JSON.stringify({n: $('#nome').value, e: $('#end') ? $('#end').value : undefined, l: $('#empresa') ? $('#empresa').value : undefined})); } catch (e) {} };\n  try { const v = JSON.parse(sessionStorage.getItem(CHAVE + '-f') || '{}'); if (v.n) $('#nome').value = v.n; if (v.e && $('#end')) $('#end').value = v.e; if (v.l && $('#empresa')) $('#empresa').value = v.l; } catch (e) {}\n  f.querySelector('[data-f]').onclick = fecharFolha;\n  f.querySelectorAll('[data-menos]').forEach(b => b.onclick = () => { lembrar(); const l = carrinho[b.dataset.menos]; l.q--; if (l.q <= 0) carrinho.splice(b.dataset.menos, 1); salvar(); atualizarBarra(); carrinho.length ? abrirCarrinho() : fecharFolha(); });\n  f.querySelectorAll('[data-mais]').forEach(b => b.onclick = () => { lembrar(); carrinho[b.dataset.mais].q++; salvar(); atualizarBarra(); abrirCarrinho(); });\n  f.querySelectorAll('input[name=tipo]').forEach(r => r.onchange = () => { lembrar(); tipo = r.value; abrirCarrinho(); });\n  const pag = $('#pag'), tb = $('#trocoBox');\n  if (pag) { const ver = () => { tb.hidden = !/dinheiro/i.test(pag.value); }; pag.onchange = ver; ver(); }\n  $('#enviar').onclick = () => enviar(taxa);\n}\n\nfunction enviar(taxa) {\n  const nome = $('#nome').value.trim(), end = $('#end') ? $('#end').value.trim() : '';\n  const pag = $('#pag') ? $('#pag').value : '', troco = $('#troco') ? $('#troco').value.trim() : '';\n  const erro = $('#erro');\n  if (!nome) { erro.textContent = 'Coloque seu nome.'; return; }\n  if (tipo === 'entrega' && !end) { erro.textContent = ORC ? 'Coloque o endereço ou a cidade para entrega.' : 'Coloque o endereço de entrega.'; return; }\n  if (!ORC && tipo === 'entrega' && E.pedidoMinimo && subtotal() < E.pedidoMinimo) { erro.textContent = 'O pedido mínimo para entrega é ' + brl(E.pedidoMinimo) + '.'; return; }\n  const L = [];\n  if (D.rascunho) L.push('(TESTE do rascunho do catálogo digital)');\n  else if (D.demo) L.push(AG ? '(TESTE da tabela de serviços de demonstração)' : '(PEDIDO DE TESTE do cardápio de demonstração)');\n  L.push((ORC ? '*Pedido de orçamento: ' : AG ? '*Pedido de agendamento: ' : '*Novo pedido: ') + D.nome + '*', '');\n  carrinho.forEach(l => {\n    const it = porId(l.id), tm = tamDe(it, l.t || 0);\n    L.push(l.q + 'x ' + it.nome + (tm ? ' · ' + tm.nome : '') + (ORC ? '' : ' (' + brl(precoDe(it, l.t || 0) * l.q) + ')'));\n    if (l.obs) L.push('   Obs.: ' + l.obs);\n  });\n  L.push('');\n  if (!ORC) {\n    if (!AG) L.push('Subtotal: ' + brl(subtotal()));\n    if (tipo === 'entrega') L.push('Entrega: ' + (taxa ? brl(taxa) : 'grátis'));\n    L.push('*' + (AG ? 'Total estimado: ' : 'Total: ') + brl(subtotal() + taxa) + '*', '');\n  }\n  L.push('Nome: ' + nome);\n  if (ORC) { const em = $('#empresa').value.trim(); if (em) L.push('Loja: ' + em); }\n  if (AG) { const q = $('#quando').value.trim(); if (q) L.push('Preferência de horário: ' + q); }\n  else L.push(tipo === 'entrega' ? (ORC ? 'Entrega em: ' : 'Entregar em: ') + end : 'Vou retirar no local');\n  if (!ORC) L.push('Pagamento: ' + pag + (/dinheiro/i.test(pag) && troco ? ' (troco para R$ ' + troco + ')' : ''));\n  try { sessionStorage.setItem(CHAVE + '-f', JSON.stringify({n: nome, e: end, l: $('#empresa') ? $('#empresa').value : undefined})); } catch (e) {}\n  if (!D.whatsapp) { previaPedido(L.join('\\n')); return; }\n  window.open('https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(L.join('\\n')), '_blank', 'noopener');\n}\n// exemplo ou demonstração (sem WhatsApp da loja): mostra a mensagem que chegaria no WhatsApp\nfunction previaPedido(txt) {\n  const fundo = document.createElement('div');\n  fundo.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:grid;place-items:center;padding:16px';\n  const bx = document.createElement('div');\n  bx.style.cssText = 'background:#fff;border-radius:18px;max-width:380px;width:100%;padding:20px;font:15px Inter,system-ui,sans-serif;color:#1a1a1a';\n  const t = document.createElement('b'); t.textContent = 'É assim que o pedido chega no WhatsApp da loja:';\n  const m = document.createElement('pre'); m.textContent = txt;\n  m.style.cssText = 'white-space:pre-wrap;background:#dcf8c6;border-radius:12px;padding:12px;margin:12px 0;font:13.5px/1.45 Inter,system-ui,sans-serif;max-height:50vh;overflow:auto';\n  const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'Entendi';\n  ok.style.cssText = 'width:100%;padding:12px;border:0;border-radius:12px;background:#1a1a1a;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer';\n  ok.onclick = () => fundo.remove(); fundo.onclick = e => { if (e.target === fundo) fundo.remove(); };\n  bx.append(t, m, ok); fundo.append(bx); document.body.append(fundo);\n}\n\nrender();\nsetInterval(() => { const st = status(); const c = document.querySelector('.chip.aberto,.chip.fechado'); if (st && c) { c.className = 'chip ' + (st.on ? 'aberto' : 'fechado'); c.textContent = '● ' + st.t; } }, 60000);\n<\/script>\n<\/body>\n<\/html>\n";
+const CFG = {"base": "https://cardapiodireto.github.io", "precos": {"cardapio": 297, "site": 399, "logo": 99}, "api": "https://cardapio-direto.cardapio-direto-servidor.workers.dev"};
+/* Código compartilhado (sem DOM): a página /criar/ e o servidor montam o cardápio e o site com estas mesmas funções.
+   Fonte: template/montar.js. O gerar.py copia para criar.html e para servidor/src/gerado/montar.js. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => Number(v).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const digitos = s => String(s || '').replace(/\D/g, '');
+const zap = s => { let d = digitos(s); if (d.length === 10 || d.length === 11) d = '55' + d; return d.length >= 12 && d.length <= 13 ? d : ''; };
+const num = v => { v = String(v ?? '').trim().replace(/[^\d.,]/g, ''); if (!v) return null; if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.'); const n = parseFloat(v); return isFinite(n) ? n : null; };
+const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sua-loja';
+
+const TIPOS = {
+  hamburgueria: {n:'Hamburgueria', e:'🍔', g:'comida', cor:'#d9480f', f:'uma hamburgueria'},
+  pizzaria: {n:'Pizzaria', e:'🍕', g:'comida', cor:'#c92a2a', f:'uma pizzaria'},
+  acai: {n:'Açaí e sorvete', e:'🍇', g:'comida', cor:'#5f3dc4', f:'uma açaiteria'},
+  lanchonete: {n:'Lanchonete', e:'🥪', g:'comida', cor:'#e67700', f:'uma lanchonete'},
+  marmitaria: {n:'Marmitaria', e:'🍱', g:'comida', cor:'#2b8a3e', f:'uma marmitaria'},
+  japones: {n:'Japonês', e:'🍣', g:'comida', cor:'#c2255c', f:'um restaurante japonês'},
+  doceria: {n:'Doceria e café', e:'🍰', g:'comida', cor:'#a6536d', f:'uma doceria e cafeteria'},
+  restaurante: {n:'Restaurante', e:'🍽️', g:'comida', cor:'#b35c1e', f:'um restaurante'},
+  estetica: {n:'Estética', e:'✨', g:'servico', cor:'#a14a6b', f:'um espaço de estética'},
+  sobrancelhas: {n:'Sobrancelha e cílios', e:'👁️', g:'servico', cor:'#8c5a3c', f:'um estúdio de sobrancelhas e cílios'},
+  salao: {n:'Salão de beleza', e:'💇‍♀️', g:'servico', cor:'#9c36b5', f:'um salão de beleza'},
+  barbearia: {n:'Barbearia', e:'💈', g:'servico', cor:'#1f3a5f', f:'uma barbearia'},
+  manicure: {n:'Manicure', e:'💅', g:'servico', cor:'#d6336c', f:'um espaço de manicure e pedicure'},
+  loja: {n:'Loja e outros', e:'🛍️', g:'loja', cor:'#0b7285', f:'uma loja'}
+};
+const ESTILOS = {
+  moderno: {n:'Moderno', f:'"Bricolage Grotesque"', w:800},
+  elegante: {n:'Elegante', f:'"Playfair Display"', w:800},
+  divertido: {n:'Divertido', f:'Fredoka', w:700},
+  forte: {n:'Forte', f:'"Archivo Black"', w:400}
+};
+const PAGS = ['Pix','Cartão de crédito','Cartão de débito','Dinheiro','Vale-refeição'];
+const DIAS = ['seg','ter','qua','qui','sex','sab','dom'];
+const DN = {seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', sex:'Sexta', sab:'Sábado', dom:'Domingo'};
+const EXEMPLOS = {
+  hamburgueria: [['Burgers','🍔',[['Clássico','Blend de 160 g na brasa, queijo prato, alface, tomate e molho da casa',29.9],['Cheddar Bacon','Blend de 160 g, cheddar cremoso, bacon crocante e cebola caramelizada',34.9],['Duplo Smash','Dois smash de 90 g, queijo americano duplo, picles e molho especial',33.9]]],['Porções','🍟',[['Batata frita','Porção média, crocante por fora e macia por dentro',19.9],['Onion rings','Anéis de cebola empanados',22.9]]],['Bebidas','🥤',[['Refrigerante lata','350 ml',6.5],['Suco natural','500 ml, laranja ou limão',9]]]],
+  pizzaria: [['Pizzas salgadas','🍕',[['Margherita','Molho de tomate, muçarela e manjericão',49.9],['Calabresa','Calabresa fatiada e cebola',47.9],['Portuguesa','Presunto, ovo, cebola, ervilha e muçarela',54.9]]],['Pizzas doces','🍫',[['Brigadeiro','Chocolate e granulado',44.9]]],['Bebidas','🥤',[['Refrigerante 2 litros','',14]]]],
+  acai: [['Açaí no copo','🍇',[['Açaí 300 ml','Com 2 acompanhamentos',16],['Açaí 500 ml','Com 3 acompanhamentos',22],['Açaí 700 ml','Com 4 acompanhamentos',28]]],['Acompanhamentos','🍓',[['Leite Ninho','',3],['Morango','',4],['Nutella','',6]]]],
+  lanchonete: [['Lanches','🥪',[['X-Salada','Hambúrguer, queijo, alface e tomate',18],['X-Bacon','Hambúrguer, queijo e bacon',22],['X-Tudo','Hambúrguer, ovo, bacon, presunto e queijo',26]]],['Porções','🍟',[['Batata frita','Porção média',22]]],['Bebidas','🥤',[['Refrigerante lata','',6]]]],
+  marmitaria: [['Marmitas','🍱',[['Marmita pequena','Arroz, feijão, salada e 1 mistura',18],['Marmita grande','Arroz, feijão, salada e 2 misturas',24]]],['Bebidas','🥤',[['Refrigerante lata','',6]]]],
+  japones: [['Combinados','🍣',[['Combinado 20 peças','Sushis, uramakis e sashimis',69.9],['Combinado 40 peças','Para duas pessoas',129.9]]],['Temakis','🌯',[['Temaki de salmão','Salmão e cream cheese',29.9]]]],
+  doceria: [['Bolos e doces','🍰',[['Bolo de pote','Brigadeiro, Ninho com morango ou prestígio',14],['Fatia de bolo','Sabor do dia',12]]],['Cafés','☕',[['Cappuccino','',9],['Espresso','',6]]]],
+  restaurante: [['Pratos','🍽️',[['Prato executivo','Arroz, feijão, salada e carne do dia',29.9],['Parmegiana','Com arroz e fritas',42.9]]],['Bebidas','🥤',[['Suco natural','500 ml',9]]]],
+  estetica: [['Facial','✨',[['Limpeza de pele profunda','Higienização, extração, máscara calmante e hidratação. 1h30',150],['Peeling de diamante','Renova a pele e suaviza manchas e marcas. 50 min',120],['Microagulhamento','Para cicatrizes de acne e linhas finas',250,1]]],['Corporal','💆‍♀️',[['Drenagem linfática','Sessão de 1h',110],['Massagem relaxante','Sessão de 1h com óleos aromáticos',120]]]],
+  sobrancelhas: [['Sobrancelhas','👁️',[['Design de sobrancelha','Com pinça e linha',45],['Design com henna','Dura de 7 a 15 dias',60],['Brow lamination','Fios alinhados por semanas',120]]],['Cílios','✨',[['Extensão fio a fio','Aplicação completa',150],['Manutenção','Até 21 dias',90]]]],
+  salao: [['Cabelo','💇‍♀️',[['Corte feminino','Com lavagem e finalização',80],['Escova','',50],['Coloração','Valor conforme o comprimento',150,1]]],['Unhas','💅',[['Mão e pé','',55]]]],
+  barbearia: [['Cabelo','💈',[['Corte','Máquina e tesoura',45],['Corte + barba','',70]]],['Barba','🧔',[['Barba','Toalha quente e navalha',35]]]],
+  manicure: [['Unhas','💅',[['Mão','',30],['Pé','',35],['Mão e pé','',60]]],['Alongamento','✨',[['Alongamento em gel','Aplicação completa',150]]]],
+  loja: [['Produtos','🛍️',[['Produto 1','Descrição curta do produto',49.9],['Produto 2','Descrição curta do produto',79.9]]]]
+};
+const EMO = [[/burg|lanche|x-/i,'🍔'],[/pizza/i,'🍕'],[/bebida|refri|suco|drink/i,'🥤'],[/doce|sobremesa|bolo/i,'🍰'],[/a[çc]a[íi]/i,'🍇'],[/por[çc]/i,'🍟'],[/combo/i,'🍟'],[/sushi|temaki|japon|combinado/i,'🍣'],[/caf[ée]/i,'☕'],[/marmita|prato|almo[çc]o/i,'🍱'],[/facial|pele|rosto/i,'✨'],[/corp|massag|drenag/i,'💆‍♀️'],[/sobrancel|c[íi]lio/i,'👁️'],[/unha|manicure|p[ée]s?$/i,'💅'],[/cabelo|corte|escova/i,'💇‍♀️'],[/barba/i,'🧔'],[/depila/i,'🌸'],[/acompanh|adicion/i,'🍓']];
+const emojiDe = (n, S) => { for (const [r, e] of EMO) if (r.test(n || '')) return e; return (TIPOS[S.tipo] || TIPOS.loja).e; };
+const GENERICOS = new Set(['de','da','do','das','dos','e','&','a','o','the','studio','estudio','espaco','clinica','estetica','salao','barbearia','pizzaria','hamburgueria','lanchonete','acaiteria','acai','restaurante','doceria','marmitaria','loja','cafe','bar','casa']);
+function iniciais(nome) {
+  const ps = String(nome || '').split(/[\s\-–&+]+/).filter(Boolean);
+  const bons = ps.filter(p => !GENERICOS.has(p.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()));
+  const u = (bons.length ? bons : ps).map(p => p.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
+  if (!u.length) return 'SL';
+  return (u.length === 1 ? u[0].slice(0, 1) : u[0][0] + u[1][0]).toUpperCase();
+}
+function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgb2hex(r, g, b) { return '#' + [r, g, b].map(x => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join(''); }
+function mistura(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
+
+const horasPadrao = g => Object.fromEntries(DIAS.map(d => [d, g === 'comida' ? (d === 'seg' ? null : ['18:00', '23:00']) : (d === 'dom' ? null : d === 'sab' ? ['09:00', '14:00'] : ['09:00', '19:00'])]));
+const itemVazio = () => ({nome:'', preco:'', desc:'', img:''});
+const novo = () => ({nome:'', tipo:'', slogan:'', descricao:'', whatsapp:'', instagram:'', endereco:'', bairro:'', cidade:'Ribeirão Preto', horarios:horasPadrao('comida'), horasMexidas:false, delivery:true, retirada:true, taxa:'', pagamentos:['Pix','Cartão de crédito','Dinheiro'], cor:'', corOrigem:'', estilo:'moderno', logo:'', usarGerada:true, logoModelo:0, capa:'', cats:[{nome:'', emoji:'', itens:[itemVazio()]}], leva:{cardapio:true, site:true, logo:false}, pedidoIA:'', passo:1, maxPasso:1, slogIdx:0, exemplo:false});
+const LIM = {cats:30, itens:100, total:300, fotos:40, arquivoMB:15, pixels:40e6};
+const imgOk = u => typeof u === 'string' && u.length < 4e6 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : '';
+const corOk = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c : '';
+const instaOk = s => String(s || '').replace(/^@/, '').replace(/[^\w.]/g, '').slice(0, 30);
+const horaOk = h => typeof h === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(h);
+function sanear(o) { // confere tudo o que veio guardado no navegador antes de usar
+  const n = novo(), s = {...n}, txt = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+  if (!o || typeof o !== 'object') return n;
+  Object.entries({nome:60, slogan:80, descricao:600, pedidoIA:600, whatsapp:20, instagram:40, endereco:120, bairro:60, cidade:60, taxa:10}).forEach(([k, max]) => { if (k in o) s[k] = txt(o[k], max); });
+  s.tipo = TIPOS[o.tipo] ? o.tipo : '';
+  s.estilo = ESTILOS[o.estilo] ? o.estilo : 'moderno';
+  s.cor = corOk(o.cor); s.corOrigem = ['logo', 'manual'].includes(o.corOrigem) && s.cor ? o.corOrigem : '';
+  s.logo = imgOk(o.logo); s.capa = imgOk(o.capa);
+  s.usarGerada = !s.logo || o.usarGerada !== false;
+  s.logoModelo = [0, 1, 2, 3].includes(o.logoModelo) ? o.logoModelo : 0;
+  s.delivery = o.delivery !== false; s.retirada = o.retirada !== false;
+  s.horasMexidas = o.horasMexidas === true; s.exemplo = o.exemplo === true;
+  s.pagamentos = Array.isArray(o.pagamentos) ? o.pagamentos.filter(p => PAGS.includes(p)) : n.pagamentos;
+  const H = o.horarios && typeof o.horarios === 'object' ? o.horarios : {};
+  s.horarios = Object.fromEntries(DIAS.map(d => [d, Array.isArray(H[d]) && H[d].length === 2 && H[d].every(horaOk) ? [H[d][0], H[d][1]] : (H[d] === null ? null : n.horarios[d])]));
+  if (Array.isArray(o.cats)) {
+    s.cats = o.cats.slice(0, LIM.cats).filter(c => c && typeof c === 'object').map(c => ({nome:txt(c.nome, 40), emoji:txt(c.emoji, 8),
+      itens:(Array.isArray(c.itens) ? c.itens : []).slice(0, LIM.itens).filter(i => i && typeof i === 'object').map(i => ({nome:txt(i.nome, 80), preco:txt(String(i.preco ?? ''), 12), desc:txt(i.desc, 300), img:imgOk(i.img)}))}))
+      .filter(c => c.itens.length);
+    if (!s.cats.length) s.cats = n.cats;
+  }
+  const L = o.leva && typeof o.leva === 'object' ? o.leva : n.leva;
+  s.leva = {cardapio:!!L.cardapio, site:!!L.site, logo:!!L.logo};
+  s.passo = [1, 2, 3, 4, 5].includes(o.passo) ? o.passo : 1;
+  s.maxPasso = [1, 2, 3, 4, 5].includes(o.maxPasso) ? o.maxPasso : s.passo;
+  s.slogIdx = Number.isInteger(o.slogIdx) && o.slogIdx >= 0 ? o.slogIdx % 1000 : 0;
+  return s;
+}
+const tipoDe = S => TIPOS[S.tipo] || null;
+const grupoDe = S => (tipoDe(S) || {g:'comida'}).g;
+const corDe = S => corOk(S.cor) || (tipoDe(S) || {}).cor || '#e85d04';
+
+function categoriasDe(S) {
+  const cats = S.cats.map(c => ({nome:(c.nome || '').trim() || (grupoDe(S) === 'servico' ? 'Serviços' : 'Produtos'), emoji:(c.emoji || '').trim() || emojiDe(c.nome, S),
+    itens:c.itens.filter(i => (i.nome || '').trim()).map(i => { const o = {nome:i.nome.trim()}; if ((i.desc || '').trim()) o.desc = i.desc.trim(); const p = num(i.preco); if (p != null && p >= 0 && p < 1e6) o.preco = p; if (imgOk(i.img)) o.img = i.img; return o; })}))
+    .filter(c => c.itens.length);
+  if (cats.length) { let n = 0; cats.forEach(c => c.itens.forEach(i => { if (i.img && n < 8) { i.destaque = true; n++; } })); return {cats, exemplo:false}; }
+  const ex = (EXEMPLOS[S.tipo] || EXEMPLOS.hamburgueria).map(([nome, emoji, its]) => ({nome, emoji, itens:its.map(([n, d, p, ap]) => { const o = {nome:n, preco:p}; if (d) o.desc = d; if (ap) o.aPartir = true; return o; })}));
+  ex[0].itens.forEach(i => i.destaque = true);
+  return {cats:ex, exemplo:true};
+}
+function dadosCardapio(S, lg, op = {}) {
+  const t = tipoDe(S) || TIPOS.hamburgueria, g = t.g, {cats, exemplo} = categoriasDe(S);
+  const d = {slug:slug(S.nome), nome:(S.nome || '').trim() || 'Nome da sua loja', slogan:(S.slogan || '').trim(), cor:corDe(S), rascunho:!!op.rascunho,
+    faixaTitulo: exemplo ? 'Prévia com itens de exemplo.' : 'Prévia do seu ' + (g === 'servico' ? 'catálogo de serviços.' : 'cardápio.'),
+    faixa: exemplo ? 'Na etapa 4 você troca pelos seus ' + (g === 'servico' ? 'serviços.' : 'produtos.') : 'É assim que o seu cliente vai ver. Pode testar um pedido.',
+    whatsapp:zap(S.whatsapp), instagram:instaOk(S.instagram), endereco:[S.endereco, S.bairro].map(s => (s || '').trim()).filter(Boolean).join(' · '),
+    horarios:S.horarios, pagamentos:S.pagamentos.length ? S.pagamentos : ['Pix'], categorias:cats};
+  if (!op.rascunho) { delete d.faixaTitulo; delete d.faixa; }
+  if (g === 'servico') { d.modo = 'agenda'; d.selos = ['Agendamento pelo WhatsApp'].concat(S.pagamentos.includes('Pix') ? ['Aceita Pix'] : []); }
+  else { d.entrega = {delivery:!!S.delivery, retirada:!!S.retirada}; const tx = num(S.taxa); if (tx != null && tx >= 0 && tx < 1000 && S.delivery) d.entrega.taxa = tx; d.selos = [S.delivery && 'Entrega', S.retirada && 'Retirada', 'Pedido no WhatsApp'].filter(Boolean); }
+  if (d.endereco) d.maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([S.nome, S.endereco, S.bairro, S.cidade].filter(Boolean).join(' '));
+  if (lg) { d.logo = lg; d.logoFundo = '#fff'; d.logoAjuste = 'contain'; d.logoMargem = '6px'; }
+  if (imgOk(S.capa)) d.capa = S.capa;
+  return d;
+}
+function htmlCardapio(d, modelo, base, op = {}) {
+  if (!modelo) return '<p style="font:15px system-ui;padding:24px;color:#666">A prévia aparece quando a página é gerada pelo gerar.py.</p>';
+  const tit = esc(d.nome) + ' · ' + (d.modo === 'agenda' ? 'Serviços e agendamento' : 'Cardápio');
+  return modelo.split('__TITULO__').join(tit).split('__DESCRICAO__').join(esc(d.slogan)).split('__COR__').join(esc(d.cor))
+    .replace('__ROBOTS__', () => op.robots || '').split('__OGIMG__').join(esc(op.og || '')).replace('__VITRINE__', () => base + '/')
+    .replace('/*__DADOS__*/', () => JSON.stringify(d).replace(/<\//g, '<\\/'));
+}
+function htmlQR(d, url, modelo) {
+  const ag = d.modo === 'agenda', orc = d.modo === 'orcamento', js = t => JSON.stringify(t).replace(/<\//g, '<\\/');
+  return modelo.split('__NOME_JS__').join(js(d.nome)).split('__URL_JS__').join(js(url)).split('__NOME__').join(esc(d.nome)).split('__COR__').join(esc(d.cor))
+    .split('__TOPO__').join(ag ? 'Serviços' : orc ? 'Catálogo' : 'Cardápio')
+    .split('__FRASE__').join(ag ? 'Aponte a câmera do celular, escolha e agende pelo WhatsApp' : orc ? 'Aponte a câmera do celular, escolha e peça o orçamento pelo WhatsApp' : 'Aponte a câmera do celular, escolha e peça pelo WhatsApp');
+}
+function descSugeridaDe(S) {
+  const t = tipoDe(S) || TIPOS.loja, nome = (S.nome || '').trim() || 'A loja', onde = (S.bairro ? `no ${S.bairro.trim()}, ` : '') + `em ${(S.cidade || 'Ribeirão Preto').trim()}`;
+  if (t.g === 'servico') return `${nome} é ${t.f} ${onde}. Atendimento com hora marcada, produtos de qualidade e cuidado em cada detalhe, pra você sair se sentindo ainda melhor. Escolha o serviço e agende pelo WhatsApp.`;
+  if (t.g === 'comida') return `${nome} é ${t.f} ${onde}. Tudo feito na hora, com ingredientes escolhidos com carinho. Peça pelo cardápio digital e receba em casa${S.retirada ? ' ou retire no local' : ''}.`;
+  return `${nome} é ${t.f} ${onde}. Veja os produtos, escolha pelo celular e peça direto no WhatsApp.`;
+}
+const HH = h => String(h).replace(/^0?(\d+):(\d\d)$/, (m, a, b) => a + 'h' + (b === '00' ? '' : b));
+function resumoHoras(H) { // "Ter a Dom, 18h às 23h" (junta os dias seguidos com o mesmo horário)
+  const AB = {seg:'Seg', ter:'Ter', qua:'Qua', qui:'Qui', sex:'Sex', sab:'Sáb', dom:'Dom'}, g = [];
+  DIAS.forEach(k => { const v = H && Array.isArray(H[k]) ? HH(H[k][0]) + ' às ' + HH(H[k][1]) : ''; const u = g[g.length - 1]; if (u && u.v === v) u.f = k; else g.push({i:k, f:k, v}); });
+  return g.filter(x => x.v).map(x => (x.i === x.f ? AB[x.i] : AB[x.i] + ' a ' + AB[x.f]) + ', ' + x.v).join(' · ');
+}
+// Conteúdo extra do site escrito pela IA no servidor. Chega aqui só como texto: tudo é escapado na hora de montar.
+function extraOk(x) {
+  const t = (v, m) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, m) : '';
+  const L = (a, n) => Array.isArray(a) ? a.slice(0, n).filter(o => o && typeof o === 'object') : [];
+  const o = x && typeof x === 'object' ? x : {};
+  return {
+    destaques: L(o.destaques, 4).map(d => ({t:t(d.t, 50), x:t(d.x, 180)})).filter(d => d.t && d.x),
+    perguntas: L(o.perguntas, 8).map(d => ({p:t(d.p, 120), r:t(d.r, 400)})).filter(d => d.p && d.r),
+    chamada: o.chamada && typeof o.chamada === 'object' && t(o.chamada.t, 60) ? {t:t(o.chamada.t, 60), x:t(o.chamada.x, 180)} : null,
+    vitrine: Array.isArray(o.vitrine) ? [...new Set(o.vitrine.filter(i => Number.isInteger(i) && i >= 0 && i < 1000))].slice(0, 6) : [],
+    tema: o.tema === 'escuro' ? 'escuro' : 'claro'
+  };
+}
+function padraoSite(S, d) { // sem IA: destaques e perguntas montados só com os dados da loja
+  const g = (tipoDe(S) || TIPOS.loja).g, ag = d.modo === 'agenda', pg = d.pagamentos.join(', '), hr = resumoHoras(d.horarios), E = d.entrega || {};
+  const recebe = [E.delivery && ('entrega' + (E.taxa ? ` (taxa de ${brl(E.taxa)})` : '')), E.retirada && 'retirada no local'].filter(Boolean).join(' e ');
+  const destaques = ag ? [
+    {t:'Hora marcada', x:'Escolha o serviço e combine o melhor horário direto pelo WhatsApp.'},
+    hr && {t:'Horários', x:hr + '.'},
+    {t:'Pague como preferir', x:pg + '.'}] : [
+    {t:'Pedido fácil', x:'Escolha o que quiser e o pedido chega pronto no nosso WhatsApp.'},
+    recebe && {t:E.delivery ? 'Entrega' + (E.retirada ? ' e retirada' : '') : 'Retirada no local', x:recebe.charAt(0).toUpperCase() + recebe.slice(1) + '.'},
+    {t:'Pague como preferir', x:pg + '.'}];
+  const perguntas = [
+    ag ? {p:'Como faço para agendar?', r:'É só escolher o serviço e chamar no WhatsApp. A gente confirma o melhor horário pra você.'}
+       : {p:'Como faço o pedido?', r:'Escolha os itens e mande o pedido pelo WhatsApp. Ele chega pronto pra gente, com tudo o que você escolheu.'},
+    !ag && recebe && {p:g === 'comida' ? 'Vocês entregam?' : 'Como recebo a minha compra?', r:E.delivery ? `Sim! Fazemos entrega${E.taxa ? ` (taxa de ${brl(E.taxa)})` : ''}${E.retirada ? ' e você também pode retirar no local' : ''}.` : 'No momento, só com retirada no local.'},
+    {p:'Quais são as formas de pagamento?', r:pg + '.'},
+    hr && {p:'Qual é o horário de funcionamento?', r:hr + '.'},
+    d.endereco && {p:'Onde vocês ficam?', r:d.endereco + (S.cidade ? ', ' + S.cidade.trim() : '') + '.'}];
+  const chamada = ag ? {t:'Vamos agendar o seu horário?', x:'Escolha o serviço e o melhor horário, e a gente confirma pelo WhatsApp.'}
+    : g === 'comida' ? {t:'Bateu a fome?', x:'Monte o seu pedido e ele chega pronto no nosso WhatsApp.'}
+    : {t:'Gostou de algo?', x:'Chame a gente no WhatsApp e faça o seu pedido.'};
+  return {destaques:destaques.filter(Boolean), perguntas:perguntas.filter(Boolean), chamada};
+}
+const contraste = c => { const [r, g, b] = hex2rgb(c); return .299 * r + .587 * g + .114 * b > 165 ? '#17171c' : '#ffffff'; };
+function htmlSite(S, d, lg, op = {}) {
+  const t = tipoDe(S) || TIPOS.hamburgueria, E = ESTILOS[S.estilo] || ESTILOS.moderno, ag = d.modo === 'agenda';
+  const X = extraOk(op.extra), P = padraoSite(S, d), dark = X.tema === 'escuro';
+  const destaques = X.destaques.length >= 2 ? X.destaques : P.destaques, perguntas = X.perguntas.length >= 2 ? X.perguntas : P.perguntas, chamada = X.chamada || P.chamada;
+  const cor = d.cor, escura = mistura(cor, '#000000', .38), sobre = contraste(cor);
+  const V = dark ? {bg:'#0e0e11', tx:'#f2f2f4', sub:'#a9a9b4', card:'#17171c', linha:'#272730', sec:mistura(cor, '#0e0e11', .86), ac:mistura(cor, '#ffffff', .4), suave:mistura(cor, '#0e0e11', .72)}
+                 : {bg:'#ffffff', tx:'#1b1b1f', sub:'#5f5f69', card:'#ffffff', linha:'#ececf0', sec:mistura(cor, '#ffffff', .92), ac:escura, suave:mistura(cor, '#ffffff', .8)};
+  const wa = d.whatsapp ? `https://wa.me/${d.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da ' + d.nome + '.')}` : '#';
+  const zapA = (cls, txt) => `<a class="${cls}" href="${wa}" target="_blank" rel="noopener">${txt}</a>`;
+  const lnk = op.cardapio === 'previa' ? `href="#" onclick="parent.postMessage('aba:cardapio','*');return false"` : `href="${esc(op.cardapio || '')}"`;
+  const verC = (cls, txt) => op.cardapio ? `<a class="${cls}" ${lnk}>${txt}</a>` : '';
+  const todos = []; d.categorias.forEach(c => c.itens.forEach(i => todos.push({...i, emoji:i.emoji || c.emoji})));
+  let dest = X.vitrine.map(i => todos[i]).filter(Boolean);
+  if (dest.length < 3) dest = todos.filter(i => i.img).concat(todos.filter(i => !i.img)).slice(0, 6);
+  const naVitrine = new Set(dest.map(i => i.img).filter(Boolean));
+  const galeria = [...new Set(todos.map(i => i.img).filter(u => u && !naVitrine.has(u)))].slice(0, 8);
+  const hr = resumoHoras(d.horarios), desc = (S.descricao || '').trim() || descSugeridaDe(S);
+  const nomeLista = ag ? 'Serviços' : t.g === 'loja' ? 'Produtos' : 'Cardápio';
+  const horas = DIAS.map(k => `<tr><td>${DN[k]}</td><td>${d.horarios[k] ? esc(HH(d.horarios[k][0]) + ' às ' + HH(d.horarios[k][1])) : 'Fechado'}</td></tr>`).join('');
+  const recebe = ag ? '' : [d.entrega.delivery && ('Entrega' + (d.entrega.taxa ? ' (taxa ' + brl(d.entrega.taxa) + ')' : '')), d.entrega.retirada && 'retirada no local'].filter(Boolean).join(' e ');
+  const faixa = [['⏰', 'Horário', hr || 'Consulte pelo WhatsApp'], ['📍', 'Onde', [S.bairro, S.cidade].map(s => (s || '').trim()).filter(Boolean).join(', ') || 'Consulte pelo WhatsApp'],
+    ag ? ['📅', 'Agendamento', 'Pelo WhatsApp'] : ['🛵', 'Como receber', recebe || 'Pelo WhatsApp'], ['💳', 'Pagamento', d.pagamentos.join(', ')]];
+  const q = [S.nome, S.endereco, S.bairro, S.cidade].map(s => (s || '').trim()).filter(Boolean).join(', ');
+  const mapa = op.publicado && (S.endereco || '').trim() ? `<iframe class="mapa" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&amp;output=embed"></iframe>` : '';
+  const ico = ['✦', '◆', '●', '★'];
+  const fontes = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Fredoka:wght@600;700&family=Archivo+Black&display=swap';
+  const card = i => `<div class="card"><div class="ft">${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.nome)}" loading="lazy">` : `<span>${esc(i.emoji || t.e)}</span>`}</div><div class="tx"><h3>${esc(i.nome)}</h3>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}${i.preco != null ? `<b>${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)}</b>` : ''}</div></div>`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.nome)}${d.slogan ? ' · ' + esc(d.slogan) : ''}</title>${op.publicado ? `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; frame-src https://www.google.com; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="${esc(desc.slice(0, 160))}"><meta property="og:title" content="${esc(d.nome)}"><meta property="og:description" content="${esc(d.slogan || desc.slice(0, 160))}">${op.og ? `<meta property="og:image" content="${esc(op.og)}">` : ''}` : ''}<meta name="theme-color" content="${esc(cor)}"><link href="${fontes}" rel="stylesheet"><style>
+:root{--cor:${cor};--esc:${escura};--sob:${sobre};--bg:${V.bg};--tx:${V.tx};--sub:${V.sub};--card:${V.card};--linha:${V.linha};--sec:${V.sec};--ac:${V.ac};--suave:${V.suave}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+h1,h2,h3,.tt{font-family:${E.f},Inter,sans-serif;font-weight:${E.w};letter-spacing:-.015em;line-height:1.08}.c{max-width:1120px;margin:0 auto;padding:0 22px}
+.olho{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+header{position:sticky;top:0;z-index:9;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--linha)}header .c{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.mk{display:flex;align-items:center;gap:10px;min-width:0}.mk img{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--linha)}.mk span{font-family:${E.f},Inter;font-weight:${E.w};font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--sub)}.menu a:hover{color:var(--tx)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cor);color:var(--sob);font-weight:700;padding:13px 20px;border-radius:14px;font-size:15px;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 24px -14px var(--cor)}.bt:hover{transform:translateY(-2px)}
+.bt.zap{background:#1faa59;color:#fff;box-shadow:0 10px 24px -14px #1faa59}.bt.cl{background:#fff;color:#17171c;box-shadow:none}.bt.vz{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.hero{position:relative;color:#fff;overflow:hidden;padding:120px 0 150px;background:${d.capa ? `linear-gradient(100deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.15)),url('${d.capa}') center/cover` : `radial-gradient(circle at 85% 10%,${mistura(cor, '#ffffff', .28)} 0,transparent 40%),radial-gradient(circle at 10% 100%,${mistura(cor, '#000000', .55)} 0,transparent 45%),linear-gradient(135deg,var(--cor),var(--esc))`}}
+.hero .tag{display:inline-flex;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:20px;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(42px,7vw,80px);max-width:13ch;text-wrap:balance}.hero p{font-size:clamp(17px,2vw,21px);opacity:.92;margin-top:16px;max-width:40ch}.hero .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.hero .emo{position:absolute;right:4%;bottom:-30px;font-size:min(300px,40vw);opacity:.15;transform:rotate(-12deg);pointer-events:none;line-height:1}
+.bolha{position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.hero .c>*>*{animation:sobe .7s both}.hero .c>*>*:nth-child(2){animation-delay:.08s}.hero .c>*>*:nth-child(3){animation-delay:.16s}.hero .c>*>*:nth-child(4){animation-delay:.24s}
+.faixa{position:relative;z-index:2;margin-top:-62px}.faixa .c>div{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--linha);border-radius:24px;box-shadow:0 24px 50px -30px rgba(0,0,0,.45);overflow:hidden}
+.faixa .it{padding:20px 22px;display:flex;gap:12px;align-items:flex-start}.faixa .it+.it{border-left:1px solid var(--linha)}.faixa .ic{font-size:22px;line-height:1.2}.faixa small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sub)}.faixa b{font-size:14.5px;font-weight:600;line-height:1.4;display:block;margin-top:2px}
+section{padding:96px 0}h2{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}.lead{color:var(--sub);font-size:17.5px;margin-top:14px;max-width:56ch}
+.sobre{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}.sobre .ig{display:inline-flex;margin-top:22px;font-weight:700;color:var(--ac)}
+.lg{aspect-ratio:1;max-width:380px;width:100%;justify-self:center;border-radius:36px;background:var(--suave);display:grid;place-items:center;padding:44px;position:relative;box-shadow:inset 0 0 0 1px var(--linha)}.lg img{width:100%;height:100%;object-fit:contain}.lg .e{font-size:150px}
+.lg::after{content:"";position:absolute;inset:-14px;border:2px dashed var(--suave);border-radius:44px;pointer-events:none}
+.difs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.dif{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:28px}.dif i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--cor);color:var(--sob);font-style:normal;font-size:18px;margin-bottom:16px}.dif h3{font-size:21px}.dif p{color:var(--sub);margin-top:8px;font-size:15px}
+.sec{background:var(--sec)}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 16px 36px -24px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;border:1px solid var(--linha)}.card:hover{transform:translateY(-4px);box-shadow:0 26px 44px -26px rgba(0,0,0,.5)}
+.card .ft{aspect-ratio:4/3;background:linear-gradient(135deg,var(--suave),var(--sec));display:grid;place-items:center;font-size:72px;overflow:hidden}.card .ft img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.card:hover .ft img{transform:scale(1.05)}
+.card .tx{padding:18px 20px 22px}.card h3{font-size:21px}.card p{color:var(--sub);font-size:14.5px;margin-top:5px}.card b{display:inline-block;margin-top:12px;color:var(--ac);font-size:17px;font-weight:800}
+.lista details{background:var(--card);border:1px solid var(--linha);border-radius:20px;margin-bottom:12px;overflow:hidden}.lista summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-family:${E.f},Inter;font-weight:${E.w};font-size:21px}.lista summary::-webkit-details-marker{display:none}
+.lista summary small{font-family:Inter;font-size:13px;font-weight:600;color:var(--sub);display:flex;align-items:center;gap:10px}.lista summary small::after{content:"+";font-size:22px;color:var(--ac);transition:transform .2s}.lista details[open] summary small::after{transform:rotate(45deg)}
+.lista ul{list-style:none;padding:0 24px 10px}.lista li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px dashed var(--linha)}.lista li b{font-weight:700}.lista li p{color:var(--sub);font-size:14px}.lista li span{white-space:nowrap;font-weight:800;color:var(--ac)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px;margin-top:34px}.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px}.gal img:first-child{grid-column:span 2;grid-row:span 2}
+.faq{max-width:780px;margin:34px auto 0}.faq details{border-bottom:1px solid var(--linha)}.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:var(--ac);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq p{color:var(--sub);padding:0 0 22px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:28px}.box h3{font-size:22px;margin-bottom:14px}.box table{width:100%;font-size:15px;border-collapse:collapse}.box td{padding:7px 0;border-bottom:1px dashed var(--linha)}.box td:last-child{text-align:right;color:var(--sub)}.box p{color:var(--sub)}.box .lk{display:inline-flex;margin-top:16px;color:var(--ac);font-weight:700;margin-right:18px}
+.mapa{width:100%;height:240px;border:0;border-radius:18px;margin-top:16px;background:var(--sec)}
+.cta{background:linear-gradient(135deg,var(--cor),var(--esc));color:#fff;text-align:center;border-radius:36px;padding:76px 24px;position:relative;overflow:hidden;margin-bottom:24px}.cta h2{color:#fff}.cta p{opacity:.9;margin:14px auto 28px;max-width:46ch;font-size:17px}
+footer{padding:36px 0 44px;text-align:center;color:var(--sub);font-size:13.5px}footer a{font-weight:700}
+.flut{position:fixed;right:18px;bottom:18px;z-index:10;width:58px;height:58px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .15s}.flut:hover{transform:scale(1.07)}.flut svg{width:30px;height:30px}
+@media(max-width:860px){.menu{display:none}.sobre,.info{grid-template-columns:1fr}.difs{grid-template-columns:1fr}.grade{grid-template-columns:1fr 1fr}.faixa .c>div{grid-template-columns:1fr 1fr}.faixa .it:nth-child(3){border-left:0}.faixa .it:nth-child(n+3){border-top:1px solid var(--linha)}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.hero{padding:80px 0 120px}header .bt{padding:10px 13px;font-size:13.5px}section{padding:64px 0}}
+@media(max-width:520px){.grade{grid-template-columns:1fr}.faixa .c>div{grid-template-columns:1fr}.faixa .it+.it{border-left:0;border-top:1px solid var(--linha)}.mk span{font-size:16px}.lista summary{font-size:18px;padding:18px}.lista ul{padding:0 18px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="c"><a class="mk" href="#">${lg ? `<img src="${esc(lg)}" alt="">` : ''}<span>${esc(d.nome)}</span></a><nav class="menu"><a href="#sobre">Sobre</a><a href="#itens">${nomeLista}</a><a href="#perguntas">Dúvidas</a><a href="#contato">Contato</a></nav>${zapA('bt zap', (ag ? 'Agendar' : 'Pedir') + ' no WhatsApp')}</div></header>
+<section class="hero"><i class="bolha" style="width:380px;height:380px;right:-90px;top:-140px"></i><i class="bolha" style="width:200px;height:200px;left:44%;bottom:-80px"></i><div class="c" style="position:relative"><div><span class="tag">${t.e} ${esc(t.n)}${S.bairro ? ' · ' + esc(S.bairro) : ''}</span><h1>${esc(d.nome)}</h1>${d.slogan ? `<p>${esc(d.slogan)}</p>` : ''}<div class="bts">${verC('bt cl', ag ? 'Ver serviços e valores' : 'Ver o cardápio')}${zapA(op.cardapio ? 'bt vz' : 'bt cl', 'Falar no WhatsApp')}</div></div></div>${d.capa ? '' : `<div class="emo">${t.e}</div>`}</section>
+<div class="faixa"><div class="c"><div>${faixa.map(([i, r, v]) => `<div class="it"><span class="ic">${i}</span><div><small>${r}</small><b>${esc(v)}</b></div></div>`).join('')}</div></div></div>
+<section id="sobre"><div class="c sobre"><div><span class="olho">Sobre nós</span><h2>Conheça ${esc(d.nome)}</h2><p class="lead">${esc(desc)}</p>${d.instagram ? `<a class="ig" href="https://instagram.com/${esc(d.instagram)}" target="_blank" rel="noopener">Siga @${esc(d.instagram)} no Instagram →</a>` : ''}</div><div class="lg">${lg ? `<img src="${esc(lg)}" alt="Logo">` : `<span class="e">${t.e}</span>`}</div></div>
+<div class="c difs">${destaques.slice(0, 3).map((x, i) => `<div class="dif"><i>${ico[i]}</i><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></div>`).join('')}</div></section>
+<section id="itens" class="sec"><div class="c"><div class="top"><div><span class="olho">${ag ? 'Serviços' : 'Os favoritos'}</span><h2>${ag ? 'O que a gente faz' : 'Destaques da casa'}</h2></div>${verC('bt', ag ? 'Ver todos e agendar' : 'Pedir pelo cardápio')}</div><div class="grade">${dest.map(card).join('')}</div>
+<div class="lista" style="margin-top:56px"><div class="top"><div><span class="olho">${ag ? 'Valores' : 'Completo'}</span><h2>${ag ? 'Todos os serviços' : 'Todo o ' + nomeLista.toLowerCase()}</h2></div></div>${d.categorias.map((c, ci) => `<details${ci === 0 ? ' open' : ''}><summary><span>${esc(c.emoji)} ${esc(c.nome)}</span><small>${c.itens.length} ${c.itens.length === 1 ? 'item' : 'itens'}</small></summary><ul>${c.itens.map(i => `<li><div><b>${esc(i.nome)}</b>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}</div>${i.preco != null ? `<span>${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)}</span>` : ''}</li>`).join('')}</ul></details>`).join('')}</div></div></section>
+${galeria.length >= 3 ? `<section id="fotos"><div class="c"><span class="olho">Fotos</span><h2>${t.g === 'comida' ? 'Pra dar água na boca' : 'Um pouco do nosso trabalho'}</h2><div class="gal">${galeria.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div></div></section>` : ''}
+<section id="perguntas" class="${galeria.length >= 3 ? 'sec' : ''}"><div class="c"><div style="text-align:center"><span class="olho">Dúvidas</span><h2>Perguntas frequentes</h2></div><div class="faq">${perguntas.map(x => `<details><summary>${esc(x.p)}</summary><p>${esc(x.r)}</p></details>`).join('')}</div></div></section>
+<section id="contato" class="${galeria.length >= 3 ? '' : 'sec'}"><div class="c"><div class="info"><div class="box"><h3>Horários</h3><table>${horas}</table></div><div class="box"><h3>Onde estamos</h3><p>${esc(d.endereco || 'Fale com a gente pelo WhatsApp')}${S.cidade ? '<br>' + esc(S.cidade) : ''}</p>${d.maps ? `<a class="lk" href="${esc(d.maps)}" target="_blank" rel="noopener">Abrir no mapa →</a>` : ''}${d.whatsapp ? zapA('lk', 'Chamar no WhatsApp →') : ''}${mapa}</div></div></div></section>
+<div class="c"><div class="cta"><i class="bolha" style="width:280px;height:280px;left:-70px;top:-100px"></i><i class="bolha" style="width:160px;height:160px;right:-40px;bottom:-60px"></i><h2>${esc(chamada.t)}</h2><p>${esc(chamada.x)}</p>${zapA('bt cl', (ag ? 'Agendar' : 'Fazer pedido') + ' pelo WhatsApp')}</div></div>
+<footer>© ${new Date().getFullYear()} ${esc(d.nome)}${S.cidade ? ' · ' + esc(S.cidade) : ''}${d.instagram ? ` · <a href="https://instagram.com/${esc(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ''}</footer>
+${d.whatsapp ? `<a class="flut" href="${wa}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>` : ''}
+</body></html>`;
+}
+
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+
+const CORES = ['#e85d04','#d9480f','#c92a2a','#d6336c','#a14a6b','#9c36b5','#5f3dc4','#1f3a5f','#1971c2','#0b7285','#2b8a3e','#8c5a3c','#1a1a1a'];
+const SLOGANS = {
+  comida: ['Feito na hora, do jeito que você gosta','O sabor que Ribeirão pede','Peça pelo WhatsApp e receba quentinho','Qualidade que dá pra sentir na primeira mordida'],
+  servico: ['Cuidado de verdade, do jeito que você merece','A sua beleza em boas mãos','Resultado natural, atendimento com carinho','Agende pelo WhatsApp em poucos cliques'],
+  loja: ['Tudo o que você procura, pertinho de você','Escolha pelo celular e peça no WhatsApp']
+};
+const CHAVE = 'cd-criar-v1';
+let S;
+const tipo = () => tipoDe(S);
+const grupo = () => grupoDe(S);
+const ehServico = () => grupo() === 'servico';
+const corAtual = () => corDe(S);
+const emojiPara = n => emojiDe(n, S);
+const categorias = () => categoriasDe(S);
+const paraCardapio = () => dadosCardapio(S, logoAtual(), {rascunho:true});
+const montarCardapio = d => htmlCardapio(d, MODELO, CFG.base);
+const descSugerida = () => descSugeridaDe(S);
+const montarSite = () => htmlSite(S, paraCardapio(), logoAtual(), {cardapio:'previa'});
+try { S = sanear(JSON.parse(localStorage.getItem(CHAVE) || 'null')); } catch (e) { S = novo(); }
+let avisouCheio = false;
+function salvar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(S)); }
+  catch (e) {
+    try { localStorage.setItem(CHAVE, JSON.stringify({...S, logo:'', capa:'', cats:S.cats.map(c => ({...c, itens:c.itens.map(i => ({...i, img:''}))}))})); } catch (e2) {}
+    if (!avisouCheio) { avisouCheio = true; toast('As fotos não ficam salvas se você fechar a página'); }
+  }
+}
+
+/* ---------- imagens ---------- */
+function lerImagem(file, max, png) {
+  return new Promise((ok, erro) => {
+    const fr = new FileReader();
+    fr.onerror = erro;
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        if (!im.width || im.width * im.height > LIM.pixels) { erro(new Error('tamanho')); return; }
+        const k = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        const x = c.getContext('2d');
+        if (!png) { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+        x.drawImage(im, 0, 0, c.width, c.height);
+        ok({url: c.toDataURL(png ? 'image/png' : 'image/jpeg', .82), canvas: c});
+      };
+      im.onerror = () => erro(new Error('formato'));
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function corDaImagem(canvas) {
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const x = c.getContext('2d'); x.drawImage(canvas, 0, 0, 48, 48);
+  const d = x.getImageData(0, 0, 48, 48).data, cx = {};
+  for (let i = 0; i < d.length; i += 4) {
+    const [r, g, b, a] = [d[i], d[i + 1], d[i + 2], d[i + 3]];
+    if (a < 200) continue;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+    if (mx < 45 || sat < .28) continue;
+    const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5);
+    const o = cx[k] || (cx[k] = {n:0, r:0, g:0, b:0, w:0});
+    o.n++; o.r += r; o.g += g; o.b += b; o.w += sat;
+  }
+  const top = Object.values(cx).sort((a, b) => b.w - a.w)[0];
+  if (!top || top.n < 12) return null;
+  let cor = rgb2hex(top.r / top.n, top.g / top.n, top.b / top.n);
+  const [r, g, b] = hex2rgb(cor);
+  if (0.299 * r + 0.587 * g + 0.114 * b > 175) cor = mistura(cor, '#000000', .3);
+  return cor;
+}
+
+/* ---------- logos geradas ---------- */
+let LOGOS = [], chaveLogos = '';
+function caber(x, txt, fonte, maxW, px, min = 14) { let s = px; for (; s > min; s -= 2) { x.font = fonte(s); if (x.measureText(txt).width <= maxW) break; } return s; }
+function textoArco(x, txt, cx, cy, r, topo, esp) {
+  const ws = [...txt].map(ch => x.measureText(ch).width + esp);
+  const total = ws.reduce((a, b) => a + b, 0) / r;
+  let a = topo ? -Math.PI / 2 - total / 2 : Math.PI / 2 + total / 2;
+  [...txt].forEach((ch, i) => {
+    const w = ws[i] / r;
+    a += topo ? w / 2 : -w / 2;
+    x.save(); x.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); x.rotate(topo ? a + Math.PI / 2 : a - Math.PI / 2); x.fillText(ch, 0, 0); x.restore();
+    a += topo ? w / 2 : -w / 2;
+  });
+}
+function largArco(x, txt, esp) { return [...txt].reduce((s, ch) => s + x.measureText(ch).width + esp, 0); }
+function quebrar(x, txt, maxW) {
+  const ps = txt.split(/\s+/); if (ps.length < 2 || x.measureText(txt).width <= maxW) return [txt];
+  let melhor = [txt], dif = 1e9;
+  for (let i = 1; i < ps.length; i++) { const a = ps.slice(0, i).join(' '), b = ps.slice(i).join(' '); const d = Math.abs(x.measureText(a).width - x.measureText(b).width); if (d < dif) { dif = d; melhor = [a, b]; } }
+  return melhor;
+}
+async function gerarLogos() {
+  const k = [(S.nome || 'Sua Loja').trim(), corAtual(), S.estilo, (tipo() || TIPOS.loja).e, (S.cidade || 'Ribeirão Preto').trim()].join('|');
+  if (k === chaveLogos && LOGOS.length) return false;
+  chaveLogos = k;
+  LOGOS = await desenharLogos(512);
+  return true;
+}
+// desenha as 4 logos no tamanho pedido: 512 pra tela, 2048 pra entregar a logo comprada
+async function desenharLogos(tam) {
+  const E = ESTILOS[S.estilo] || ESTILOS.moderno, cor = corAtual(), t = tipo() || TIPOS.loja;
+  const nome = (S.nome || 'Sua Loja').trim(), ini = iniciais(nome), cidade = (S.cidade || 'Ribeirão Preto').trim();
+  try { await Promise.all([document.fonts.load(`${E.w} 80px ${E.f}`, nome + ini), document.fonts.load('800 40px Inter', cidade)]); } catch (e) {}
+  const F = px => `${E.w} ${px}px ${E.f}, Inter, sans-serif`;
+  const I = (px, w = 800) => `${w} ${px}px Inter, sans-serif`;
+  const EMOJI = px => `${px}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  const escura = mistura(cor, '#000000', .32), clara = mistura(cor, '#ffffff', .86);
+  const tela = () => { const c = document.createElement('canvas'); c.width = c.height = tam; const x = c.getContext('2d'); x.scale(tam / 512, tam / 512); x.textAlign = 'center'; x.textBaseline = 'middle'; return [c, x]; };
+  const roda = (x, r, fill, stroke, lw) => { x.beginPath(); x.arc(256, 256, r, 0, Math.PI * 2); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(); } };
+  const out = [];
+  { // 1. selo
+    const [c, x] = tela();
+    const g = x.createLinearGradient(0, 0, 512, 512); g.addColorStop(0, mistura(cor, '#ffffff', .12)); g.addColorStop(1, escura);
+    roda(x, 244, g); roda(x, 214, null, 'rgba(255,255,255,.5)', 5);
+    x.fillStyle = '#fff'; caber(x, ini, F, 300, ini.length > 1 ? 210 : 260); x.fillText(ini, 256, 262);
+    out.push({n:'Selo', url:c.toDataURL('image/png')});
+  }
+  { // 2. emblema
+    const [c, x] = tela();
+    roda(x, 246, '#fff'); roda(x, 236, null, cor, 16); roda(x, 160, clara); roda(x, 160, null, cor, 4);
+    const topo = nome.toUpperCase(), esp = 6;
+    let px = 54; x.font = F(px); while (px > 18 && largArco(x, topo, esp) > 560) { px -= 2; x.font = F(px); }
+    x.fillStyle = cor; textoArco(x, topo, 256, 256, 198, true, esp);
+    x.font = I(26); x.fillStyle = escura; textoArco(x, cidade.toUpperCase(), 256, 256, 202, false, 5);
+    x.fillStyle = cor; [Math.PI * 0.07, Math.PI * 0.93].forEach(a => { x.beginPath(); x.arc(256 + 198 * Math.cos(a), 256 + 198 * Math.sin(a), 7, 0, 7); x.fill(); });
+    x.font = EMOJI(150); x.fillText(t.e, 256, 266);
+    out.push({n:'Emblema', url:c.toDataURL('image/png')});
+  }
+  { // 3. monograma
+    const [c, x] = tela();
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, cor); g.addColorStop(1, escura);
+    x.fillStyle = g; x.beginPath(); x.roundRect(20, 20, 472, 472, 112); x.fill();
+    x.fillStyle = '#fff'; caber(x, ini, F, 330, ini.length > 1 ? 220 : 270); x.fillText(ini, 256, 228);
+    x.fillStyle = 'rgba(255,255,255,.88)'; if ('letterSpacing' in x) x.letterSpacing = '5px';
+    caber(x, nome.toUpperCase(), s => I(s, 700), 380, 30, 14); x.fillText(nome.toUpperCase(), 256, 410);
+    out.push({n:'Monograma', url:c.toDataURL('image/png')});
+  }
+  { // 4. assinatura
+    const [c, x] = tela();
+    x.fillStyle = '#fff'; x.beginPath(); x.roundRect(8, 8, 496, 496, 60); x.fill();
+    x.fillStyle = cor;
+    let px = 112; x.font = F(px); let linhas = quebrar(x, nome, 430);
+    while (px > 28 && linhas.some(l => x.measureText(l).width > 440)) { px -= 4; x.font = F(px); linhas = quebrar(x, nome, 430); }
+    const alt = px * 1.05, y0 = 236 - (linhas.length - 1) * alt / 2;
+    linhas.forEach((l, i) => x.fillText(l, 256, y0 + i * alt));
+    const yb = y0 + (linhas.length - 1) * alt + px * .62;
+    x.strokeStyle = mistura(cor, '#ffffff', .35); x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(150, yb); x.quadraticCurveTo(256, yb + 22, 362, yb - 4); x.stroke();
+    x.fillStyle = '#8a837b'; if ('letterSpacing' in x) x.letterSpacing = '4px'; const rod = (t.n + ' · ' + cidade).toUpperCase(); caber(x, rod, s => I(s, 700), 430, 22, 12); x.fillText(rod, 256, yb + 52);
+    out.push({n:'Assinatura', url:c.toDataURL('image/png')});
+  }
+  return out;
+}
+const logoAtual = () => imgOk((S.logo && !S.usarGerada) ? S.logo : (LOGOS[S.logoModelo] || LOGOS[0] || {}).url || '');
+
+
+
+/* ---------- telas ---------- */
+function renderFixos() {
+  $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<label><input type="radio" name="tipo" value="${k}" data-k="tipo"><span class="e">${t.e}</span>${t.n}</label>`).join('');
+  $('#pags').innerHTML = PAGS.map(p => `<label><input type="checkbox" data-pg="${p}">${p}</label>`).join('');
+  $('#estilos').innerHTML = Object.entries(ESTILOS).map(([k, e]) => `<label><input type="radio" name="estilo" value="${k}" data-k="estilo"><span class="aa" style="font-family:${e.f.replace(/"/g, "'")};font-weight:${e.w}">Aa</span><small>${e.n}</small></label>`).join('');
+}
+function renderHoras() {
+  $('#horas').innerHTML = DIAS.map(d => { const h = S.horarios[d]; return `<div class="hr"><label class="chk"><input type="checkbox" data-h="${d}" data-p="on"${h ? ' checked' : ''}>${DN[d]}</label><input type="time" data-h="${d}" data-p="0" value="${esc(h ? h[0] : '09:00')}"${h ? '' : ' disabled'}><span class="as">às</span><input type="time" data-h="${d}" data-p="1" value="${esc(h ? h[1] : '18:00')}"${h ? '' : ' disabled'}></div>`; }).join('');
+}
+function renderCores() {
+  const cor = corAtual();
+  $('#cores').innerHTML = CORES.map(c => `<button type="button" style="background:${c}" data-acao="cor" data-cor="${c}" class="${c === cor ? 'on' : ''}" title="${c}"></button>`).join('') + `<label title="Outra cor"><input type="color" id="cor-livre" value="${cor}"></label>`;
+  $('#cor-orig').textContent = S.corOrigem === 'logo' ? 'tirada da sua logo' : '';
+}
+function renderUploads() {
+  const ul = $('#up-logo'); ul.style.backgroundImage = S.logo ? `url('${S.logo}')` : ''; ul.textContent = S.logo ? '' : '🏷️';
+  $('#up-logo-t').textContent = S.logo ? 'Trocar a logo' : 'Enviar a minha logo';
+  $('#tirar-logo').hidden = !S.logo;
+  $('#dica-logos').textContent = S.logo ? 'Prefere uma das nossas? É só clicar:' : 'Ainda não tem logo? Escolha uma destas, feitas com o nome e as cores da loja:';
+  const uc = $('#up-capa'); uc.style.backgroundImage = S.capa ? `url('${S.capa}')` : ''; uc.textContent = S.capa ? '' : '📷';
+  $('#tirar-capa').hidden = !S.capa;
+}
+function renderLogos() {
+  const sel = i => (!S.logo || S.usarGerada) && S.logoModelo === i;
+  $('#mini-logos').innerHTML = LOGOS.map((l, i) => `<button type="button" data-acao="logo" data-i="${i}" class="${sel(i) ? 'on' : ''}" title="${l.n}"><img src="${l.url}" alt="${l.n}"></button>`).join('');
+  const minha = S.logo ? `<button type="button" data-acao="minha-logo" class="${!S.usarGerada ? 'on' : ''}"><span class="sel">Escolhida</span><img src="${S.logo}" alt="Sua logo" style="object-fit:contain"><span>A sua logo</span></button>` : '';
+  $('#logos').innerHTML = minha + LOGOS.map((l, i) => `<button type="button" data-acao="logo" data-i="${i}" class="${sel(i) ? 'on' : ''}"><span class="sel">Escolhida</span><img src="${l.url}" alt="${l.n}"><span>${l.n}</span></button>`).join('');
+  $('#dica-minha').textContent = 'A logo escolhida já entra no cardápio e no site. ' + (S.logo ? 'Você também pode manter a sua.' : 'Quer outra cara? Mude a cor ou o estilo das letras na etapa 3.');
+  const lg = logoAtual(), cor = corAtual(), nome = esc((S.nome || 'Sua loja').trim());
+  $('#usos').innerHTML = lg ? `<div class="uso insta"><div class="av"><img src="${lg}" alt=""></div><small>Foto do Instagram</small></div><div class="uso saco"><div class="pac"><img src="${lg}" alt=""></div><small>Embalagem</small></div><div class="uso fach"><div class="placa" style="background:${cor}"><img src="${lg}" alt=""><b>${nome}</b></div><small>Fachada</small></div>` : '';
+}
+function renderItens() {
+  const ser = ehServico();
+  $('#rot-passo4').textContent = ser ? 'Serviços' : 'Produtos';
+  $('#tit-passo4').textContent = ser ? 'Serviços' : 'Produtos';
+  $('#sub-passo4').textContent = ser ? 'Coloque cada serviço com o valor e, se tiver, uma foto do resultado. A foto aparece do lado do serviço.' : 'Coloque cada produto com preço e, se tiver, uma foto. A foto aparece do lado do item no cardápio.';
+  $('#lista').innerHTML = S.cats.map((c, ci) => `<div class="cat"><div class="cat-top"><input type="text" class="emo" maxlength="8" data-ci="${ci}" data-f="emoji" value="${esc(c.emoji)}" placeholder="${emojiPara(c.nome)}" title="Emoji da categoria"><input type="text" data-ci="${ci}" data-f="nome" maxlength="40" value="${esc(c.nome)}" placeholder="${ser ? 'Categoria, ex.: Facial' : 'Categoria, ex.: Lanches'}"><button type="button" class="x" data-acao="rm-cat" data-ci="${ci}" title="Apagar a categoria">✕</button></div>${c.itens.map((it, ii) => `<div class="item"><button type="button" class="foto${it.img ? ' tem' : ''}" data-acao="arquivo" data-alvo="item" data-ci="${ci}" data-ii="${ii}"${it.img ? ` style="background-image:url('${it.img}')"` : ''} title="${it.img ? 'Trocar a foto' : 'Pôr uma foto'}">${it.img ? '' : '+ foto'}</button><div><div class="lin"><input type="text" data-ci="${ci}" data-ii="${ii}" data-f="nome" maxlength="80" value="${esc(it.nome)}" placeholder="${ser ? 'Nome do serviço' : 'Nome do produto'}"><input type="text" inputmode="decimal" data-ci="${ci}" data-ii="${ii}" data-f="preco" maxlength="12" value="${esc(it.preco)}" placeholder="R$ 0,00"><button type="button" class="x" data-acao="rm-item" data-ci="${ci}" data-ii="${ii}" title="Apagar">✕</button></div><textarea rows="1" data-ci="${ci}" data-ii="${ii}" data-f="desc" maxlength="300" placeholder="Descrição (opcional)">${esc(it.desc)}</textarea></div></div>`).join('')}<button type="button" class="btn b-sec b-mini" data-acao="add-item" data-ci="${ci}">+ ${ser ? 'serviço' : 'produto'}</button></div>`).join('');
+}
+function preencher() {
+  $$('[data-k]').forEach(el => {
+    const k = el.dataset.k;
+    if (el.type === 'radio') el.checked = el.value === S[k];
+    else if (el.type === 'checkbox') el.checked = !!S[k];
+    else el.value = S[k] ?? '';
+  });
+  $$('[data-pg]').forEach(el => el.checked = S.pagamentos.includes(el.dataset.pg));
+  $('#bloco-entrega').hidden = ehServico();
+  renderHoras(); renderCores(); renderUploads(); renderItens();
+}
+function renderProdutos() {
+  const ser = ehServico();
+  const P = [
+    {k:'cardapio', ic:'📱', n:ser ? 'Tabela de serviços digital' : 'Cardápio digital', d:'Link e QR code pra imprimir. O ' + (ser ? 'pedido de agendamento' : 'pedido') + ' chega pronto no seu WhatsApp, sem comissão.'},
+    {k:'site', ic:'🌐', n:'Site da loja', d:'Página com a sua marca, fotos, horários, endereço, mapa e botão do WhatsApp.'},
+    {k:'logo', ic:'✏️', n:'Logo', d:'A logo escolhida em alta qualidade, pronta pro Instagram, a fachada e as embalagens.'}
+  ];
+  $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${brl(CFG.precos[p.k] || 0)} <small>pagamento único</small></span></button>`).join('');
+  const esc_ = P.filter(p => S.leva[p.k]), tot = esc_.reduce((s, p) => s + (CFG.precos[p.k] || 0), 0);
+  $('#tot-qtd').textContent = esc_.length ? esc_.map(p => p.n).join(' + ') : 'Nada escolhido ainda';
+  $('#tot-val').textContent = brl(tot);
+  return P;
+}
+function renderResultado() {
+  const d = paraCardapio(), ser = d.modo === 'agenda', {cats, exemplo} = categorias();
+  const n = cats.reduce((s, c) => s + c.itens.length, 0);
+  $('#res-tit').textContent = (S.nome || '').trim() ? `${S.nome.trim()} está pronta` : 'Sua loja está pronta';
+  $('#card-tit').textContent = ser ? 'Sua tabela de serviços digital' : 'Seu cardápio digital';
+  $('#aba-c').textContent = ser ? 'Serviços' : 'Cardápio';
+  $('#card-lista').innerHTML = [
+    exemplo ? `<span><b>Itens de exemplo.</b> Volte na etapa 4 pra colocar os seus.</span>` : `<span><b>${n} ${ser ? 'serviços' : 'itens'}</b> em ${cats.length} ${cats.length > 1 ? 'categorias' : 'categoria'}${cats.some(c => c.itens.some(i => i.img)) ? ', com foto do lado' : ''}.</span>`,
+    `<span><b>${ser ? 'Pedido de agendamento' : 'Pedido'} pronto no WhatsApp</b>${d.whatsapp ? '' : ' (falta o número na etapa 2)'}: o cliente escolhe e a mensagem chega organizada.</span>`,
+    `<span><b>Link e QR code</b> pra pôr na bio do Instagram, no balcão e nas embalagens.</span>`,
+    `<span><b>Sem comissão e sem mensalidade.</b> Mudanças de preço e de ${ser ? 'serviço' : 'produto'} pelo WhatsApp.</span>`
+  ].map(t => `<li>${t}</li>`).join('');
+  $('#res-cardapio').srcdoc = montarCardapio(d);
+  $('#res-site').srcdoc = montarSite();
+  $('#site-url').textContent = slug(S.nome) + '.com.br';
+  renderLogos(); renderProdutos();
+}
+
+/* ---------- navegação ---------- */
+function irPara(n, rolar = true) {
+  n = Math.max(1, Math.min(5, n));
+  S.passo = n; S.maxPasso = Math.max(S.maxPasso || 1, n); salvar();
+  $$('.passo').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
+  $$('#passos button').forEach(b => { const k = +b.dataset.n; b.classList.toggle('on', k === n); b.classList.toggle('feito', k < n && k <= S.maxPasso); });
+  $('#criar').classList.toggle('largo', n === 5);
+  $$('.erro-msg').forEach(e => e.textContent = '');
+  if (n === 5) renderResultado();
+  if (rolar) $('#criar').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function validar(n) {
+  if (n >= 1 && (!(S.nome || '').trim() || !S.tipo)) return [1, !(S.nome || '').trim() ? 'Coloque o nome da loja.' : 'Escolha o que a loja faz.'];
+  if (n >= 2 && !zap(S.whatsapp)) return [2, 'Coloque o WhatsApp da loja com DDD, é pra lá que os pedidos vão.'];
+  return null;
+}
+function tentar(n) {
+  const e = validar(n - 1);
+  if (e) { irPara(e[0]); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
+  if (n === 5 && S.passo !== 5) { const g = $('#gerando'); g.classList.add('on'); setTimeout(() => { g.classList.remove('on'); irPara(5); }, 1100); return; }
+  irPara(n);
+}
+
+/* ---------- prévia ao vivo ---------- */
+let tPrev, rodando = false;
+async function atualizar(ja) {
+  clearTimeout(tPrev);
+  tPrev = setTimeout(async () => {
+    if (rodando) { atualizar(); return; }
+    rodando = true;
+    try {
+      const mudou = await gerarLogos();
+      if (mudou) renderLogos();
+      $('#cel-frame').srcdoc = montarCardapio(paraCardapio());
+      if (S.passo === 5) renderResultado();
+    } finally { rodando = false; }
+  }, ja ? 0 : 500);
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('input', e => {
+  const el = e.target, ds = el.dataset;
+  if (ds.k) {
+    if (el.type === 'radio') { if (!el.checked) return; S[ds.k] = el.value; }
+    else S[ds.k] = el.type === 'checkbox' ? el.checked : el.value;
+    if (ds.k === 'tipo') {
+      if (!S.horasMexidas) { S.horarios = horasPadrao(grupo()); renderHoras(); }
+      if (!S.cor) renderCores();
+      $('#bloco-entrega').hidden = ehServico();
+      renderItens();
+    }
+  } else if (ds.h) {
+    const d = ds.h; S.horasMexidas = true;
+    if (ds.p === 'on') { const row = el.closest('.hr'); S.horarios[d] = el.checked ? [row.querySelector('[data-p="0"]').value || '09:00', row.querySelector('[data-p="1"]').value || '18:00'] : null; renderHoras(); }
+    else if (S.horarios[d] && horaOk(el.value)) S.horarios[d][+ds.p] = el.value;
+  } else if (ds.pg) {
+    S.pagamentos = el.checked ? [...new Set([...S.pagamentos, ds.pg])] : S.pagamentos.filter(p => p !== ds.pg);
+  } else if (ds.ci != null && ds.f) {
+    const c = S.cats[+ds.ci]; if (!c) return;
+    if (ds.ii != null) c.itens[+ds.ii][ds.f] = el.value; else c[ds.f] = el.value;
+  } else if (el.id === 'cor-livre') {
+    if (!corOk(el.value)) return; S.cor = el.value; S.corOrigem = 'manual'; $$('#cores button').forEach(b => b.classList.remove('on')); $('#cor-orig').textContent = '';
+  } else return;
+  salvar(); atualizar();
+});
+let alvo = null;
+$('#arquivo').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !alvo) return;
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { alvo = null; toast('Use uma imagem JPG, PNG ou WebP.'); return; }
+  if (f.size > LIM.arquivoMB * 1048576) { alvo = null; toast(`Imagem grande demais (máximo ${LIM.arquivoMB} MB).`); return; }
+  const a = alvo; alvo = null;
+  try {
+    if (a.tipo === 'logo') {
+      const r = await lerImagem(f, 420, true);
+      S.logo = r.url; S.usarGerada = false;
+      const cor = corDaImagem(r.canvas); if (cor && S.corOrigem !== 'manual') { S.cor = cor; S.corOrigem = 'logo'; }
+      renderCores(); toast(cor ? 'Logo enviada. A cor da loja saiu dela.' : 'Logo enviada');
+    } else if (a.tipo === 'capa') { S.capa = (await lerImagem(f, 1400)).url; toast('Foto de capa enviada'); }
+    else { const it = (S.cats[a.ci] || {itens:[]}).itens[a.ii]; if (it && !it.img && totalFotos() >= LIM.fotos) { toast(`Máximo de ${LIM.fotos} fotos de itens por loja`); return; } if (it) { it.img = (await lerImagem(f, 720)).url; renderItens(); toast('Foto colocada do lado do item'); } }
+    renderUploads(); renderLogos(); salvar(); atualizar(true);
+  } catch (err) { toast('Não consegui abrir essa imagem. Tente uma JPG ou PNG.'); }
+});
+function importar(txt) {
+  const cats = []; let cur = null;
+  txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+    if (/:\s*$/.test(l) || /^#/.test(l)) { cur = {nome:l.replace(/^[#*\s]+|[:*\s]+$/g, ''), emoji:'', itens:[]}; cats.push(cur); return; }
+    l = l.replace(/^[-•*·]\s*/, '');
+    const m = l.match(/^(.*?)(?:\s*[-–—|:]\s*|\s+)(?:R\$\s*)?(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:[-–—|]\s*(.*))?$/);
+    let nome = l, preco = '', desc = '';
+    if (m && m[1].trim()) { nome = m[1].replace(/[-–—|:.\s]+$/, ''); preco = m[2]; desc = (m[3] || '').trim(); }
+    if (!cur) { cur = {nome:'', emoji:'', itens:[]}; cats.push(cur); }
+    cur.itens.push({nome, preco, desc, img:''});
+  });
+  return cats.filter(c => c.itens.length).map(c => ({...c, nome:c.nome.slice(0, 40), itens:c.itens.map(i => ({...i, nome:i.nome.slice(0, 80), desc:i.desc.slice(0, 300)}))}));
+}
+const totalItens = () => S.cats.reduce((s, c) => s + c.itens.length, 0);
+const vazio = () => S.cats.every(c => !c.nome.trim() && c.itens.every(i => !i.nome.trim() && !i.img));
+function exemploItens() {
+  return (EXEMPLOS[S.tipo] || EXEMPLOS.hamburgueria).map(([nome, emoji, its]) => ({nome, emoji, itens:its.map(([n, d, p]) => ({nome:n, preco:String(p).replace('.', ','), desc:d || '', img:''}))}));
+}
+function exemplo(t) {
+  const E = {
+    hamburgueria: {nome:'Brasa & Pão', slogan:'Hambúrguer artesanal na brasa', endereco:'Rua de Exemplo, 123', bairro:'Centro', instagram:'brasaepao', estilo:'forte'},
+    estetica: {nome:'Bella Pele Estética', slogan:'Cuidado de verdade, do jeito que você merece', endereco:'Rua de Exemplo, 789', bairro:'Jardim Botânico', instagram:'bellapele', estilo:'elegante'}
+  }[t];
+  S = Object.assign(novo(), E, {tipo:t, whatsapp:'', exemplo:true});
+  S.horarios = horasPadrao(grupo()); S.cats = exemploItens(); S.descricao = descSugerida();
+  chaveLogos = ''; salvar(); preencher(); atualizar(true);
+  setTimeout(() => tentar(5), 120);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]'); if (!b) return;
+  const a = b.dataset.acao, ci = +b.dataset.ci, ii = +b.dataset.ii;
+  switch (a) {
+    case 'passo': tentar(+b.dataset.n); break;
+    case 'proximo': tentar(S.passo + 1); break;
+    case 'voltar': irPara(S.passo - 1); break;
+    case 'slogan': { const l = SLOGANS[grupo()] || SLOGANS.loja; S.slogan = l[S.slogIdx++ % l.length]; $('#f-slogan').value = S.slogan; salvar(); atualizar(); break; }
+    case 'descricao': S.descricao = descSugerida(); $('#f-desc').value = S.descricao; salvar(); atualizar(); toast('Texto sugerido. Ajuste do seu jeito.'); break;
+    case 'arquivo': alvo = {tipo:b.dataset.alvo, ci, ii}; $('#arquivo').click(); break;
+    case 'tirar': if (b.dataset.alvo === 'logo') { S.logo = ''; S.usarGerada = true; if (S.corOrigem === 'logo') { S.cor = ''; S.corOrigem = ''; } } else S.capa = ''; renderUploads(); renderCores(); renderLogos(); salvar(); atualizar(true); break;
+    case 'cor': if (!corOk(b.dataset.cor)) break; S.cor = b.dataset.cor; S.corOrigem = 'manual'; renderCores(); salvar(); atualizar(); break;
+    case 'logo': S.logoModelo = +b.dataset.i; S.usarGerada = true; renderLogos(); salvar(); atualizar(true); break;
+    case 'minha-logo': S.usarGerada = false; renderLogos(); salvar(); atualizar(true); break;
+    case 'add-cat': if (S.cats.length >= LIM.cats) { toast(`Máximo de ${LIM.cats} categorias`); break; } S.cats.push({nome:'', emoji:'', itens:[itemVazio()]}); renderItens(); salvar(); setTimeout(() => { const ins = $$('#lista .cat-top input[data-f=nome]'); ins[ins.length - 1].focus(); }, 30); break;
+    case 'rm-cat': if (S.cats.length > 1 || confirmaVazio()) { S.cats.splice(ci, 1); if (!S.cats.length) S.cats.push({nome:'', emoji:'', itens:[itemVazio()]}); renderItens(); salvar(); atualizar(); } break;
+    case 'add-item': if (S.cats[ci].itens.length >= LIM.itens || totalItens() >= LIM.total) { toast('Chegou no limite de itens'); break; } S.cats[ci].itens.push(itemVazio()); renderItens(); salvar(); setTimeout(() => { const ins = $$(`#lista [data-ci="${ci}"][data-f=nome][data-ii]`); ins[ins.length - 1].focus(); }, 30); break;
+    case 'rm-item': S.cats[ci].itens.splice(ii, 1); if (!S.cats[ci].itens.length) S.cats[ci].itens.push(itemVazio()); renderItens(); salvar(); atualizar(); break;
+    case 'colar': $('#colar').classList.toggle('on'); if ($('#colar').classList.contains('on')) $('#txt-colar').focus(); break;
+    case 'importar': { const cs = importar($('#txt-colar').value); if (!cs.length) { toast('Não achei itens. Uma linha por item, com o preço no fim.'); break; } S.cats = sanear({...S, cats:vazio() ? cs : S.cats.concat(cs)}).cats; $('#txt-colar').value = ''; $('#colar').classList.remove('on'); renderItens(); salvar(); atualizar(true); toast(cs.reduce((s, c) => s + c.itens.length, 0) + ' itens criados'); break; }
+    case 'exemplo-itens': if (!S.tipo) { toast('Escolha o tipo da loja na etapa 1'); break; } S.cats = sanear({...S, cats:vazio() ? exemploItens() : S.cats.concat(exemploItens())}).cats; renderItens(); salvar(); atualizar(true); break;
+    case 'exemplo': exemplo(b.dataset.tipo); break;
+    case 'aba': mostrarAba(b.dataset.aba); break;
+    case 'tam-site': $$('[data-acao="tam-site"]').forEach(x => x.classList.toggle('on', x === b)); $('#navegador').classList.toggle('cel-modo', b.dataset.t === 'cel'); break;
+    case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); break;
+    case 'pedir': pagar(); break;
+    case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
+    case 'recomecar': if (confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
+    case 'ver-prev': $('#lado').classList.add('aberto'); break;
+    case 'fechar-prev': $('#lado').classList.remove('aberto'); break;
+  }
+});
+$('#lado').addEventListener('click', e => { if (e.target === $('#lado')) $('#lado').classList.remove('aberto'); });
+function confirmaVazio() { return true; }
+function mostrarAba(k) {
+  $$('#abas button').forEach(x => x.classList.toggle('on', x.dataset.aba === k));
+  $$('.aba').forEach(x => x.classList.toggle('on', x.dataset.aba === k));
+}
+window.addEventListener('message', e => { if (e.source === $('#res-site').contentWindow && e.data === 'aba:cardapio') { mostrarAba('cardapio'); $('#abas').scrollIntoView({behavior:'smooth', block:'center'}); } });
+
+/* ---------- pagamento e publicação automática (só quando o servidor está configurado) ---------- */
+const PEDIDO = 'cd-pedido';
+const totalFotos = () => S.cats.reduce((n, c) => n + c.itens.filter(i => i.img).length, 0);
+const linkOk = u => typeof u === 'string' && ((!!CFG.base && u.startsWith(CFG.base + '/')) || (!!CFG.api && u.startsWith(CFG.api + '/teste/site/')));
+const checkoutOk = u => typeof u === 'string' && (/^https:\/\/(www\.)?mercadopago\.com(\.br)?\//.test(u) || (!!CFG.api && u.startsWith(CFG.api + '/teste/checkout/')));
+function avisoPedir(txt) { $('.levar .erro-msg').textContent = txt; }
+async function pagar() {
+  if (!CFG.api) return avisoPedir('O pagamento está sendo configurado. Volte daqui a pouco.');
+  const P = renderProdutos(), esc_ = P.filter(p => S.leva[p.k]);
+  if (!esc_.length) return avisoPedir('Escolha pelo menos um item.');
+  const e = validar(2);
+  if (e) { irPara(e[0]); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
+  if ((S.leva.cardapio || S.leva.site) && categorias().exemplo) return avisoPedir(`Coloque os seus ${ehServico() ? 'serviços' : 'produtos'} na etapa 4 antes de pagar.`);
+  if (S.leva.logo && S.logo && !S.usarGerada) return avisoPedir('A logo é pra quem escolhe um dos nossos modelos. Toque num modelo na aba Logo ou tire a logo da lista.');
+  if (totalFotos() > LIM.fotos) return avisoPedir(`Use no máximo ${LIM.fotos} fotos de itens.`);
+  avisoPedir('');
+  const g = $('#gerando'), gp = $('#gerando p'), gt = $('#ger-txt');
+  gp.textContent = 'Preparando o pagamento...'; gt.textContent = 'Você vai pra página segura do Mercado Pago.'; g.classList.add('on');
+  try {
+    await gerarLogos();
+    const alta = S.leva.logo ? ((await desenharLogos(2048))[S.logoModelo] || {}).url || '' : '';
+    const r = await fetch(CFG.api + '/api/pedidos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, leva:S.leva, logo:logoAtual(), logoAlta:alta})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !checkoutOk(j.checkout)) throw new Error(j.erro || 'Não consegui abrir o pagamento. Tente de novo em instantes.');
+    localStorage.setItem(PEDIDO, j.id);
+    location.href = j.checkout;
+  } catch (err) {
+    g.classList.remove('on'); gp.textContent = 'Montando a sua loja...'; gt.textContent = 'Cardápio, site e logo';
+    avisoPedir(err instanceof TypeError ? 'Sem conexão com o servidor. Confira a internet e tente de novo.' : err.message);
+  }
+}
+
+const ESTADOS = {
+  aguardando: ['Confirmando o pagamento...', 'Assim que o Mercado Pago confirmar, a gente começa. No Pix leva poucos segundos.'],
+  pago: ['Pagamento aprovado!', 'A IA está revisando os textos e montando a sua loja. Leva cerca de 1 minuto, deixe esta página aberta.'],
+  gerando: ['Pagamento aprovado!', 'A IA está revisando os textos e montando a sua loja. Leva cerca de 1 minuto, deixe esta página aberta.'],
+  publicado: ['Colocando no ar...', 'A sua loja já foi publicada. O endereço fica pronto em até 1 minuto.'],
+  recusado: ['O pagamento não foi aprovado', 'Pode tentar de novo com outro cartão ou com Pix.'],
+  'valor-errado': ['Precisamos conferir o seu pagamento', 'O valor pago ficou diferente do total. Guarde o código abaixo e fale com a assistente.'],
+  erro: ['A publicação não terminou', 'O seu pagamento e tudo o que você preencheu estão guardados. Guarde o código abaixo e fale com a assistente.'],
+};
+const FIM = ['recusado', 'valor-errado', 'erro'];
+let tAcomp = null;
+function renderAcomp(id, j) {
+  const pronto = j.estado === 'publicado' && j.noAr, fim = pronto || FIM.includes(j.estado);
+  const [tit, txt] = ESTADOS[j.estado] || ESTADOS.aguardando;
+  $('#ac-sp').hidden = fim; $('#ac-ok').hidden = !pronto;
+  $('#ac-tit').textContent = pronto ? 'A sua loja está no ar!' : tit;
+  $('#ac-txt').textContent = pronto ? 'Guarde estes links. Pode divulgar à vontade: os pedidos chegam direto no seu WhatsApp.' : txt;
+  const L = $('#ac-links'); L.textContent = '';
+  const botao = (u, n, cls) => { const a = document.createElement('a'); a.className = 'btn ' + cls; a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; L.append(a); };
+  if (pronto && j.links) [['cardapio', ehServico() ? 'Abrir a tabela de serviços' : 'Abrir o cardápio'], ['qr', 'Abrir o QR code pra imprimir'], ['site', 'Abrir o site'], ['logo', 'Baixar a logo em alta']]
+    .forEach(([k, n], i) => { if (linkOk(j.links[k])) botao(j.links[k], n, i ? 'b-sec' : 'b-pri'); });
+  if ((j.estado === 'erro' || j.estado === 'valor-errado') && window.abrirAjuda) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn b-pri'; b.textContent = 'Falar com a assistente';
+    b.onclick = () => { $('#acomp').classList.remove('on'); abrirAjuda('Meu pedido ' + id.slice(0, 8) + ' não foi publicado. O que eu faço?'); };
+    L.append(b);
+  }
+  const N = $('#ac-nota'); N.textContent = pronto && typeof j.nota === 'string' && j.nota ? '✨ Sobre o seu pedido pra IA: ' + j.nota.slice(0, 300) : ''; N.hidden = !N.textContent;
+  const dom = $('#ac-dom'); dom.hidden = !(pronto && j.links && linkOk(j.links.site));
+  if (!dom.hidden) { const nd = slug(S.nome).replace(/-/g, '') + '.com.br'; $('#ac-dom-nome').textContent = nd; $('#ac-dom-link').href = 'https://registro.br/busca-dominio/?fqdn=' + encodeURIComponent(nd); }
+  $('#ac-cod').textContent = fim && !pronto && j.estado !== 'recusado' ? 'Código do pedido: ' + id.slice(0, 8) : '';
+  $('#ac-fechar').textContent = j.estado === 'recusado' ? 'Tentar de novo' : 'Fechar';
+  $('#ac-fechar').hidden = !fim;
+}
+function acompanhar(id, pagamento) {
+  $('#acomp').classList.add('on');
+  const inicio = Date.now(); let falhas = 0;
+  const passo = async () => {
+    let j = null;
+    try {
+      const r = await fetch(`${CFG.api}/api/pedidos/${id}` + (pagamento ? '?pagamento=' + pagamento : ''), {cache:'no-store'});
+      j = await r.json().catch(() => null);
+      if (r.status === 404) j = {estado:'erro'};
+      else if (!r.ok || !j) throw new Error('status');
+      falhas = 0;
+    } catch (e) {
+      if (++falhas >= 15) { renderAcomp(id, {estado:'erro'}); $('#ac-tit').textContent = 'Sem conexão com o servidor'; $('#ac-txt').textContent = 'Confira a internet e abra esta página de novo. O seu pedido continua guardado.'; return; }
+    }
+    if (j) {
+      renderAcomp(id, j);
+      if (j.estado === 'publicado' && j.noAr) { localStorage.removeItem(PEDIDO); return; }
+      if (FIM.includes(j.estado)) return;
+    }
+    if (Date.now() - inicio < 30 * 60e3) tAcomp = setTimeout(passo, 3000);
+  };
+  passo();
+}
+function modoPagamento() {
+  if (!CFG.api) return;
+  const q = new URLSearchParams(location.search), id = q.get('pedido') || '';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
+    const pg = [q.get('payment_id'), q.get('collection_id')].find(v => /^\d{1,20}$/.test(v || '')) || '';
+    acompanhar(id, pg);
+  }
+}
+
+renderFixos(); preencher(); irPara(S.passo || 1, false); atualizar(true);
+modoPagamento();
+</script>
+<script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
+   Fonte: template/ajuda.js. O gerar.py põe este código dentro das duas páginas e troca o endereço do servidor. */
+(function (api) {
+  const botoes = document.querySelectorAll('.js-ajuda');
+  if (!api) { botoes.forEach(b => b.remove()); return; }
+  const css = document.createElement('style');
+  css.textContent = `
+.aj-bt{position:fixed;left:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 18px;font:700 14.5px Inter,system-ui,sans-serif;background:var(--ink,#1a1a1a);color:var(--bg,#fff);box-shadow:0 12px 30px -12px rgba(0,0,0,.55);cursor:pointer}
+.aj-bt:hover{transform:translateY(-1px)}
+.aj{position:fixed;left:16px;bottom:16px;z-index:90;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 32px));display:none;flex-direction:column;background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--linha,#e8e2d9);border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif}
+.aj.on{display:flex}
+.aj-top{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--linha,#e8e2d9)}
+.aj-top i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--marca,#e85d04);color:#fff;font-style:normal;font-size:17px;flex:none}
+.aj-top b{display:block;font-size:15px}.aj-top small{color:var(--sub,#5f5a54);font-size:12.5px}
+.aj-top button{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:var(--sub,#5f5a54);cursor:pointer;padding:4px 8px}
+.aj-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.aj-m{max-width:86%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.aj-m.ia{background:var(--suave,#f3ece2);align-self:flex-start;border-bottom-left-radius:6px}
+.aj-m.eu{background:var(--ink,#1a1a1a);color:var(--bg,#fff);align-self:flex-end;border-bottom-right-radius:6px}
+.aj-m.erro{background:none;color:var(--erro,#c0392b);font-size:13.5px;padding:2px 4px}
+.aj-dig{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--suave,#f3ece2);border-radius:16px}
+.aj-dig span{width:7px;height:7px;border-radius:50%;background:var(--sub,#5f5a54);animation:ajd 1s infinite}.aj-dig span:nth-child(2){animation-delay:.15s}.aj-dig span:nth-child(3){animation-delay:.3s}
+@keyframes ajd{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.aj-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.aj-sug button{border:1.5px solid var(--linha,#e8e2d9);background:var(--card,#fff);color:inherit;border-radius:99px;padding:6px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.aj-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--linha,#e8e2d9)}
+.aj-form textarea{flex:1;resize:none;height:44px;min-height:44px;border:1.5px solid var(--linha,#e8e2d9);border-radius:12px;padding:10px 12px;font:inherit;background:var(--card,#fff);color:inherit;outline:none}
+.aj-form textarea:focus{border-color:var(--marca,#e85d04)}
+.aj-form button{border:0;border-radius:12px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;background:var(--marca,#e85d04);color:#fff;cursor:pointer}
+.aj-form button:disabled{opacity:.5;cursor:default}
+.aj-pe{font-size:11.5px;color:var(--sub,#5f5a54);text-align:center;padding:0 12px 10px}
+@media (max-width:520px){.aj-bt{padding:12px 14px;font-size:18px}.aj-bt .aj-t{display:none}.aj{left:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}`;
+  document.head.append(css);
+
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const bt = el('button', 'aj-bt', '💬'); bt.append(el('span', 'aj-t', 'Dúvidas?')); bt.type = 'button'; bt.setAttribute('aria-label', 'Abrir a assistente de dúvidas');
+  const caixa = el('div', 'aj'); caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-label', 'Assistente do Cardápio Direto');
+  const topo = el('div', 'aj-top'), fechar = el('button', '', '×');
+  fechar.type = 'button'; fechar.setAttribute('aria-label', 'Fechar');
+  const tit = el('div'); tit.append(el('b', '', 'Assistente do Cardápio Direto'), el('small', '', 'IA · responde na hora'));
+  topo.append(el('i', '', '✨'), tit, fechar);
+  const msgs = el('div', 'aj-msgs'); msgs.setAttribute('aria-live', 'polite');
+  const sug = el('div', 'aj-sug');
+  const form = el('form', 'aj-form'), campo = el('textarea'), enviar = el('button', '', 'Enviar');
+  campo.maxLength = 600; campo.placeholder = 'Escreva a sua dúvida...'; campo.setAttribute('aria-label', 'Sua dúvida'); enviar.type = 'submit';
+  form.append(campo, enviar);
+  caixa.append(topo, msgs, sug, form, el('p', 'aj-pe', 'Respostas geradas por IA podem ter erros. Não mande senhas nem dados de cartão.'));
+  document.body.append(bt, caixa);
+
+  const conversa = [];
+  let ocupado = false;
+  const rolar = () => { msgs.scrollTop = msgs.scrollHeight; };
+  const fala = (txt, quem) => { msgs.append(el('div', 'aj-m ' + quem, txt)); rolar(); };
+  fala('Oi! Sou a assistente do Cardápio Direto. Posso tirar dúvidas sobre o cardápio digital, o site, a logo, os preços e o pagamento.', 'ia');
+  ['Quanto custa?', 'Como funciona o pagamento?', 'Preciso de um domínio?', 'Em quanto tempo fica pronto?'].forEach(q => {
+    const b = el('button', '', q); b.type = 'button'; b.onclick = () => perguntar(q); sug.append(b);
+  });
+
+  async function perguntar(txt) {
+    txt = String(txt || '').trim().slice(0, 600);
+    if (!txt || ocupado) return;
+    ocupado = true; enviar.disabled = true; sug.remove();
+    fala(txt, 'eu'); conversa.push({role:'user', content:txt});
+    const dig = el('div', 'aj-dig'); dig.append(el('span'), el('span'), el('span')); msgs.append(dig); rolar();
+    try {
+      const r = await fetch(api + '/api/ajuda', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({mensagens:conversa.slice(-12)})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || typeof j.resposta !== 'string') throw new Error(j.erro || 'Não consegui responder agora. Tente de novo em instantes.');
+      conversa.push({role:'assistant', content:j.resposta});
+      fala(j.resposta, 'ia');
+    } catch (e) {
+      conversa.pop();
+      fala(e instanceof TypeError ? 'Sem conexão. Confira a internet e tente de novo.' : e.message, 'erro');
+    } finally {
+      dig.remove(); ocupado = false; enviar.disabled = false;
+    }
+  }
+  const abrir = txt => { caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
+  const fecharCaixa = () => { caixa.classList.remove('on'); bt.hidden = false; };
+  bt.onclick = () => abrir();
+  fechar.onclick = fecharCaixa;
+  botoes.forEach(b => b.addEventListener('click', () => abrir()));
+  caixa.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCaixa(); });
+  form.addEventListener('submit', e => { e.preventDefault(); const t = campo.value; campo.value = ''; perguntar(t); });
+  campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  window.abrirAjuda = abrir;
+})("https://cardapio-direto.cardapio-direto-servidor.workers.dev");
+</script>
+</body>
+</html>

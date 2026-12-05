@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Code · Tigela Roxa Açaí</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+:root{--cor:#6a2c91}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#eee;color:#111;padding:16px}
+.barra{max-width:800px;margin:0 auto 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.barra p{font-size:14px;color:#444}
+.barra button{background:var(--cor);color:#fff;border:0;font:inherit;font-weight:700;padding:12px 18px;border-radius:10px;cursor:pointer}
+.folha{background:#fff;max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cartao{aspect-ratio:105/148;border:1px dashed #ccc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8% 6%;gap:10px}
+.cartao .topo{background:var(--cor);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.cartao h2{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cartao p{font-size:13px;color:#444;max-width:22ch}
+.cartao .qr{width:62%;aspect-ratio:1;display:grid;place-items:center}
+.cartao .qr img,.cartao .qr canvas{width:100%!important;height:auto!important}
+.cartao small{font-size:10.5px;color:#666;word-break:break-all}
+@media print{body{background:#fff;padding:0}.barra{display:none}.folha{max-width:none}@page{size:A4;margin:0}.folha{width:210mm;height:296mm}.cartao{aspect-ratio:auto;height:148mm}}
+@media (max-width:560px){.folha{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="barra"><p>4 cartões por folha A4. Recorte na linha pontilhada e coloque nas mesas, no balcão ou na embalagem.</p><button onclick="print()">Imprimir</button></div>
+<div class="folha" id="folha"></div>
+<script>
+const URL_CARDAPIO = "https://cardapiodireto.github.io/demo-acai/", NOME = "Tigela Roxa Açaí";
+const f = document.getElementById('folha');
+for (let i = 0; i < 4; i++) {
+  const c = document.createElement('div'); c.className = 'cartao';
+  c.innerHTML = '<span class="topo">Cardápio</span><h2></h2><div class="qr"></div><p>Aponte a câmera do celular, escolha e peça pelo WhatsApp</p><small></small>';
+  c.querySelector('h2').textContent = NOME;
+  c.querySelector('small').textContent = URL_CARDAPIO.replace(/^https?:\/\//, '');
+  f.appendChild(c);
+  new QRCode(c.querySelector('.qr'), {text: URL_CARDAPIO, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M});
+}
+</script>
+</body>
+</html>
