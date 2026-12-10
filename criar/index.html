@@ -213,7 +213,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.45}
 .gerando .sp{width:54px;height:54px;border-radius:50%;border:5px solid var(--linha);border-top-color:var(--marca);animation:gira .8s linear infinite;margin:0 auto 16px}
 .gerando p{font-weight:700;font-size:17px}
 .gerando small{color:var(--sub)}
-.acomp{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;place-items:center;z-index:75;padding:16px}
+.acomp{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;place-items:center;z-index:75;padding:16px;overflow-y:auto}
 .acomp.on{display:grid}
 .acomp .bx{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .acomp .sp{width:46px;height:46px;border-radius:50%;border:5px solid var(--linha);border-top-color:var(--marca);animation:gira .8s linear infinite;margin:0 auto 12px}
@@ -227,6 +227,11 @@ textarea{resize:vertical;min-height:84px;line-height:1.45}
 .acomp .dom{margin-top:14px;padding:14px;border-radius:14px;border:1.5px dashed var(--linha);text-align:left;font-size:14px}.acomp .dom p{color:var(--sub);margin:4px 0 10px}.acomp .dom a{text-decoration:none}
 .pedido-ia{margin:0 0 22px;padding:16px;border-radius:16px;background:var(--suave)}.pedido-ia label{display:block;font-weight:700;margin-bottom:8px}.pedido-ia label small{font-weight:500;color:var(--sub)}.pedido-ia textarea{background:var(--card)}
 @keyframes gira{to{transform:rotate(360deg)}}
+.acomp .editar{margin-top:16px;padding:14px;border-radius:14px;background:var(--suave);text-align:left;font-size:14px}.acomp .editar p{margin:4px 0 10px}.acomp .editar input{font-size:13px;padding:9px 11px;margin-bottom:8px}.acomp .editar .btn{width:100%}.acomp .editar .aviso{font-size:12.5px;margin:10px 0 0}.acomp .editar .aviso b{color:var(--ink)}
+html:not(.edicao) .so-ed,html.edicao .so-novo{display:none!important}
+.ed-topo{padding:26px 0 14px}.ed-topo h1{font-size:clamp(26px,4vw,40px);font-weight:800;overflow-wrap:anywhere}.ed-topo p{color:var(--sub);margin-top:8px;max-width:62ch}.ed-topo a{font-weight:700;color:var(--marca-esc)}
+.textos{margin:0 0 22px;padding:16px;border-radius:16px;background:var(--suave);scroll-margin-top:76px}.textos summary{font-weight:700;cursor:pointer}.textos input,.textos textarea{background:var(--card);margin-bottom:6px}.textos textarea{min-height:64px}.textos .gr{margin-top:14px}.textos .gr>b{display:block;font-size:14px;margin-bottom:6px}.textos .par{margin-bottom:8px}.textos .confira{color:var(--erro);font-size:13.5px;font-weight:600;margin-top:8px}
+.salvar-ed{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;background:var(--ink);color:#fff}.salvar-ed small{font-size:13.5px;opacity:.8;flex:1 1 220px}
 footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 @media (max-width:1020px){
   .wiz{grid-template-columns:1fr}
@@ -249,8 +254,9 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .painel{padding:18px;border-radius:20px}
   .dupla{grid-template-columns:1fr}
   .estilos{grid-template-columns:repeat(2,1fr)}
-  .hr{grid-template-columns:84px 1fr auto 1fr}
+  .hr{grid-template-columns:84px minmax(0,1fr) auto minmax(0,1fr);gap:6px}.hr input[type=time]{padding:8px 6px;min-width:0}
   .logo-usos{grid-template-columns:1fr}
+  .item .lin{grid-template-columns:minmax(0,1fr) 38px}.item .lin .x{grid-area:1/2}.item .lin [data-f=preco]{grid-area:2/1/3/3}
   .passos button span{display:none}
   .passos button.on span{display:inline}
   .passos button{flex:0 1 auto}.passos button.on{flex:1}
@@ -261,14 +267,16 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .aba-card .cel{width:100%;max-width:340px}
 }
 </style>
+<script>if (location.hash.startsWith('#editar')) document.documentElement.classList.add('edicao');</script>
 </head>
 <body>
 <nav class="topo"><div class="c">
   <a class="marca" href="https://cardapiodireto.github.io/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
-  <button class="btn b-sec b-mini" data-acao="recomecar">Recomeçar</button>
+  <button class="btn b-sec b-mini so-novo" data-acao="recomecar">Recomeçar</button><button class="btn b-marca b-mini so-ed" data-acao="salvar-loja">Salvar</button>
 </div></nav>
 
-<header class="hero"><div class="c">
+<header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Editar a loja</h1><p>Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>. Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
+<header class="hero so-novo"><div class="c">
   <div>
     <h1>Preencha uma vez. Veja a sua loja <em>pronta na hora.</em></h1>
     <p class="lead">Conte como é a sua loja, mande a logo e as fotos dos produtos, e veja ao vivo o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.</p>
@@ -299,7 +307,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 
       <section class="passo" data-p="1">
         <h2>Sua loja</h2>
-        <p class="sub">O básico pra gente começar. Dá pra mudar tudo antes de pagar.</p>
+        <p class="sub"><span class="so-novo">O básico pra gente começar. Dá pra mudar tudo antes de pagar.</span><span class="so-ed">O nome, a frase e o texto de apresentação.</span></p>
         <div class="campo"><label for="f-nome">Nome da loja</label><input type="text" id="f-nome" data-k="nome" placeholder="Ex.: Brasa &amp; Pão" maxlength="60" autocomplete="organization"></div>
         <div class="campo"><div class="rot">O que a loja faz?</div><div class="tipos" id="tipos"></div></div>
         <div class="campo"><label for="f-slogan">Frase da loja <button type="button" class="ia" data-acao="slogan">✨ Sugerir</button></label><input type="text" id="f-slogan" data-k="slogan" placeholder="Ex.: Hambúrguer artesanal na brasa" maxlength="80"></div>
@@ -354,7 +362,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
         <p class="sub" id="sub-passo4">Coloque cada produto com preço e, se tiver, uma foto. A foto aparece do lado do item no cardápio.</p>
         <div class="acoes-cat" style="margin-bottom:14px">
           <button class="btn b-sec b-mini" data-acao="colar">📋 Colar uma lista pronta</button>
-          <button class="btn b-sec b-mini" data-acao="exemplo-itens">✨ Começar com um exemplo</button>
+          <button class="btn b-sec b-mini so-novo" data-acao="exemplo-itens">✨ Começar com um exemplo</button>
         </div>
         <div class="colar" id="colar">
           <b>Cole a lista do jeito que você já tem</b>
@@ -370,7 +378,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 
       <section class="passo" data-p="5">
         <div class="res-top">
-          <div><h2 id="res-tit">Sua loja está pronta</h2><p class="sub" style="margin:4px 0 0">Veja o cardápio, o site e a logo. Mudou de ideia? Volte em qualquer etapa.</p></div>
+          <div><h2 id="res-tit">Sua loja está pronta</h2><p class="sub" style="margin:4px 0 0"><span class="so-novo">Veja o cardápio, o site e a logo. Mudou de ideia? Volte em qualquer etapa.</span><span class="so-ed">Confira como vai ficar. As mudanças só vão pro ar quando você salvar.</span></p></div>
           <div class="abas" id="abas"><button class="on" data-acao="aba" data-aba="cardapio" id="aba-c">Cardápio</button><button data-acao="aba" data-aba="site">Site</button><button data-acao="aba" data-aba="logo">Logo</button></div>
         </div>
 
@@ -379,7 +387,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
             <div>
               <h3 style="font-size:24px" id="card-tit">Seu cardápio digital</h3>
               <ul class="lista-ok" id="card-lista"></ul>
-              <div class="ctas" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn b-marca b-mini" href="#levar">Escolher e publicar ↓</a><button class="btn b-sec b-mini" data-acao="aba" data-aba="site">Ver o site →</button><button class="btn b-sec b-mini" data-acao="aba" data-aba="logo">Ver a logo →</button></div>
+              <div class="ctas" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn b-marca b-mini" href="#levar"><span class="so-novo">Escolher e publicar ↓</span><span class="so-ed">Salvar ↓</span></a><button class="btn b-sec b-mini" data-acao="aba" data-aba="site">Ver o site →</button><button class="btn b-sec b-mini" data-acao="aba" data-aba="logo">Ver a logo →</button></div>
             </div>
             <div><div class="cel"><iframe id="res-cardapio" title="Prévia do cardápio" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div><p class="leg">Pode clicar: <b>é o cardápio funcionando</b></p></div>
           </div>
@@ -397,13 +405,17 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
         </div>
 
         <div class="levar" id="levar" style="scroll-margin-top:76px">
+          <details class="textos so-ed" id="textos-site"><summary>✨ Textos do site: diferenciais, perguntas e convite</summary><p class="dica">A IA escreveu estes textos quando a loja foi publicada. Se algo mudou, corrija aqui. Pra tirar um texto, apague.</p><p class="confira" id="textos-aviso"></p><div id="textos-campos"></div></details>
+          <div class="so-ed"><div class="salvar-ed"><small>Sem custo. As mudanças aparecem no mesmo endereço, e o QR code continua valendo.</small><button class="btn b-marca" data-acao="salvar-loja">Salvar e atualizar a loja</button></div></div>
+          <div class="so-novo">
           <div class="pedido-ia"><label for="f-ia">✨ Peça do seu jeito pra IA <small>opcional</small></label><textarea id="f-ia" data-k="pedidoIA" rows="3" maxlength="600" placeholder="Ex.: Quero um site escuro e chique. Destaque o X-Bacon e o açaí de 500 ml. Conte que atendemos desde 2015 e que tudo é feito na hora."></textarea><p class="dica">Quando você pagar, a IA escreve os textos, os destaques e as perguntas frequentes do site seguindo o seu pedido. Preços, itens, fotos, cores e logo ficam como você deixou nas etapas.</p></div>
           <h3>Escolha o que você quer levar</h3>
           <p class="sub">Pagamento único, sem mensalidade. Pague por Pix ou cartão e a nossa IA publica a sua loja na hora, do jeito que você pediu.</p>
           <div class="produtos" id="produtos"></div>
           <div class="total"><div class="v"><small id="tot-qtd">Nada escolhido</small><b id="tot-val">R$ 0,00</b></div><button class="btn b-marca" data-acao="pedir">🔒 Pagar e publicar agora</button></div>
           <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Pagamento seguro pelo Mercado Pago. Os dados do cartão ficam só com eles.</p>
-          <p class="priv">Ao pagar, o que você preencheu (textos, logo e fotos) vai pro nosso servidor só pra montar e publicar a sua loja. Ao mandar logo e fotos, você confirma que pode usá-las.</p>
+          <p class="priv">Ao pagar, o que você preencheu (textos, logo e fotos) vai pro nosso servidor só pra montar, publicar e depois você poder editar a sua loja. Ao mandar logo e fotos, você confirma que pode usá-las.</p>
+          </div>
           <p class="erro-msg"></p>
         </div>
       </section>
@@ -420,10 +432,10 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 </div>
 <button class="btn b-pri ver-prev" data-acao="ver-prev">👀 Ver prévia</button>
 </main>
-<footer>Cardápio Direto.<br>Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga, pra montar e publicar a sua loja. Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é. Pra apagar tudo, toque em "Recomeçar".</footer>
+<footer>Cardápio Direto.<br><span class="so-novo">Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga, pra montar e publicar a sua loja. Depois disso fica guardado lá, pra você poder editar. Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é. Pra apagar o rascunho deste navegador, toque em "Recomeçar".</span><span class="so-ed">Privacidade: nesta página, as suas mudanças só vão pro nosso servidor quando você salva. Nada fica guardado neste navegador.</span></footer>
 <input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <div class="toast" id="toast"></div>
-<div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
+<div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><div class="editar" id="ac-editar" hidden><b>✏️ Guarde o seu link de edição</b><p id="ac-editar-txt"></p><input type="text" id="ac-editar-link" readonly aria-label="Link de edição da loja"><button type="button" class="btn b-pri b-mini" id="ac-editar-bt" data-acao="copiar-edicao">Copiar o link de edição</button><p class="aviso" id="ac-editar-aviso"><b>Quem tiver este link consegue mudar a sua loja, então não divulgue.</b> Se você perder, não dá pra gerar outro. Mande pra você mesmo no WhatsApp ou salve nas suas anotações.</p></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
 <div class="gerando" id="gerando"><div class="bx"><div class="sp"></div><p>Montando a sua loja...</p><small id="ger-txt">Cardápio, site e logo</small></div></div>
 
 <script>
@@ -441,7 +453,8 @@ window.medir = (function (api) {
     if (q.get('interno') === '1') localStorage.setItem('cd-interno', '1');
     if (q.get('interno') === '0') localStorage.removeItem('cd-interno');
     if (localStorage.getItem('cd-interno')) return nada;
-    const u = (q.get('utm_content') || '').toLowerCase();
+    let u = (q.get('utm_content') || '').toLowerCase();
+    if (u === 'link_in_bio') u = 'bio';   // marca que o próprio Instagram põe no link do perfil
     if (/^[a-z0-9-]{1,20}$/.test(u)) sessionStorage.setItem('cd-origem', u);
     const feitas = new Set(JSON.parse(sessionStorage.getItem('cd-etapas') || '[]'));
     return etapa => {
@@ -623,6 +636,11 @@ function extraOk(x) {
     tema: o.tema === 'escuro' ? 'escuro' : 'claro'
   };
 }
+// Depois de uma edição, acha de novo os itens em destaque do site (a IA guardou a posição de cada um na lista).
+function vitrineDepois(vitrine, antes, depois) {
+  const nomes = S => S.cats.flatMap(c => c.itens.map(i => (i.nome || '').trim())).filter(Boolean), A = nomes(antes), D = nomes(depois);
+  return [...new Set((vitrine || []).filter(i => A[i]).map(i => D[i] === A[i] ? i : D.indexOf(A[i])).filter(i => i >= 0))];
+}
 function padraoSite(S, d) { // sem IA: destaques e perguntas montados só com os dados da loja
   const g = (tipoDe(S) || TIPOS.loja).g, ag = d.modo === 'agenda', pg = d.pagamentos.join(', '), hr = resumoHoras(d.horarios), E = d.entrega || {};
   const recebe = [E.delivery && ('entrega' + (E.taxa ? ` (taxa de ${brl(E.taxa)})` : '')), E.retirada && 'retirada no local'].filter(Boolean).join(' e ');
@@ -741,6 +759,12 @@ const SLOGANS = {
   loja: ['Tudo o que você procura, pertinho de você','Escolha pelo celular e peça no WhatsApp']
 };
 const CHAVE = 'cd-criar-v1';
+// Edição de uma loja publicada: /criar/#editar=<pedido>.<chave>. O que vem depois do # não vai pra nenhum servidor.
+// ED existe só nesse modo, que não lê nem grava o rascunho deste navegador.
+const querEditar = location.hash.startsWith('#editar');
+const [, edId = '', edChave = ''] = location.hash.match(/^#editar=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.([0-9a-f]{64})$/) || [];
+const ED = querEditar ? {id:edId, chave:edChave, salvo:'', extra:null, marca:''} : null;
+if (ED) window.medir = () => {};   // quem edita já comprou: não entra na conta do caminho até a compra
 let S;
 const tipo = () => tipoDe(S);
 const grupo = () => grupoDe(S);
@@ -751,13 +775,17 @@ const categorias = () => categoriasDe(S);
 const paraCardapio = () => dadosCardapio(S, logoAtual(), {rascunho:true});
 const montarCardapio = d => htmlCardapio(d, MODELO, CFG.base);
 const descSugerida = () => descSugeridaDe(S);
-const montarSite = () => htmlSite(S, paraCardapio(), logoAtual(), {cardapio:'previa'});
-try { S = sanear(JSON.parse(localStorage.getItem(CHAVE) || 'null')); } catch (e) { S = novo(); }
+const montarSite = () => htmlSite(S, paraCardapio(), logoAtual(), {cardapio:!ED || S.leva.cardapio ? 'previa' : null, extra:ED && ED.extra ? {...ED.extra, vitrine:vitrineDepois(ED.extra.vitrine, ED.antes, S)} : undefined});
+try { S = ED ? novo() : sanear(JSON.parse(localStorage.getItem(CHAVE) || 'null')); } catch (e) { S = novo(); }
 let avisouCheio = false;
+function salvarSemFotos() {
+  try { localStorage.setItem(CHAVE, JSON.stringify({...S, logo:'', capa:'', cats:S.cats.map(c => ({...c, itens:c.itens.map(i => ({...i, img:''}))}))})); } catch (e) {}
+}
 function salvar() {
+  if (ED) return;
   try { localStorage.setItem(CHAVE, JSON.stringify(S)); }
   catch (e) {
-    try { localStorage.setItem(CHAVE, JSON.stringify({...S, logo:'', capa:'', cats:S.cats.map(c => ({...c, itens:c.itens.map(i => ({...i, img:''}))}))})); } catch (e2) {}
+    salvarSemFotos();
     if (!avisouCheio) { avisouCheio = true; toast('As fotos não ficam salvas se você fechar a página'); }
   }
 }
@@ -827,11 +855,14 @@ function quebrar(x, txt, maxW) {
   for (let i = 1; i < ps.length; i++) { const a = ps.slice(0, i).join(' '), b = ps.slice(i).join(' '); const d = Math.abs(x.measureText(a).width - x.measureText(b).width); if (d < dif) { dif = d; melhor = [a, b]; } }
   return melhor;
 }
+const chaveDasLogos = () => [(S.nome || 'Sua Loja').trim(), corAtual(), S.estilo, (tipo() || TIPOS.loja).e, (S.cidade || 'Ribeirão Preto').trim()].join('|');
 async function gerarLogos() {
-  const k = [(S.nome || 'Sua Loja').trim(), corAtual(), S.estilo, (tipo() || TIPOS.loja).e, (S.cidade || 'Ribeirão Preto').trim()].join('|');
+  const k = chaveDasLogos();
   if (k === chaveLogos && LOGOS.length) return false;
   chaveLogos = k;
   LOGOS = await desenharLogos(512);
+  // editando: a logo que já está publicada não muda sozinha (cada aparelho desenha letras e emojis um pouco diferente)
+  if (ED && ED.logo && k === ED.logoK) LOGOS[ED.logoI].url = ED.logo;
   return true;
 }
 // desenha as 4 logos no tamanho pedido: 512 pra tela, 2048 pra entregar a logo comprada
@@ -964,8 +995,9 @@ function renderResultado() {
     exemplo ? `<span><b>Itens de exemplo.</b> Volte na etapa 4 pra colocar os seus.</span>` : `<span><b>${n} ${ser ? 'serviços' : 'itens'}</b> em ${cats.length} ${cats.length > 1 ? 'categorias' : 'categoria'}${cats.some(c => c.itens.some(i => i.img)) ? ', com foto do lado' : ''}.</span>`,
     `<span><b>${ser ? 'Pedido de agendamento' : 'Pedido'} pronto no WhatsApp</b>${d.whatsapp ? '' : ' (falta o número na etapa 2)'}: o cliente escolhe e a mensagem chega organizada.</span>`,
     `<span><b>Link e QR code</b> pra pôr na bio do Instagram, no balcão e nas embalagens.</span>`,
-    `<span><b>Sem comissão e sem mensalidade.</b> Você paga uma vez só.</span>`
-  ].map(t => `<li>${t}</li>`).join('');
+    `<span><b>Sem comissão e sem mensalidade.</b> Você paga uma vez só.</span>`,
+    `<span><b>Mudou o preço?</b> Depois de publicar, você recebe um link só seu pra mudar preços, itens, horários e fotos.</span>`
+  ].slice(0, ED ? 4 : 5).map(t => `<li>${t}</li>`).join('');
   $('#res-cardapio').srcdoc = montarCardapio(d);
   $('#res-site').srcdoc = montarSite();
   $('#site-url').textContent = slug(S.nome) + '.com.br';
@@ -1034,6 +1066,8 @@ document.addEventListener('input', e => {
   } else if (ds.ci != null && ds.f) {
     const c = S.cats[+ds.ci]; if (!c) return;
     if (ds.ii != null) c.itens[+ds.ii][ds.f] = el.value; else c[ds.f] = el.value;
+  } else if (ds.x) {
+    const [g, a, b] = ds.x.split('.'); if (b) ED.extra[g][+a][b] = el.value; else ED.extra[g][a] = el.value;
   } else if (el.id === 'cor-livre') {
     if (!corOk(el.value)) return; S.cor = el.value; S.corOrigem = 'manual'; $$('#cores button').forEach(b => b.classList.remove('on')); $('#cor-orig').textContent = '';
   } else return;
@@ -1085,6 +1119,8 @@ function exemplo(t) {
   setTimeout(() => tentar(5), 120);
 }
 document.addEventListener('click', e => {
+  const anc = ED && e.target.closest('a[href^="#"]');   // editando: descer na página sem tirar a chave do endereço
+  if (anc) { e.preventDefault(); const d = anc.hash.length > 1 && $(anc.hash); if (d) d.scrollIntoView({behavior:'smooth', block:'start'}); }
   const b = e.target.closest('[data-acao]'); if (!b) return;
   const a = b.dataset.acao, ci = +b.dataset.ci, ii = +b.dataset.ii;
   switch (a) {
@@ -1111,7 +1147,9 @@ document.addEventListener('click', e => {
     case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); break;
     case 'pedir': pagar(); break;
     case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
-    case 'recomecar': if (confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
+    case 'salvar-loja': salvarLoja(); break;
+    case 'copiar-edicao': copiarEdicao(); break;
+    case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
     case 'ver-prev': $('#lado').classList.add('aberto'); break;
     case 'fechar-prev': $('#lado').classList.remove('aberto'); break;
   }
@@ -1129,6 +1167,29 @@ const PEDIDO = 'cd-pedido';
 const totalFotos = () => S.cats.reduce((n, c) => n + c.itens.filter(i => i.img).length, 0);
 const linkOk = u => typeof u === 'string' && ((!!CFG.base && u.startsWith(CFG.base + '/')) || (!!CFG.api && u.startsWith(CFG.api + '/teste/site/')));
 const checkoutOk = u => typeof u === 'string' && (/^https:\/\/(www\.)?mercadopago\.com(\.br)?\//.test(u) || (!!CFG.api && u.startsWith(CFG.api + '/teste/checkout/')));
+// A chave de edição chega uma única vez, na criação do pedido. Fica neste navegador pra mostrar o link quando a loja for ao ar.
+const CHAVES = 'cd-edicao', ID_OK = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, CHAVE_OK = /^[0-9a-f]{64}$/;
+function lerChaves() {
+  for (const onde of ['localStorage', 'sessionStorage']) { try { const o = JSON.parse(window[onde].getItem(CHAVES)); if (o && typeof o === 'object') return o; } catch (e) {} }
+  return {};
+}
+function guardarChave(id, chave) {
+  const txt = JSON.stringify(CHAVE_OK.test(chave || '') ? {...lerChaves(), [id]:chave} : lerChaves());
+  const gravar = () => { localStorage.setItem(CHAVES, txt); localStorage.setItem(PEDIDO, id); };
+  try { gravar(); } catch (e) {   // as fotos do rascunho encheram o navegador: a chave é mais importante
+    salvarSemFotos();
+    try { gravar(); } catch (e2) { try { sessionStorage.setItem(CHAVES, txt); } catch (e3) {} }
+  }
+}
+// enquanto o link de edição não for copiado, a /criar/ volta a mostrar a tela da loja pronta neste navegador
+function esquecerPedido(id) { try { if (localStorage.getItem(PEDIDO) === id) localStorage.removeItem(PEDIDO); } catch (e) {} }
+const linkEdicao = id => { const c = lerChaves()[id]; return CHAVE_OK.test(c || '') ? `${location.origin}${location.pathname}#editar=${id}.${c}` : ''; };
+async function copiarEdicao() {
+  const i = $('#ac-editar-link');
+  try { await navigator.clipboard.writeText(i.value); }
+  catch (e) { i.focus(); i.select(); i.setSelectionRange(0, i.value.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} if (!ok) { toast('Segure o dedo no link pra copiar'); return; } }
+  toast('Link de edição copiado'); esquecerPedido((i.value.split('#editar=')[1] || '').slice(0, 36));
+}
 function avisoPedir(txt) { $('.levar .erro-msg').textContent = txt; }
 async function pagar() {
   medir('pagar');
@@ -1149,7 +1210,7 @@ async function pagar() {
     const r = await fetch(CFG.api + '/api/pedidos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, leva:S.leva, logo:logoAtual(), logoAlta:alta})});
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !checkoutOk(j.checkout)) throw new Error(j.erro || 'Não consegui abrir o pagamento. Tente de novo em instantes.');
-    localStorage.setItem(PEDIDO, j.id); medir('checkout');
+    guardarChave(j.id, j.chave); medir('checkout');
     location.href = j.checkout;
   } catch (err) {
     g.classList.remove('on'); gp.textContent = 'Montando a sua loja...'; gt.textContent = 'Cardápio, site e logo';
@@ -1183,6 +1244,10 @@ function renderAcomp(id, j) {
     b.onclick = () => { $('#acomp').classList.remove('on'); abrirAjuda('Meu pedido ' + id.slice(0, 8) + ' não foi publicado. O que eu faço?'); };
     L.append(b);
   }
+  const EB = $('#ac-editar'), le = pronto ? linkEdicao(id) : '';
+  EB.hidden = !pronto; $('#ac-editar-link').value = le; $('#ac-editar-link').hidden = !le; $('#ac-editar-aviso').hidden = !le; $('#ac-editar-bt').style.display = le ? '' : 'none';
+  $('#ac-editar-txt').textContent = le ? 'É com ele que você muda preços, itens, horários e fotos quando quiser, sem pagar de novo.'
+    : 'O link pra mudar preços, itens e fotos ficou no navegador em que você montou a loja. Abra lá a página ' + location.host + location.pathname + ' pra copiar.';
   const N = $('#ac-nota'); N.textContent = pronto && typeof j.nota === 'string' && j.nota ? '✨ Sobre o seu pedido pra IA: ' + j.nota.slice(0, 300) : ''; N.hidden = !N.textContent;
   const dom = $('#ac-dom'); dom.hidden = !(pronto && j.links && linkOk(j.links.site));
   if (!dom.hidden) { const nd = slug(S.nome).replace(/-/g, '') + '.com.br'; $('#ac-dom-nome').textContent = nd; $('#ac-dom-link').href = 'https://registro.br/busca-dominio/?fqdn=' + encodeURIComponent(nd); }
@@ -1206,7 +1271,7 @@ function acompanhar(id, pagamento) {
     }
     if (j) {
       renderAcomp(id, j);
-      if (j.estado === 'publicado' && j.noAr) { localStorage.removeItem(PEDIDO); return; }
+      if (j.estado === 'publicado' && j.noAr) { if (!linkEdicao(id)) esquecerPedido(id); return; }   // com link de edição, só esquece depois de copiar
       if (FIM.includes(j.estado)) return;
     }
     if (Date.now() - inicio < 30 * 60e3) tAcomp = setTimeout(passo, 3000);
@@ -1219,13 +1284,129 @@ function modoPagamento() {
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
     const pg = [q.get('payment_id'), q.get('collection_id')].find(v => /^\d{1,20}$/.test(v || '')) || '';
     acompanhar(id, pg);
+    return;
   }
+  // pagou aqui e voltou por outro navegador, ou fechou a página antes do fim: os links e a chave de edição estão neste
+  let meu = ''; try { meu = localStorage.getItem(PEDIDO) || ''; } catch (e) {}
+  if (ID_OK.test(meu)) fetch(`${CFG.api}/api/pedidos/${meu}`, {cache:'no-store'}).then(r => r.json())
+    .then(j => { if (['pago', 'gerando', 'publicado'].includes(j.estado)) acompanhar(meu, ''); }).catch(() => {});
 }
 
-renderFixos(); preencher(); irPara(S.passo || 1, false); atualizar(true);
-medir('criar');
-$('#criar').addEventListener('input', () => { mexeu = true; medir('comecou'); }, {once:true});
-modoPagamento();
+/* ---------- edição da loja publicada (link secreto) ---------- */
+const apiLoja = op => fetch(`${CFG.api}/api/pedidos/${ED.id}/loja`, {cache:'no-store', ...op, headers:{Authorization:'Bearer ' + ED.chave, ...(op && op.headers)}});
+const retrato = () => JSON.stringify([{...S, passo:0, maxPasso:0, slogIdx:0}, ED.extra]);   // pra saber se algo mudou
+const mudou = () => !!ED.salvo && retrato() !== ED.salvo;
+// fatos que os textos da IA podem ter citado: se mudarem, a loja precisa reler os textos antes de salvar
+const FATOS = [['o nome', ['nome']], ['os horários', ['horarios']], ['a entrega', ['delivery', 'retirada', 'taxa']], ['o pagamento', ['pagamentos']], ['o endereço', ['endereco', 'bairro', 'cidade']]];
+const temTextos = () => !!(S.leva.site && ED.extra && (ED.extra.destaques.length || ED.extra.perguntas.length || ED.extra.chamada));
+function marcarSalvo() {   // o que está na tela agora é o que está publicado
+  ED.salvo = retrato(); ED.textos = JSON.stringify(ED.extra); ED.avisou = false; $('#textos-aviso').textContent = '';
+  ED.fatos = JSON.parse(JSON.stringify(S)); ED.antes = {cats:ED.fatos.cats};
+  ED.logo = S.usarGerada ? logoAtual() || ED.logo : ''; ED.logoK = chaveDasLogos(); ED.logoI = S.logoModelo;
+}
+function telaEd(tit, txt, {girando = false, ok = false, fechar = ''} = {}) {
+  $('#ac-sp').hidden = !girando; $('#ac-ok').hidden = !ok; $('#ac-tit').textContent = tit; $('#ac-txt').textContent = txt;
+  $('#ac-links').textContent = ''; ['#ac-editar', '#ac-nota', '#ac-dom'].forEach(s => $(s).hidden = true); $('#ac-cod').textContent = '';
+  $('#ac-fechar').textContent = fechar; $('#ac-fechar').style.display = fechar ? '' : 'none';
+  $('#acomp').classList.add('on');
+}
+function botaoEd(txt, cls, acao) {
+  const b = document.createElement(typeof acao === 'string' ? 'a' : 'button'); b.className = 'btn ' + cls; b.textContent = txt;
+  if (typeof acao === 'string') { b.href = acao; b.target = '_blank'; b.rel = 'noopener'; } else { b.type = 'button'; b.onclick = acao; }
+  $('#ac-links').append(b);
+}
+function renderTextos() {
+  $('#textos-site').style.display = temTextos() ? '' : 'none';
+  if (!temTextos()) return;
+  const X = ED.extra, um = (k, v, max, ph) => `<input type="text" data-x="${k}" maxlength="${max}" value="${esc(v)}" placeholder="${ph}" aria-label="${ph}">`;
+  const longo = (k, v, max, ph) => `<textarea rows="2" data-x="${k}" maxlength="${max}" placeholder="${ph}" aria-label="${ph}">${esc(v)}</textarea>`;
+  const par = (a, b) => `<div class="par">${a}${b}</div>`;
+  $('#textos-campos').innerHTML = (X.destaques.length ? `<div class="gr"><b>Diferenciais</b>${X.destaques.slice(0, 3).map((d, i) => par(um(`destaques.${i}.t`, d.t, 50, 'Título'), longo(`destaques.${i}.x`, d.x, 180, 'Texto'))).join('')}</div>` : '')
+    + (X.perguntas.length ? `<div class="gr"><b>Perguntas frequentes</b>${X.perguntas.map((d, i) => par(um(`perguntas.${i}.p`, d.p, 120, 'Pergunta'), longo(`perguntas.${i}.r`, d.r, 400, 'Resposta'))).join('')}</div>` : '')
+    + (X.chamada ? `<div class="gr"><b>Convite no fim do site</b>${par(um('chamada.t', X.chamada.t, 60, 'Título'), longo('chamada.x', X.chamada.x, 180, 'Texto'))}</div>` : '');
+}
+async function abrirEdicao() {
+  telaEd('Abrindo a sua loja...', '', {girando:true});
+  const falhou = txt => { telaEd('Não consegui abrir a edição', txt); botaoEd('Tentar de novo', 'b-pri', () => location.reload()); };
+  if (!CFG.api) return falhou('A edição está sendo configurada. Volte daqui a pouco.');
+  if (!ED.id) return falhou('Este link de edição está incompleto. Copie o link inteiro, do começo ao fim, e abra de novo.');
+  let j;
+  try {
+    const r = await apiLoja(); j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.loja) return falhou(j.erro || 'O servidor não respondeu. Tente de novo em instantes.');
+  } catch (e) { return falhou('Sem conexão com o servidor. Confira a internet e tente de novo.'); }
+  S = sanear(j.loja); S.leva = Object.fromEntries(['cardapio', 'site', 'logo'].map(k => [k, j.leva.includes(k)]));
+  S.maxPasso = 5;
+  ED.versao = j.versao; ED.extra = j.extra ? extraOk(j.extra) : null; ED.logo = imgOk(j.logo); ED.links = j.links;
+  marcarSalvo();
+  const ver = j.links && (j.links.cardapio || j.links.site);
+  if (linkOk(ver)) $('#ed-ver').href = ver; else $('#ed-ver').style.display = 'none';
+  $('#ed-nome').textContent = 'Editar: ' + S.nome.trim(); document.title = 'Editar ' + S.nome.trim() + ' · Cardápio Direto';
+  const tem = ['cardapio', 'site', 'logo'].filter(k => S.leva[k]);   // só mostra o que foi comprado
+  $$('[data-acao="aba"]').forEach(b => { if (!S.leva[b.dataset.aba]) b.style.display = 'none'; });
+  if (tem.length < 2) $('#abas').style.display = 'none';
+  mostrarAba(tem[0]);
+  preencher(); renderTextos(); irPara(S.leva.cardapio || S.leva.site ? 4 : 3, false); atualizar(true);
+  $('#acomp').classList.remove('on');
+}
+async function salvarLoja() {
+  if (!ED.salvo) return;
+  const aviso = (n, txt) => { irPara(n, false); const m = $(`.passo[data-p="${n}"] .erro-msg`); m.textContent = txt; m.scrollIntoView({behavior:'smooth', block:'center'}); };
+  const e = validar(2); if (e) return aviso(e[0], e[1]);
+  if ((S.leva.cardapio || S.leva.site) && categorias().exemplo) return aviso(4, `A loja precisa de pelo menos um ${ehServico() ? 'serviço' : 'produto'} com nome.`);
+  if (!mudou()) { toast('Nada mudou ainda'); return; }
+  const fatos = FATOS.filter(([, ks]) => ks.some(k => JSON.stringify(S[k]) !== JSON.stringify(ED.fatos[k]))).map(f => f[0]);
+  if (fatos.length && temTextos() && !ED.avisou && JSON.stringify(ED.extra) === ED.textos) {
+    ED.avisou = true; irPara(5, false);
+    const t = $('#textos-site'); t.open = true; t.scrollIntoView({behavior:'smooth', block:'start'});
+    $('#textos-aviso').textContent = `Você mudou ${fatos.join(' e ')}. Confira se estes textos continuam certos e toque em salvar de novo.`; return;
+  }
+  telaEd('Salvando...', 'Não feche esta página.', {girando:true});
+  let j;
+  try {
+    await gerarLogos();
+    const outraLogo = S.leva.logo && S.usarGerada && (!ED.logo || ED.logoK !== chaveDasLogos() || ED.logoI !== S.logoModelo);   // comprou a logo e mudou: refaz a versão em alta
+    const alta = outraLogo ? ((await desenharLogos(2048))[S.logoModelo] || {}).url || '' : '';
+    const r = await apiLoja({method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, logo:logoAtual(), logoAlta:alta, extra:ED.extra, versao:ED.versao})});
+    j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.versao) return telaEd('As mudanças não foram salvas', j.erro || 'O servidor não respondeu. Tente de novo em instantes.', {fechar:'Voltar'});
+  } catch (err) { return telaEd('As mudanças não foram salvas', 'Sem conexão com o servidor. Confira a internet e tente de novo.', {fechar:'Voltar'}); }
+  ED.versao = j.versao; ED.links = j.links; ED.extra = j.extra ? extraOk(j.extra) : null;
+  marcarSalvo();
+  renderTextos(); $('#ed-nome').textContent = 'Editar: ' + S.nome.trim();
+  telaEd('Mudanças salvas!', 'Agora é só esperar o site mostrar a versão nova. Leva cerca de 1 minuto.', {girando:true, fechar:'Fechar'});
+  esperarVersao(j.versao);
+}
+function esperarVersao(v) {
+  clearTimeout(tAcomp);
+  const inicio = Date.now();
+  const fim = (tit, txt, ok) => {
+    telaEd(tit, txt, {ok, fechar:'Continuar editando'});
+    [['cardapio', ehServico() ? 'Ver a tabela de serviços' : 'Ver o cardápio'], ['site', 'Ver o site'], ['logo', 'Baixar a logo em alta']]
+      .forEach(([k, n]) => { if (linkOk(ED.links[k])) botaoEd(n, $('#ac-links').childElementCount ? 'b-sec' : 'b-pri', ED.links[k] + '?v=' + v); });   // ?v= pula a cópia guardada neste navegador
+  };
+  const passo = async () => {
+    let j = {};
+    try { j = await (await fetch(`${CFG.api}/api/pedidos/${ED.id}?versao=${v}`, {cache:'no-store'})).json(); } catch (e) {}
+    if (ED.versao !== v || !$('#acomp').classList.contains('on')) return;
+    if (j.atualizada) return fim('A sua loja foi atualizada!', 'Quem abriu a loja há pouco pode ver a versão antiga por até 10 minutos.', true);
+    if (Date.now() - inicio > 5 * 60e3) return fim('Mudanças salvas', 'O site está demorando um pouco mais pra mostrar a versão nova. Não precisa salvar de novo.', false);
+    tAcomp = setTimeout(passo, 3000);
+  };
+  passo();
+}
+
+renderFixos();
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#editar')) location.reload(); });   // colou o link de edição com esta página já aberta
+if (ED) {
+  window.addEventListener('beforeunload', e => { if (mudou()) e.preventDefault(); });
+  abrirEdicao();
+} else {
+  preencher(); irPara(S.passo || 1, false); atualizar(true);
+  medir('criar');
+  $('#criar').addEventListener('input', () => { mexeu = true; medir('comecou'); }, {once:true});
+  modoPagamento();
+}
 </script>
 <script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
    Fonte: template/ajuda.js. O gerar.py põe este código dentro das duas páginas e troca o endereço do servidor. */
