@@ -42,7 +42,8 @@ nav .c{display:flex;align-items:center;justify-content:space-between;height:60px
 .marca{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
 .marca i{width:28px;height:28px;border-radius:8px;background:var(--marca);display:grid;place-items:center}
 .marca i svg{width:16px;height:16px}
-nav .btn{padding:9px 14px;font-size:14px}
+nav .btn{padding:9px 14px;font-size:14px;white-space:nowrap}
+nav .curto{display:none}
 .hero{padding:44px 0 56px}
 .hero .c{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .selo{display:inline-block;font-size:13px;font-weight:600;background:var(--suave);border:1px solid var(--linha);padding:6px 12px;border-radius:99px;margin-bottom:18px}
@@ -108,14 +109,15 @@ details p{color:var(--sub);margin-top:10px;font-size:15px}
 .final h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;max-width:18ch;margin:0 auto}
 .final p{opacity:.75;margin:12px auto 24px;max-width:44ch}
 footer{text-align:center;font-size:13px;color:var(--sub);padding:32px 16px 48px}
-@media (max-width:860px){.hero .c,.zapdemo,.calc{grid-template-columns:1fr}.passos,.grade{grid-template-columns:1fr}.hero{padding-top:28px}.celular{margin-top:8px}}
+@media (max-width:860px){.hero .c,.zapdemo,.calc{grid-template-columns:1fr}.passos,.grade{grid-template-columns:1fr}.hero{padding-top:24px}.hero .c{gap:30px}.celular{margin-top:0}}
+@media (max-width:560px){.marca{font-size:17px;white-space:nowrap}nav .longo{display:none}nav .curto{display:inline}.hero h1{font-size:clamp(30px,8.6vw,38px)}.selo{margin-bottom:14px}.hero .lead{margin-top:12px}.preco{margin-top:16px}.preco b{font-size:38px}.ctas{flex-direction:column;margin-top:16px}.ctas .btn,.final .btn{width:100%}.final .btn{margin:0 0 10px!important}section{padding:48px 0}.calc{padding:20px}body{padding-bottom:64px}}
 @media (min-width:561px) and (max-width:860px){.grade{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <nav><div class="c">
   <a class="marca" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
-  <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a>
+  <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/"><span class="longo">Montar a minha loja</span><span class="curto">Montar a minha</span></a>
 </div></nav>
 
 <header class="hero"><div class="c">
@@ -126,7 +128,7 @@ footer{text-align:center;font-size:13px;color:var(--sub);padding:32px 16px 48px}
     <div class="preco"><b>R$ 297</b><span>pagamento único</span></div>
     <div class="ctas">
       <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar o meu cardápio</a>
-      <a class="btn b-sec" href="https://cardapiodireto.github.io/demo-hamburgueria/" target="_blank" rel="noopener">Testar o exemplo</a>
+      <a class="btn b-sec" id="ver-exemplo" href="https://cardapiodireto.github.io/demo-hamburgueria/" target="_blank" rel="noopener">Testar o exemplo</a>
     </div>
     <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Você vê tudo pronto antes de pagar.</p>
   </div>
@@ -183,7 +185,7 @@ Pagamento: Pix<small>20:41</small></div></div>
 
 <section><div class="c">
   <div class="tit"><h2>Escolha o que levar</h2><p>Pagamento único, sem mensalidade. Leve um, dois ou os três.</p></div>
-  <div class="planos">
+  <div class="planos" id="precos">
     <div class="plano dest"><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega pronto no seu WhatsApp, sem comissão.</span><div class="v">R$ 297 <small>uma vez</small></div></div>
     <div class="plano"><span class="ic">🌐</span><b>Site da loja</b><span>Site completo com a sua marca: fotos, destaques, horários, mapa, perguntas frequentes e botão do WhatsApp. Escrito pela IA.</span><div class="v">R$ 399 <small>uma vez</small></div></div>
     <div class="plano"><span class="ic">✏️</span><b>Logo</b><span>A logo em alta qualidade, pronta pro Instagram, a fachada e as embalagens.</span><div class="v">R$ 99 <small>uma vez</small></div></div>
@@ -222,7 +224,7 @@ Pagamento: Pix<small>20:41</small></div></div>
   </div>
 </div></section>
 
-<footer>Cardápio Direto · cardápio digital com pedido no WhatsApp · Ribeirão Preto e região</footer>
+<footer>Cardápio Direto · cardápio digital com pedido no WhatsApp · Ribeirão Preto e região<br>Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é.</footer>
 
 <script>
 if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
@@ -235,6 +237,41 @@ function calc() {
   document.getElementById('res').textContent = brl(ped.value * tic.value * com.value / 100);
 }
 [ped, tic, com].forEach(i => i.addEventListener('input', calc)); calc();
+</script>
+<script>
+/* Contador anônimo de etapas: mostra em que ponto as pessoas desistem (visita, /criar/, cada etapa, pagar).
+   Manda só o nome da etapa e de qual anúncio a pessoa veio. Sem cookie, sem nome, sem endereço de internet guardado.
+   Cada etapa conta uma vez por visita. Pra não contar as suas próprias visitas, abra o site uma vez com ?interno=1.
+   Fonte: template/medir.js. O gerar.py põe este código na vitrine e na página /criar/. */
+window.medir = (function (api) {
+  const nada = () => {};
+  if (!api || navigator.webdriver) return nada;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('interno') === '1') localStorage.setItem('cd-interno', '1');
+    if (q.get('interno') === '0') localStorage.removeItem('cd-interno');
+    if (localStorage.getItem('cd-interno')) return nada;
+    const u = (q.get('utm_content') || '').toLowerCase();
+    if (/^[a-z0-9-]{1,20}$/.test(u)) sessionStorage.setItem('cd-origem', u);
+    const feitas = new Set(JSON.parse(sessionStorage.getItem('cd-etapas') || '[]'));
+    return etapa => {
+      if (feitas.has(etapa)) return;
+      feitas.add(etapa);
+      try {
+        sessionStorage.setItem('cd-etapas', JSON.stringify([...feitas]));
+        fetch(api + '/api/etapa', {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+          body:JSON.stringify({etapa, origem:sessionStorage.getItem('cd-origem') || 'direto'})}).catch(nada);
+      } catch (e) { /* medir nunca pode atrapalhar a página */ }
+    };
+  } catch (e) { return nada; }
+})("https://cardapio-direto.cardapio-direto-servidor.workers.dev");
+
+medir('visita');
+document.getElementById('ver-exemplo').addEventListener('click', () => medir('exemplo'));
+if ('IntersectionObserver' in window) {
+  const o = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { medir('precos'); o.disconnect(); } }, {threshold:.2});
+  o.observe(document.getElementById('precos'));
+}
 </script>
 <script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
    Fonte: template/ajuda.js. O gerar.py põe este código dentro das duas páginas e troca o endereço do servidor. */
@@ -313,7 +350,7 @@ function calc() {
       dig.remove(); ocupado = false; enviar.disabled = false;
     }
   }
-  const abrir = txt => { caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
+  const abrir = txt => { if (window.medir) medir('ajuda'); caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
   const fecharCaixa = () => { caixa.classList.remove('on'); bt.hidden = false; };
   bt.onclick = () => abrir();
   fechar.onclick = fecharCaixa;
