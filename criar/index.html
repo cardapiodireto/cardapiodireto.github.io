@@ -356,6 +356,21 @@ html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(-
   .hero::before,.palavra::after,.tres div,.medidor .barra i,.vivo i,.ver-prev .ponto,.lado .cel,.pedido-ia,.painel .passo.on,.digitando,.chama,.cel.pulsa{animation:none!important}
   html{scroll-behavior:auto}
 }
+/* cupom de lançamento */
+.faixa-cupom{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4e6,#ffe9d1);border:1.5px solid #f6b26b;color:#5a2d00;font-size:14.5px;line-height:1.45}
+.faixa-cupom .em{font-size:22px;line-height:1}
+.faixa-cupom b{color:#3d1d00}
+.faixa-cupom .vagas{display:inline-block;margin-left:2px;padding:1px 8px;border-radius:99px;background:#3d1d00;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.prod .p s{font-size:16px;font-weight:600;color:var(--sub);margin-right:4px;text-decoration-thickness:2px}
+.prod .selo-cupom{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;background:#fff1de;color:#8a4500;font-size:12px;font-weight:700}
+.cupom-box{margin-top:12px;font-size:14px}
+.cupom-box summary{cursor:pointer;color:var(--sub);font-weight:600;width:max-content}
+.cupom-box .linha{display:flex;gap:8px;margin-top:8px;max-width:420px}
+.cupom-box input{flex:1;text-transform:uppercase}
+.cupom-box .btn{padding:10px 16px}
+.cupom-box p{margin:6px 0 0;font-size:13.5px}
+.cupom-box p.ok{color:#1f7a3a;font-weight:600}
+.cupom-box p.nao{color:#b42318}
 </style>
 <script>if (location.hash.startsWith('#editar')) document.documentElement.classList.add('edicao');</script>
 </head>
@@ -367,6 +382,7 @@ html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(-
 
 <header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Editar a loja</h1><p>Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>. Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
 <header class="hero so-novo"><div class="c">
+    <div class="faixa-cupom" id="faixa-cupom" hidden></div>
   <div>
     <h1 id="hero-tit">Preencha uma vez. Veja a sua <span class="palavra" id="palavra">loja</span> <em>pronta na hora.</em></h1>
     <p class="lead">Conte como é a sua loja, mande a logo e as fotos dos produtos, e veja ao vivo o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.</p>
@@ -505,6 +521,7 @@ html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(-
           <p class="sub">Pagamento único, sem mensalidade. Pague por Pix ou cartão e a nossa IA publica a sua loja na hora, do jeito que você pediu.</p>
           <div class="produtos" id="produtos"></div>
           <div class="total"><div class="v"><small id="tot-qtd">Nada escolhido</small><b id="tot-val">R$ 0,00</b></div><button class="btn b-marca" data-acao="pedir">🔒 Pagar e publicar agora</button></div>
+          <details class="cupom-box" id="cupom-box"><summary>Tem cupom?</summary><div class="linha"><input type="text" id="f-cupom" maxlength="20" placeholder="Digite o cupom" autocomplete="off" autocapitalize="characters"><button type="button" class="btn" data-acao="cupom">Aplicar</button></div><p id="cupom-msg"></p></details>
           <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Pagamento seguro pelo Mercado Pago. Os dados do cartão ficam só com eles.</p>
           <p class="priv">Ao pagar, o que você preencheu (textos, logo e fotos) vai pro nosso servidor só pra montar, publicar e depois você poder editar a sua loja. Ao mandar logo e fotos, você confirma que pode usá-las.</p>
           </div>
@@ -1106,15 +1123,44 @@ function preencher() {
   $('#bloco-entrega').hidden = ehServico();
   renderHoras(); renderCores(); renderUploads(); renderItens();
 }
+/* ---------- cupom de lançamento (vem no link: /criar/?cupom=CODIGO) ---------- */
+let CUPOM = null;
+const precoCom = k => Math.max(0, (CFG.precos[k] || 0) - (CUPOM && CUPOM.item === k ? CUPOM.desconto : 0));
+function mostrarCupom() {
+  const f = $('#faixa-cupom');
+  if (!CUPOM) { f.hidden = true; return; }
+  const nome = ehServico() ? 'A tabela de serviços digital' : 'O cardápio digital';
+  f.innerHTML = `<span class="em">🎉</span><span><b>Cupom ${CUPOM.codigo} ativo:</b> ${nome} sai por <b>${brl(CUPOM.preco)}</b> em vez de ${brl(CFG.precos[CUPOM.item])}. Preço de lançamento para as ${CUPOM.limite} primeiras lojas <span class="vagas">${CUPOM.restam === 1 ? 'resta 1 vaga' : `restam ${CUPOM.restam} vagas`}</span>. Em troca, só pedimos um depoimento quando a sua loja estiver no ar.</span>`;
+  f.hidden = false;
+}
+async function aplicarCupom(codigo, doCampo) {
+  const msg = $('#cupom-msg'), c = String(codigo || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+  if (!c || !CFG.api) return;
+  try {
+    const j = await (await fetch(`${CFG.api}/api/cupom?c=${encodeURIComponent(c)}`, {cache:'no-store'})).json();
+    if (j.ok) {
+      CUPOM = j; medir('cupom');
+      try { localStorage.setItem('cd-cupom', j.codigo); } catch (e) {}
+      msg.className = 'ok'; msg.textContent = `Cupom aplicado: ${brl(j.preco)} no lugar de ${brl(CFG.precos[j.item])}.`;
+      $('#f-cupom').value = j.codigo;
+    } else {
+      CUPOM = null;
+      try { localStorage.removeItem('cd-cupom'); } catch (e) {}
+      if (doCampo || new URLSearchParams(location.search).get('cupom')) { msg.className = 'nao'; msg.textContent = j.erro || 'Cupom inválido.'; $('#cupom-box').open = true; }
+    }
+  } catch (e) { if (doCampo) { msg.className = 'nao'; msg.textContent = 'Sem conexão. Tente de novo.'; } }
+  mostrarCupom(); renderProdutos();
+}
 function renderProdutos() {
+  if (CUPOM) mostrarCupom();   // o nome muda se a loja trocar de tipo (cardápio ou serviços)
   const ser = ehServico();
   const P = [
     {k:'cardapio', ic:'📱', n:ser ? 'Tabela de serviços digital' : 'Cardápio digital', d:'Link e QR code pra imprimir. O ' + (ser ? 'pedido de agendamento' : 'pedido') + ' chega pronto no seu WhatsApp, sem comissão.'},
     {k:'site', ic:'🌐', n:'Site da loja', d:'Página com a sua marca, fotos, horários, endereço, mapa e botão do WhatsApp.'},
     {k:'logo', ic:'✏️', n:'Logo', d:'A logo escolhida em alta qualidade, pronta pro Instagram, a fachada e as embalagens.'}
   ];
-  $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${brl(CFG.precos[p.k] || 0)} <small>pagamento único</small></span></button>`).join('');
-  const esc_ = P.filter(p => S.leva[p.k]), tot = esc_.reduce((s, p) => s + (CFG.precos[p.k] || 0), 0);
+  $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<s>${brl(CFG.precos[p.k])}</s>` : ''}${brl(precoCom(p.k))} <small>pagamento único</small></span>${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<span class="selo-cupom">🎉 Preço de lançamento</span>` : ''}</button>`).join('');
+  const esc_ = P.filter(p => S.leva[p.k]), tot = esc_.reduce((s, p) => s + precoCom(p.k), 0);
   $('#tot-qtd').textContent = esc_.length ? esc_.map(p => p.n).join(' + ') : 'Nada escolhido ainda';
   contarValor($('#tot-val'), tot);
   return P;
@@ -1372,6 +1418,7 @@ document.addEventListener('click', e => {
     case 'aba': mostrarAba(b.dataset.aba); break;
     case 'tam-site': $$('[data-acao="tam-site"]').forEach(x => x.classList.toggle('on', x === b)); $('#navegador').classList.toggle('cel-modo', b.dataset.t === 'cel'); break;
     case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); break;
+    case 'cupom': aplicarCupom($('#f-cupom').value, true); break;
     case 'pedir': pagar(); break;
     case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
     case 'salvar-loja': salvarLoja(); break;
@@ -1444,7 +1491,7 @@ async function pagar() {
   try {
     await gerarLogos();
     const alta = S.leva.logo ? ((await desenharLogos(2048))[S.logoModelo] || {}).url || '' : '';
-    const r = await fetch(CFG.api + '/api/pedidos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, leva:S.leva, logo:logoAtual(), logoAlta:alta})});
+    const r = await fetch(CFG.api + '/api/pedidos', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, leva:S.leva, logo:logoAtual(), logoAlta:alta, cupom:CUPOM ? CUPOM.codigo : ''})});
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !checkoutOk(j.checkout)) throw new Error(j.erro || 'Não consegui abrir o pagamento. Tente de novo em instantes.');
     guardarChave(j.id, j.chave); medir('checkout');
@@ -1673,6 +1720,9 @@ if (ED) {
   $('#criar').addEventListener('input', () => { mexeu = true; medir('comecou'); }, {once:true});
   modoPagamento();
   girarPalavra(); placeholderIA();
+  let cupomIni = new URLSearchParams(location.search).get('cupom') || '';
+  if (!cupomIni) try { cupomIni = localStorage.getItem('cd-cupom') || ''; } catch (e) {}
+  if (cupomIni) aplicarCupom(cupomIni, false);
 }
 </script>
 <script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
