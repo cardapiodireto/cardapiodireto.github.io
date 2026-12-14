@@ -266,6 +266,96 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .marca{font-size:17px}
   .aba-card .cel{width:100%;max-width:340px}
 }
+/* ---------- camada interativa ---------- */
+@property --giro{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --loja{syntax:"<color>";initial-value:#e85d04;inherits:true}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 52% at 16% 36%,color-mix(in srgb,var(--marca) 15%,transparent),transparent 70%),radial-gradient(30% 44% at 84% 26%,rgba(255,183,3,.17),transparent 70%),radial-gradient(26% 40% at 60% 92%,rgba(31,157,85,.08),transparent 70%);animation:nuvem 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,rgba(26,26,26,.09) 1px,transparent 0) 0 0/22px 22px;-webkit-mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 75%)}
+@keyframes nuvem{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,4%,0) scale(1.08)}}
+.palavra{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--marca) 22%,transparent) 64%);white-space:nowrap}
+.palavra::after{content:"";display:inline-block;width:.07em;height:.8em;margin-left:.05em;background:var(--marca);vertical-align:-.05em;animation:cursor 1s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.tres div{transition:transform .2s,box-shadow .2s;animation:sobe .6s cubic-bezier(.2,.8,.2,1) backwards}
+.tres div:nth-child(2){animation-delay:.12s}.tres div:nth-child(3){animation-delay:.24s}
+.tres div:hover{transform:translateY(-3px);box-shadow:0 18px 32px -18px rgba(0,0,0,.35)}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.passos button{transition:background .25s,color .25s}
+.passos button.feito b{font-size:0}
+.passos button.feito b::after{content:"✓";font-size:12.5px;font-weight:800}
+.medidor{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;margin:-4px 0 14px;padding:10px 14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--linha)}
+.medidor .pct{font-family:"Bricolage Grotesque";font-weight:800;font-size:21px;min-width:3.3ch;font-variant-numeric:tabular-nums;line-height:1}
+.medidor .barra{grid-column:1/-1;height:6px;border-radius:99px;background:var(--suave);overflow:hidden}
+.medidor .barra i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--marca),#ffb703,var(--marca)) 0 0/200% 100%;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:brilho 2.4s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.medidor .meta{border:0;background:none;text-align:left;font-size:13.5px;color:var(--sub);padding:0;line-height:1.35}
+.medidor .meta b{color:var(--ink)}
+.medidor .meta em{font-style:normal;font-weight:800;color:var(--ok);margin-left:4px;white-space:nowrap}
+.medidor button.meta:hover b{text-decoration:underline}
+.medidor.cheio .barra i{background:var(--ok);animation:none}
+.medidor.cheio .pct{color:var(--ok)}
+.chama{animation:chama 1.3s ease}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 5px color-mix(in srgb,var(--marca) 35%,transparent)}}
+.painel{overflow-x:clip}
+.painel[data-dir=f] .passo.on{animation:daDir .38s cubic-bezier(.2,.8,.2,1)}
+.painel[data-dir=b] .passo.on{animation:daEsq .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes daDir{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes daEsq{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.digitando{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--marca),#ffb703,#d6336c,var(--marca)) 0 0/300% 100% border-box!important;animation:arco 1.2s linear infinite}
+@keyframes arco{to{background-position:0 0,-300% 0}}
+.prev-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;width:340px;max-width:92vw;margin:0 auto 12px}
+.vivo{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);background:var(--card);border:1px solid var(--linha);padding:5px 10px;border-radius:99px;transition:color .3s,border-color .3s}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#e03131;animation:vivo 1.8s infinite}
+@keyframes vivo{0%{box-shadow:0 0 0 0 rgba(224,49,49,.5)}70%,100%{box-shadow:0 0 0 7px rgba(224,49,49,0)}}
+.vivo.pulsa{color:var(--ok);border-color:var(--ok)}
+.vivo.pulsa i{background:var(--ok)}
+.prev-abas{padding:3px;border-radius:12px}
+.prev-abas button{padding:6px 12px;font-size:13px;border-radius:9px}
+#lado{transition:--loja .6s}
+.cel-palco{position:relative;isolation:isolate}
+.cel-palco::before{content:"";position:absolute;inset:8% 2% 6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--loja) 42%,transparent),transparent);filter:blur(30px);opacity:.8;pointer-events:none}
+.lado .cel{height:min(660px,calc(100vh - 196px))}
+.cel.pulsa{animation:cel-pulsa .7s ease}
+@keyframes cel-pulsa{40%{box-shadow:0 30px 60px -22px rgba(0,0,0,.4),0 0 0 3px color-mix(in srgb,var(--loja) 75%,transparent)}}
+.ver-prev .ponto{width:8px;height:8px;border-radius:50%;background:#ff6b6b;animation:vivo 1.8s infinite}
+.ver-prev.novo::after{content:"";position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--marca);border:2px solid var(--bg)}
+.gerando:not(.lista) .ger-lista,.gerando:not(.lista) .ger-barra,.gerando.lista .sp{display:none}
+.ger-lista{list-style:none;margin:18px auto 0;display:grid;gap:9px;text-align:left;width:min(320px,86vw)}
+.ger-lista li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--sub);transition:color .2s}
+.ger-lista li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--linha);border-top-color:var(--marca);animation:gira .7s linear infinite;box-sizing:border-box}
+.ger-lista li.ok{color:var(--ink)}
+.ger-lista li.ok::before{animation:none;border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.ger-barra{width:min(320px,86vw);height:5px;border-radius:99px;background:var(--linha);margin:18px auto 0;overflow:hidden}
+.ger-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--marca),#ffb703);transition:width .3s}
+.colar-conta{font-size:13px;font-weight:700;color:var(--ok);min-height:1.3em;margin:-2px 0 8px}
+html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(--marca) 55%,transparent);outline-offset:3px}
+[data-acao="arquivo"].solta{outline:3px solid var(--marca)!important;outline-offset:3px;background-color:color-mix(in srgb,var(--marca) 8%,var(--card))}
+.arraste{display:none}
+.prod{transition:border-color .15s,box-shadow .15s,transform .15s}
+.total .v b{font-variant-numeric:tabular-nums}
+.pedido-ia{border:1.5px solid transparent;background:linear-gradient(var(--suave),var(--suave)) padding-box,conic-gradient(from var(--giro),var(--marca),#ffb703,#d6336c,#7048e8,var(--marca)) border-box;animation:giro 6s linear infinite}
+@keyframes giro{to{--giro:360deg}}
+.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+@media (hover:hover) and (pointer:fine){
+  .arraste{display:inline}
+  .prod,.tipos label{background-image:radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--marca) 10%,transparent),transparent 70%)}
+  .prod:hover{transform:translateY(-2px)}
+}
+@media (min-width:1021px){.lado .cel{animation:levita 7s ease-in-out infinite}.lado .cel.pulsa{animation:cel-pulsa .7s ease,levita 7s ease-in-out infinite}}
+@keyframes levita{50%{transform:translateY(-4px)}}
+@media (max-width:1020px){
+  .lado .cel{height:min(640px,calc(100vh - 170px));height:min(640px,calc(100svh - 170px))}
+  .lado .vivo{background:rgba(255,255,255,.92)}
+}
+@media (max-width:720px){
+  .medidor{padding:9px 12px 11px;gap:5px 10px}
+  .medidor .pct{font-size:19px}
+  .medidor .meta{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero::before,.palavra::after,.tres div,.medidor .barra i,.vivo i,.ver-prev .ponto,.lado .cel,.pedido-ia,.painel .passo.on,.digitando,.chama,.cel.pulsa{animation:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 <script>if (location.hash.startsWith('#editar')) document.documentElement.classList.add('edicao');</script>
 </head>
@@ -278,7 +368,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 <header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Editar a loja</h1><p>Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>. Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
 <header class="hero so-novo"><div class="c">
   <div>
-    <h1>Preencha uma vez. Veja a sua loja <em>pronta na hora.</em></h1>
+    <h1 id="hero-tit">Preencha uma vez. Veja a sua <span class="palavra" id="palavra">loja</span> <em>pronta na hora.</em></h1>
     <p class="lead">Conte como é a sua loja, mande a logo e as fotos dos produtos, e veja ao vivo o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.</p>
     <div class="ctas">
       <a class="btn b-marca" href="#criar">Montar a minha loja</a>
@@ -303,6 +393,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
       <button data-acao="passo" data-n="4"><b>4</b><span id="rot-passo4">Produtos</span></button>
       <button data-acao="passo" data-n="5"><b>5</b><span>Pronto</span></button>
     </div>
+    <div class="medidor so-novo" id="medidor"><span class="pct" id="med-pct">0%</span><span id="med-txt" class="meta">Comece pelo nome da loja</span><div class="barra"><i id="med-fill"></i></div></div>
     <div class="painel">
 
       <section class="passo" data-p="1">
@@ -342,13 +433,13 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
         <h2>Visual</h2>
         <p class="sub">A cara da sua loja. Se não tiver logo, a gente cria opções agora mesmo.</p>
         <div class="campo"><div class="rot">Logo</div>
-          <button type="button" class="up" data-acao="arquivo" data-alvo="logo"><span class="img" id="up-logo">🏷️</span><span><b id="up-logo-t">Enviar a minha logo</b><small>PNG ou JPG. A cor da loja sai da própria logo.</small></span></button>
+          <button type="button" class="up" data-acao="arquivo" data-alvo="logo"><span class="img" id="up-logo">🏷️</span><span><b id="up-logo-t">Enviar a minha logo</b><small>PNG ou JPG. A cor da loja sai da própria logo.<span class="arraste"> Ou arraste a imagem aqui.</span></small></span></button>
           <button type="button" class="tirar" data-acao="tirar" data-alvo="logo" id="tirar-logo" hidden>Tirar a logo enviada</button>
           <p class="dica" id="dica-logos">Ainda não tem logo? Escolha uma destas, feitas com o nome e as cores da loja:</p>
           <div class="mini-logos" id="mini-logos"></div>
         </div>
         <div class="campo"><div class="rot">Foto de capa <small>opcional</small></div>
-          <button type="button" class="up capa" data-acao="arquivo" data-alvo="capa"><span class="img" id="up-capa">📷</span><span><b>Enviar uma foto</b><small>Da fachada, do ambiente ou do produto mais bonito.</small></span></button>
+          <button type="button" class="up capa" data-acao="arquivo" data-alvo="capa"><span class="img" id="up-capa">📷</span><span><b>Enviar uma foto</b><small>Da fachada, do ambiente ou do produto mais bonito.<span class="arraste"> Ou arraste aqui.</span></small></span></button>
           <button type="button" class="tirar" data-acao="tirar" data-alvo="capa" id="tirar-capa" hidden>Tirar a foto de capa</button>
         </div>
         <div class="campo"><div class="rot">Cor da loja <small id="cor-orig"></small></div><div class="cores" id="cores"></div></div>
@@ -368,6 +459,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
           <b>Cole a lista do jeito que você já tem</b>
           <p class="dica">Uma linha por item, com o preço no fim. Linhas terminadas em ":" viram categorias.</p>
           <textarea id="txt-colar" maxlength="20000" placeholder="Lanches:&#10;X-Salada - 18,00 - hambúrguer, queijo, alface e tomate&#10;X-Tudo 26&#10;Bebidas:&#10;Coca lata 6"></textarea>
+          <p class="colar-conta" id="colar-conta" aria-live="polite"></p>
           <button class="btn b-pri b-mini" data-acao="importar">Transformar em itens</button>
         </div>
         <div id="lista"></div>
@@ -424,19 +516,20 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   </div>
   <aside class="lado" id="lado">
     <div>
-      <div class="cel"><iframe id="cel-frame" title="Prévia ao vivo do cardápio" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div>
+      <div class="prev-topo"><span class="vivo" id="vivo"><i></i>Ao vivo</span><div class="abas prev-abas" id="prev-abas"><button class="on" data-acao="prev-modo" data-m="cardapio" id="prev-c">Cardápio</button><button data-acao="prev-modo" data-m="site">Site</button></div></div>
+      <div class="cel-palco"><div class="cel" id="cel-prev"><iframe id="cel-frame" title="Prévia ao vivo da loja" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div></div>
       <p class="leg" id="leg-prev"><b>Prévia ao vivo.</b> Muda enquanto você preenche.</p>
       <div style="text-align:center"><button class="btn b-sec b-mini fechar-prev" data-acao="fechar-prev">Fechar a prévia</button></div>
     </div>
   </aside>
 </div>
-<button class="btn b-pri ver-prev" data-acao="ver-prev">👀 Ver prévia</button>
+<button class="btn b-pri ver-prev" data-acao="ver-prev" id="ver-prev"><i class="ponto"></i>👀 Ver prévia</button>
 </main>
 <footer>Cardápio Direto.<br><span class="so-novo">Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga, pra montar e publicar a sua loja. Depois disso fica guardado lá, pra você poder editar. Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é. Pra apagar o rascunho deste navegador, toque em "Recomeçar".</span><span class="so-ed">Privacidade: nesta página, as suas mudanças só vão pro nosso servidor quando você salva. Nada fica guardado neste navegador.</span></footer>
 <input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <div class="toast" id="toast"></div>
 <div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><div class="editar" id="ac-editar" hidden><b>✏️ Guarde o seu link de edição</b><p id="ac-editar-txt"></p><input type="text" id="ac-editar-link" readonly aria-label="Link de edição da loja"><button type="button" class="btn b-pri b-mini" id="ac-editar-bt" data-acao="copiar-edicao">Copiar o link de edição</button><p class="aviso" id="ac-editar-aviso"><b>Quem tiver este link consegue mudar a sua loja, então não divulgue.</b> Se você perder, não dá pra gerar outro. Mande pra você mesmo no WhatsApp ou salve nas suas anotações.</p></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
-<div class="gerando" id="gerando"><div class="bx"><div class="sp"></div><p>Montando a sua loja...</p><small id="ger-txt">Cardápio, site e logo</small></div></div>
+<div class="gerando" id="gerando"><div class="bx"><div class="sp"></div><p>Montando a sua loja...</p><small id="ger-txt">Cardápio, site e logo</small><ul class="ger-lista" id="ger-lista"></ul><div class="ger-barra" id="ger-barra"><i></i></div></div></div>
 
 <script>
 if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
@@ -751,6 +844,47 @@ ${d.whatsapp ? `<a class="flut" href="${wa}" target="_blank" rel="noopener" aria
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// texto sugerido aparece letra por letra no campo
+function digitar(el, txt) {
+  clearInterval(el._dig); el.classList.remove('digitando');
+  if (calmo) { el.value = txt; return; }
+  el.classList.add('digitando'); el.value = '';
+  const passo = Math.max(1, Math.round(txt.length / 45));
+  let i = 0;
+  el._dig = setInterval(() => {
+    i = Math.min(txt.length, i + passo); el.value = txt.slice(0, i);
+    if (i >= txt.length) { clearInterval(el._dig); el._dig = 0; el.classList.remove('digitando'); }
+  }, 18);
+}
+// número que corre até o valor novo
+function contarValor(el, alvo, fmt = brl) {
+  const de = el._v ?? alvo; el._v = alvo; cancelAnimationFrame(el._raf); clearTimeout(el._fim);
+  if (calmo || de === alvo || document.hidden) { el.textContent = fmt(alvo); return; }
+  el._fim = setTimeout(() => { cancelAnimationFrame(el._raf); el.textContent = fmt(alvo); }, 520);   // garante o valor certo mesmo se o navegador pausar a animação
+  const t0 = performance.now();
+  const q = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(de + (alvo - de) * e); if (k < 1) el._raf = requestAnimationFrame(q); };
+  el._raf = requestAnimationFrame(q);
+}
+// confete quando a loja fica pronta (uma vez por visita)
+let festejou = false;
+function festa() {
+  if (festejou || calmo) return; festejou = true;
+  const cv = document.createElement('canvas'), x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.className = 'confete'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); setTimeout(() => cv.remove(), 2600);
+  const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
+  const cores = [corAtual(), '#e85d04', '#ffb703', '#1f9d55', '#1971c2', '#d6336c'];
+  const P = Array.from({length:140}, () => ({x:W * (.2 + Math.random() * .6), y:H * .4, vx:(Math.random() - .5) * 18 * dpr, vy:(-Math.random() * 15 - 7) * dpr, r:(4 + Math.random() * 4) * dpr, c:cores[Math.random() * cores.length | 0], a:Math.random() * 6, va:(Math.random() - .5) * .4}));
+  const t0 = performance.now();
+  const quadro = t => {
+    const k = (t - t0) / 1900; x.clearRect(0, 0, W, H);
+    if (k >= 1) { cv.remove(); return; }
+    x.globalAlpha = 1 - Math.max(0, k - .6) / .4;
+    P.forEach(p => { p.vy += .42 * dpr; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+}
 
 const CORES = ['#e85d04','#d9480f','#c92a2a','#d6336c','#a14a6b','#9c36b5','#5f3dc4','#1f3a5f','#1971c2','#0b7285','#2b8a3e','#8c5a3c','#1a1a1a'];
 const SLOGANS = {
@@ -982,7 +1116,7 @@ function renderProdutos() {
   $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${brl(CFG.precos[p.k] || 0)} <small>pagamento único</small></span></button>`).join('');
   const esc_ = P.filter(p => S.leva[p.k]), tot = esc_.reduce((s, p) => s + (CFG.precos[p.k] || 0), 0);
   $('#tot-qtd').textContent = esc_.length ? esc_.map(p => p.n).join(' + ') : 'Nada escolhido ainda';
-  $('#tot-val').textContent = brl(tot);
+  contarValor($('#tot-val'), tot);
   return P;
 }
 function renderResultado() {
@@ -1008,12 +1142,15 @@ function renderResultado() {
 let mexeu = false;   // a pessoa já preencheu algo (não está só olhando o exemplo)
 function irPara(n, rolar = true) {
   n = Math.max(1, Math.min(5, n));
+  $('.painel').dataset.dir = n < (S.passo || 1) ? 'b' : 'f';
   S.passo = n; S.maxPasso = Math.max(S.maxPasso || 1, n); salvar();
   $$('.passo').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
   $$('#passos button').forEach(b => { const k = +b.dataset.n; b.classList.toggle('on', k === n); b.classList.toggle('feito', k < n && k <= S.maxPasso); });
   $('#criar').classList.toggle('largo', n === 5);
   $$('.erro-msg').forEach(e => e.textContent = '');
   if (n === 5) renderResultado();
+  medidor();
+  if (n === 5 && rolar && !ED) setTimeout(festa, 250);
   if (rolar && n > 1) medir(S.exemplo && !mexeu ? 'criar-exemplo' : 'etapa' + n);
   if (rolar) $('#criar').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1025,13 +1162,77 @@ function validar(n) {
 function tentar(n) {
   const e = validar(n - 1);
   if (e) { irPara(e[0]); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
-  if (n === 5 && S.passo !== 5) { const g = $('#gerando'); g.classList.add('on'); setTimeout(() => { g.classList.remove('on'); irPara(5); }, 1100); return; }
+  if (n === 5 && S.passo !== 5) { animarMontagem(() => irPara(5)); return; }
   irPara(n);
 }
 
+function animarMontagem(fim) {
+  const g = $('#gerando'), ul = $('#ger-lista'), barra = $('#ger-barra i'), ser = ehServico();
+  const q = categorias().cats.reduce((s, c) => s + c.itens.length, 0);
+  const linhas = [`Organizando ${q} ${ser ? (q === 1 ? 'serviço' : 'serviços') : (q === 1 ? 'item' : 'itens')}`, 'Aplicando a cor e as letras da loja', 'Desenhando as opções de logo', ser ? 'Montando o site e a tabela de serviços' : 'Montando o site e o cardápio'];
+  ul.innerHTML = linhas.map(t => `<li>${esc(t)}</li>`).join(''); barra.style.width = '0';
+  g.classList.add('on', 'lista');
+  const dt = calmo ? 120 : 320;
+  [...ul.children].forEach((li, i) => setTimeout(() => { li.classList.add('ok'); barra.style.width = ((i + 1) / linhas.length * 100) + '%'; }, dt * (i + 1)));
+  setTimeout(() => { g.classList.remove('on', 'lista'); ul.innerHTML = ''; barra.style.width = '0'; fim(); }, dt * linhas.length + 280);
+}
+// quanto da loja já está preenchido, e o que falta de mais importante
+const itensReais = () => S.cats.reduce((n, c) => n + c.itens.filter(i => (i.nome || '').trim() && num(i.preco) != null).length, 0);
+const METAS = [
+  [12, 1, () => (S.nome || '').trim(), 'coloque o nome da loja', '#f-nome'],
+  [10, 1, () => S.tipo, 'escolha o que a loja faz', '#tipos'],
+  [6, 1, () => (S.slogan || '').trim(), 'escreva a frase da loja ou toque em ✨ Sugerir', '#f-slogan'],
+  [6, 1, () => (S.descricao || '').trim().length >= 20, 'conte um pouco da loja em "Sobre a loja"', '#f-desc'],
+  [14, 2, () => zap(S.whatsapp), 'coloque o WhatsApp que recebe os pedidos', '#f-zap'],
+  [5, 2, () => (S.endereco || '').trim() || (S.bairro || '').trim(), 'coloque o endereço ou o bairro', '#f-end'],
+  [3, 2, () => (S.instagram || '').trim(), 'coloque o Instagram da loja', '#f-insta'],
+  [8, 3, () => S.logo || (S.maxPasso || 1) > 3, 'envie a sua logo ou escolha uma das nossas', '.up:not(.capa)'],
+  [6, 3, () => S.capa, 'envie uma foto de capa', '.up.capa'],
+  [16, 4, () => Math.min(1, itensReais() / 3), 'coloque pelo menos 3 produtos com preço', '#lista [data-f="nome"][data-ii]'],
+  [8, 4, () => S.cats.some(c => c.itens.some(i => i.img)), 'ponha a foto de pelo menos um produto', '#lista .foto']
+];
+function medidor() {
+  if (ED) return;
+  const tot = METAS.reduce((s, m) => s + m[0], 0); let tem = 0, falta = -1;
+  let melhor = -1;   // o que falta nesta etapa vem primeiro, depois as próximas etapas, depois o que vale mais
+  METAS.forEach(([p, passo, f], i) => {
+    const r = f(), v = typeof r === 'number' ? r : (r ? 1 : 0); tem += p * v;
+    if (v >= 1) return;
+    const nota = p * (1 - v) + (passo === S.passo ? 200 : passo > S.passo ? 100 - passo * 20 : 0);
+    if (nota > melhor) { melhor = nota; falta = i; }
+  });
+  const pct = Math.round(tem / tot * 100), ser = ehServico(), box = $('#medidor'), txt = $('#med-txt');
+  $('#med-fill').style.width = pct + '%';
+  contarValor($('#med-pct'), pct, v => Math.round(v) + '%');
+  box.classList.toggle('cheio', falta < 0);
+  if (falta < 0) { txt.outerHTML = '<span id="med-txt" class="meta"><b>Loja completa!</b> Tudo pronto pra você ver e publicar.</span>'; return; }
+  const [p, passo, , t] = METAS[falta], ganho = Math.max(1, Math.round(p * (1 - (+METAS[falta][2]() || 0)) / tot * 100));
+  const frase = ser ? t.replace('produtos', 'serviços').replace('produto', 'serviço') : t;
+  const html = `<b>Próximo:</b> ${esc(frase)}${passo !== S.passo ? ` (etapa ${passo})` : ''} <em>+${ganho}%</em>`;
+  if (txt.tagName !== 'BUTTON') { txt.outerHTML = `<button type="button" id="med-txt" class="meta" data-acao="meta"></button>`; }
+  const bt = $('#med-txt'); bt.dataset.i = falta; bt.innerHTML = html;
+}
+function irMeta(i) {
+  const m = METAS[i]; if (!m) return;
+  const longe = S.passo !== m[1];
+  if (longe) tentar(m[1]);
+  setTimeout(() => {
+    const el = $(m[4]); if (!el || !el.offsetParent) return;
+    el.scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'});
+    if (el.matches('input,textarea')) el.focus({preventScroll:true});
+    el.classList.remove('chama'); void el.offsetWidth; el.classList.add('chama'); setTimeout(() => el.classList.remove('chama'), 1400);
+  }, longe ? 450 : 0);
+}
+
 /* ---------- prévia ao vivo ---------- */
-let tPrev, rodando = false;
+let tPrev, rodando = false, prevModo = 'cardapio';
+function pulsoPrev() {
+  [$('#vivo'), $('#cel-prev')].forEach(x => { x.classList.remove('pulsa'); void x.offsetWidth; x.classList.add('pulsa'); });
+  clearTimeout(pulsoPrev.t); pulsoPrev.t = setTimeout(() => $('#vivo').classList.remove('pulsa'), 700);
+  if (mexeu && !$('#lado').classList.contains('aberto')) $('#ver-prev').classList.add('novo');
+}
 async function atualizar(ja) {
+  medidor();
   clearTimeout(tPrev);
   tPrev = setTimeout(async () => {
     if (rodando) { atualizar(); return; }
@@ -1039,7 +1240,10 @@ async function atualizar(ja) {
     try {
       const mudou = await gerarLogos();
       if (mudou) renderLogos();
-      $('#cel-frame').srcdoc = montarCardapio(paraCardapio());
+      $('#cel-frame').srcdoc = prevModo === 'site' ? montarSite() : montarCardapio(paraCardapio());
+      $('#prev-c').textContent = ehServico() ? 'Serviços' : 'Cardápio';
+      $('#lado').style.setProperty('--loja', corAtual());
+      pulsoPrev();
       if (S.passo === 5) renderResultado();
     } finally { rodando = false; }
   }, ja ? 0 : 500);
@@ -1048,6 +1252,7 @@ async function atualizar(ja) {
 /* ---------- eventos ---------- */
 document.addEventListener('input', e => {
   const el = e.target, ds = el.dataset;
+  if (el._dig) { clearInterval(el._dig); el._dig = 0; el.classList.remove('digitando'); }
   if (ds.k) {
     if (el.type === 'radio') { if (!el.checked) return; S[ds.k] = el.value; }
     else S[ds.k] = el.type === 'checkbox' ? el.checked : el.value;
@@ -1070,15 +1275,37 @@ document.addEventListener('input', e => {
     const [g, a, b] = ds.x.split('.'); if (b) ED.extra[g][+a][b] = el.value; else ED.extra[g][a] = el.value;
   } else if (el.id === 'cor-livre') {
     if (!corOk(el.value)) return; S.cor = el.value; S.corOrigem = 'manual'; $$('#cores button').forEach(b => b.classList.remove('on')); $('#cor-orig').textContent = '';
+  } else if (el.id === 'txt-colar') {
+    const cs = importar(el.value), n = cs.reduce((s, c) => s + c.itens.length, 0);
+    $('#colar-conta').textContent = n ? `✓ Encontrei ${n} ${n === 1 ? 'item' : 'itens'}${cs.length > 1 ? ` em ${cs.length} categorias` : ''}` : '';
+    return;
   } else return;
   salvar(); atualizar();
 });
 let alvo = null;
-$('#arquivo').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f || !alvo) return;
-  if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { alvo = null; toast('Use uma imagem JPG, PNG ou WebP.'); return; }
-  if (f.size > LIM.arquivoMB * 1048576) { alvo = null; toast(`Imagem grande demais (máximo ${LIM.arquivoMB} MB).`); return; }
-  const a = alvo; alvo = null;
+$('#arquivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; const a = alvo; alvo = null; receberArquivo(f, a); });
+const temArquivo = e => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+let tArr;
+addEventListener('dragover', e => {
+  if (!temArquivo(e)) return;
+  e.preventDefault();
+  document.documentElement.classList.add('arrastando'); clearTimeout(tArr); tArr = setTimeout(() => document.documentElement.classList.remove('arrastando'), 250);
+  const z = e.target.closest ? e.target.closest('[data-acao="arquivo"]') : null;
+  $$('.solta').forEach(x => { if (x !== z) x.classList.remove('solta'); });
+  if (z) z.classList.add('solta');
+  e.dataTransfer.dropEffect = z ? 'copy' : 'none';
+});
+addEventListener('drop', e => {
+  if (!temArquivo(e)) return;
+  e.preventDefault(); document.documentElement.classList.remove('arrastando'); $$('.solta').forEach(x => x.classList.remove('solta'));
+  const z = e.target.closest ? e.target.closest('[data-acao="arquivo"]') : null;
+  if (!z) { toast('Solte a imagem em cima da logo, da capa ou de um produto'); return; }
+  receberArquivo(e.dataTransfer.files[0], {tipo:z.dataset.alvo, ci:+z.dataset.ci, ii:+z.dataset.ii});
+});
+async function receberArquivo(f, a) {
+  if (!f || !a) return;
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { toast('Use uma imagem JPG, PNG ou WebP.'); return; }
+  if (f.size > LIM.arquivoMB * 1048576) { toast(`Imagem grande demais (máximo ${LIM.arquivoMB} MB).`); return; }
   try {
     if (a.tipo === 'logo') {
       const r = await lerImagem(f, 420, true);
@@ -1089,7 +1316,7 @@ $('#arquivo').addEventListener('change', async e => {
     else { const it = (S.cats[a.ci] || {itens:[]}).itens[a.ii]; if (it && !it.img && totalFotos() >= LIM.fotos) { toast(`Máximo de ${LIM.fotos} fotos de itens por loja`); return; } if (it) { it.img = (await lerImagem(f, 720)).url; renderItens(); toast('Foto colocada do lado do item'); } }
     renderUploads(); renderLogos(); salvar(); atualizar(true);
   } catch (err) { toast('Não consegui abrir essa imagem. Tente uma JPG ou PNG.'); }
-});
+}
 function importar(txt) {
   const cats = []; let cur = null;
   txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
@@ -1127,8 +1354,8 @@ document.addEventListener('click', e => {
     case 'passo': tentar(+b.dataset.n); break;
     case 'proximo': tentar(S.passo + 1); break;
     case 'voltar': irPara(S.passo - 1); break;
-    case 'slogan': { const l = SLOGANS[grupo()] || SLOGANS.loja; S.slogan = l[S.slogIdx++ % l.length]; $('#f-slogan').value = S.slogan; salvar(); atualizar(); break; }
-    case 'descricao': S.descricao = descSugerida(); $('#f-desc').value = S.descricao; salvar(); atualizar(); toast('Texto sugerido. Ajuste do seu jeito.'); break;
+    case 'slogan': { const l = SLOGANS[grupo()] || SLOGANS.loja; S.slogan = l[S.slogIdx++ % l.length]; digitar($('#f-slogan'), S.slogan); salvar(); atualizar(); break; }
+    case 'descricao': S.descricao = descSugerida(); digitar($('#f-desc'), S.descricao); salvar(); atualizar(); toast('Texto sugerido. Ajuste do seu jeito.'); break;
     case 'arquivo': alvo = {tipo:b.dataset.alvo, ci, ii}; $('#arquivo').click(); break;
     case 'tirar': if (b.dataset.alvo === 'logo') { S.logo = ''; S.usarGerada = true; if (S.corOrigem === 'logo') { S.cor = ''; S.corOrigem = ''; } } else S.capa = ''; renderUploads(); renderCores(); renderLogos(); salvar(); atualizar(true); break;
     case 'cor': if (!corOk(b.dataset.cor)) break; S.cor = b.dataset.cor; S.corOrigem = 'manual'; renderCores(); salvar(); atualizar(); break;
@@ -1150,17 +1377,27 @@ document.addEventListener('click', e => {
     case 'salvar-loja': salvarLoja(); break;
     case 'copiar-edicao': copiarEdicao(); break;
     case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
-    case 'ver-prev': $('#lado').classList.add('aberto'); break;
+    case 'ver-prev': $('#lado').classList.add('aberto'); $('#ver-prev').classList.remove('novo'); break;
+    case 'prev-modo': prevModo = b.dataset.m === 'site' ? 'site' : 'cardapio'; $$('#prev-abas button').forEach(x => x.classList.toggle('on', x === b)); atualizar(true); break;
+    case 'meta': irMeta(+b.dataset.i); break;
     case 'fechar-prev': $('#lado').classList.remove('aberto'); break;
   }
 });
+document.addEventListener('pointermove', e => {
+  const c = e.pointerType === 'mouse' && e.target.closest ? e.target.closest('.prod,.tipos label') : null; if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, {passive:true});
 $('#lado').addEventListener('click', e => { if (e.target === $('#lado')) $('#lado').classList.remove('aberto'); });
 function confirmaVazio() { return true; }
 function mostrarAba(k) {
   $$('#abas button').forEach(x => x.classList.toggle('on', x.dataset.aba === k));
   $$('.aba').forEach(x => x.classList.toggle('on', x.dataset.aba === k));
 }
-window.addEventListener('message', e => { if (e.source === $('#res-site').contentWindow && e.data === 'aba:cardapio') { mostrarAba('cardapio'); $('#abas').scrollIntoView({behavior:'smooth', block:'center'}); } });
+window.addEventListener('message', e => {
+  if (e.data !== 'aba:cardapio') return;
+  if (e.source === $('#res-site').contentWindow) { mostrarAba('cardapio'); $('#abas').scrollIntoView({behavior:'smooth', block:'center'}); }
+  else if (e.source === $('#cel-frame').contentWindow) $('#prev-abas [data-m="cardapio"]').click();
+});
 
 /* ---------- pagamento e publicação automática (só quando o servidor está configurado) ---------- */
 const PEDIDO = 'cd-pedido';
@@ -1396,6 +1633,35 @@ function esperarVersao(v) {
   passo();
 }
 
+function girarPalavra() {
+  const el = $('#palavra'), h1 = $('#hero-tit'); if (!el || !h1 || calmo) return;
+  const P = ['loja', 'hamburgueria', 'pizzaria', 'esmalteria', 'barbearia', 'lanchonete', 'marmitaria', 'doceria'];
+  const reservar = () => { const a = el.textContent; h1.style.minHeight = ''; el.textContent = 'hamburgueria'; h1.style.minHeight = h1.offsetHeight + 'px'; el.textContent = a; };
+  reservar(); addEventListener('resize', () => { clearTimeout(reservar.t); reservar.t = setTimeout(reservar, 200); });
+  let i = 0, j = P[0].length, apagando = false;
+  const tick = () => {
+    if (document.hidden) return setTimeout(tick, 1000);
+    if (!apagando && j === P[i].length) { apagando = true; return setTimeout(tick, 1900); }
+    if (apagando && j === 0) { apagando = false; i = (i + 1) % P.length; return setTimeout(tick, 250); }
+    j += apagando ? -1 : 1; el.textContent = P[i].slice(0, j) || '\u200b';
+    setTimeout(tick, apagando ? 40 : 80);
+  };
+  setTimeout(tick, 1800);
+}
+function placeholderIA() {
+  const el = $('#f-ia'); if (!el || calmo) return;
+  const X = ['Ex.: Quero um site escuro e chique. Destaque o X-Bacon e o açaí de 500 ml.', 'Ex.: Conte que atendemos desde 2015 e que tudo é feito na hora.', 'Ex.: Use um tom leve e divertido e destaque o combo da casa.', 'Ex.: Destaque o design de sobrancelhas e conte que atendo com hora marcada.'];
+  let i = 0, j = X[0].length, apagando = false;
+  const tick = () => {
+    if (S.passo !== 5 || el.value || document.activeElement === el || document.hidden) { el.placeholder = X[i]; j = X[i].length; apagando = false; return setTimeout(tick, 1500); }
+    if (!apagando && j === X[i].length) { apagando = true; return setTimeout(tick, 2600); }
+    if (apagando && j <= 3) { apagando = false; i = (i + 1) % X.length; return setTimeout(tick, 200); }
+    j += apagando ? -2 : 1; el.placeholder = X[i].slice(0, Math.max(3, j));
+    setTimeout(tick, apagando ? 14 : 38);
+  };
+  setTimeout(tick, 1500);
+}
+
 renderFixos();
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#editar')) location.reload(); });   // colou o link de edição com esta página já aberta
 if (ED) {
@@ -1406,6 +1672,7 @@ if (ED) {
   medir('criar');
   $('#criar').addEventListener('input', () => { mexeu = true; medir('comecou'); }, {once:true});
   modoPagamento();
+  girarPalavra(); placeholderIA();
 }
 </script>
 <script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
