@@ -1126,11 +1126,16 @@ function preencher() {
 /* ---------- cupom de lançamento (vem no link: /criar/?cupom=CODIGO) ---------- */
 let CUPOM = null;
 const precoCom = k => Math.max(0, (CFG.precos[k] || 0) - (CUPOM && CUPOM.item === k ? CUPOM.desconto : 0));
+// cupom de teste: deixa marcado só o item do cupom (também depois de carregar o exemplo ou recomeçar)
+function marcarCupomTeste() { if (CUPOM && CUPOM.teste && !ED) for (const k of ['cardapio', 'site', 'logo']) S.leva[k] = k === CUPOM.item; }
 function mostrarCupom() {
   const f = $('#faixa-cupom');
   if (!CUPOM) { f.hidden = true; return; }
-  const nome = ehServico() ? 'A tabela de serviços digital' : 'O cardápio digital';
-  f.innerHTML = `<span class="em">🎉</span><span><b>Cupom ${CUPOM.codigo} ativo:</b> ${nome} sai por <b>${brl(CUPOM.preco)}</b> em vez de ${brl(CFG.precos[CUPOM.item])}. Preço de lançamento para as ${CUPOM.limite} primeiras lojas <span class="vagas">${CUPOM.restam === 1 ? 'resta 1 vaga' : `restam ${CUPOM.restam} vagas`}</span>. Em troca, só pedimos um depoimento quando a sua loja estiver no ar.</span>`;
+  const nome = CUPOM.item === 'logo' ? 'A logo' : CUPOM.item === 'site' ? 'O site da loja' : ehServico() ? 'A tabela de serviços digital' : 'O cardápio digital';
+  const resto = CUPOM.teste
+    ? `Cupom de teste <span class="vagas">${CUPOM.restam === 1 ? 'vale para 1 pagamento' : `vale para ${CUPOM.restam} pagamentos`}</span>.`
+    : `Preço de lançamento para as ${CUPOM.limite} primeiras lojas <span class="vagas">${CUPOM.restam === 1 ? 'resta 1 vaga' : `restam ${CUPOM.restam} vagas`}</span>. Em troca, só pedimos um depoimento quando a sua loja estiver no ar.`;
+  f.innerHTML = `<span class="em">${CUPOM.teste ? '🧪' : '🎉'}</span><span><b>Cupom ${CUPOM.codigo} ativo:</b> ${nome} sai por <b>${brl(CUPOM.preco)}</b> em vez de ${brl(CFG.precos[CUPOM.item])}. ${resto}</span>`;
   f.hidden = false;
 }
 async function aplicarCupom(codigo, doCampo) {
@@ -1140,6 +1145,7 @@ async function aplicarCupom(codigo, doCampo) {
     const j = await (await fetch(`${CFG.api}/api/cupom?c=${encodeURIComponent(c)}`, {cache:'no-store'})).json();
     if (j.ok) {
       CUPOM = j; medir('cupom');
+      marcarCupomTeste(); salvar();
       try { localStorage.setItem('cd-cupom', j.codigo); } catch (e) {}
       msg.className = 'ok'; msg.textContent = `Cupom aplicado: ${brl(j.preco)} no lugar de ${brl(CFG.precos[j.item])}.`;
       $('#f-cupom').value = j.codigo;
@@ -1159,7 +1165,7 @@ function renderProdutos() {
     {k:'site', ic:'🌐', n:'Site da loja', d:'Página com a sua marca, fotos, horários, endereço, mapa e botão do WhatsApp.'},
     {k:'logo', ic:'✏️', n:'Logo', d:'A logo escolhida em alta qualidade, pronta pro Instagram, a fachada e as embalagens.'}
   ];
-  $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<s>${brl(CFG.precos[p.k])}</s>` : ''}${brl(precoCom(p.k))} <small>pagamento único</small></span>${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<span class="selo-cupom">🎉 Preço de lançamento</span>` : ''}</button>`).join('');
+  $('#produtos').innerHTML = P.map(p => `<button type="button" class="prod${S.leva[p.k] ? ' on' : ''}" data-acao="leva" data-prod="${p.k}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic">${p.ic}</span><b>${p.n}</b><p>${p.d}</p><span class="p">${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<s>${brl(CFG.precos[p.k])}</s>` : ''}${brl(precoCom(p.k))} <small>pagamento único</small></span>${precoCom(p.k) < (CFG.precos[p.k] || 0) ? `<span class="selo-cupom">${CUPOM && CUPOM.teste ? '🧪 Cupom de teste' : '🎉 Preço de lançamento'}</span>` : ''}</button>`).join('');
   const esc_ = P.filter(p => S.leva[p.k]), tot = esc_.reduce((s, p) => s + precoCom(p.k), 0);
   $('#tot-qtd').textContent = esc_.length ? esc_.map(p => p.n).join(' + ') : 'Nada escolhido ainda';
   contarValor($('#tot-val'), tot);
@@ -1386,7 +1392,7 @@ function exemplo(t) {
     hamburgueria: {nome:'Brasa & Pão', slogan:'Hambúrguer artesanal na brasa', endereco:'Rua de Exemplo, 123', bairro:'Centro', instagram:'brasaepao', estilo:'forte'},
     estetica: {nome:'Bella Pele Estética', slogan:'Cuidado de verdade, do jeito que você merece', endereco:'Rua de Exemplo, 789', bairro:'Jardim Botânico', instagram:'bellapele', estilo:'elegante'}
   }[t];
-  S = Object.assign(novo(), E, {tipo:t, whatsapp:'', exemplo:true});
+  S = Object.assign(novo(), E, {tipo:t, whatsapp:'', exemplo:true}); marcarCupomTeste();
   S.horarios = horasPadrao(grupo()); S.cats = exemploItens(); S.descricao = descSugerida();
   chaveLogos = ''; salvar(); preencher(); atualizar(true);
   setTimeout(() => tentar(5), 120);
@@ -1423,7 +1429,7 @@ document.addEventListener('click', e => {
     case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
     case 'salvar-loja': salvarLoja(); break;
     case 'copiar-edicao': copiarEdicao(); break;
-    case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
+    case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); marcarCupomTeste(); chaveLogos = ''; preencher(); irPara(1); atualizar(true); } break;
     case 'ver-prev': $('#lado').classList.add('aberto'); $('#ver-prev').classList.remove('novo'); break;
     case 'prev-modo': prevModo = b.dataset.m === 'site' ? 'site' : 'cardapio'; $$('#prev-abas button').forEach(x => x.classList.toggle('on', x === b)); atualizar(true); break;
     case 'meta': irMeta(+b.dataset.i); break;
