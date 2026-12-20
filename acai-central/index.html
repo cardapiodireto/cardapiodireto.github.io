@@ -60,6 +60,18 @@ h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:10px;line-hei
 .acoes svg{width:18px;height:18px;flex:none;color:var(--cor)}
 .aviso{margin:12px 12px 0;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--cor2) 22%,var(--card));border:1px solid color-mix(in srgb,var(--cor) 22%,transparent);font-size:13.5px}
 
+/* banners */
+.banners{padding:16px 0 0}
+.bn-trilho{position:relative;display:flex;gap:10px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 16px}
+.bn-trilho::-webkit-scrollbar{display:none}
+.bn{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--sombra);aspect-ratio:2/1;display:block}
+.bn-trilho.varios .bn{flex-basis:88%}
+.bn img{width:100%;height:100%;object-fit:cover;display:block}
+button.bn{cursor:pointer}
+.bn-pontos{display:flex;justify-content:center;gap:6px;padding-top:9px}
+.bn-pontos i{width:7px;height:7px;border-radius:50%;background:var(--linha);transition:width .2s,background .2s}
+.bn-pontos i.on{width:18px;border-radius:4px;background:var(--cor)}
+
 /* destaques */
 .dest{padding:20px 0 2px}
 .dest h2,.sec-tit{font-size:19px;font-weight:800;letter-spacing:-.01em}
@@ -189,6 +201,7 @@ const VITRINE = "https://cardapiodireto.github.io/";
   D.whatsapp = String(D.whatsapp || '').replace(/\D/g, '');
   D.instagram = String(D.instagram || '').replace(/[^\w.]/g, '');
   (D.categorias || []).forEach(c => (c.itens || []).forEach(it => { if (it.img) it.img = img(it.img); if (it.imgAjuste) it.imgAjuste = ajuste(it.imgAjuste); }));
+  D.banners = (Array.isArray(D.banners) ? D.banners : []).filter(b => b && img(b.img)).slice(0, 5).map(b => ({img:img(b.img), item:typeof b.item === 'string' ? b.item.slice(0, 80) : ''}));
 })();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -286,6 +299,11 @@ function render() {
         <b>${esc(it.nome)}</b><div class="pr">${temPreco(it) ? precoTxt(it).replace(/<small>a partir de <\/small>/, 'a partir de ') : (it.tamanhos ? esc(it.tamanhos.map(t => t.nome).join(' · ')) : 'Sob consulta')}</div>
       </div>`).join('')}</div></div>` : '';
 
+  const bnItem = b => b.item ? itens.find(i => i.nome === b.item && !i.esgotado) : null;
+  const bnHtml = D.banners.length ? `<div class="banners wrap"><div class="bn-trilho${D.banners.length > 1 ? ' varios' : ''}" id="bn">${D.banners.map((b, i) => { const it = bnItem(b);
+    return it ? `<button class="bn" data-id="${it.id}" aria-label="Ver ${esc(it.nome)}"><img src="${esc(b.img)}" alt="${esc(it.nome)}"${i ? ' loading="lazy"' : ''}></button>`
+              : `<div class="bn"><img src="${esc(b.img)}" alt=""${i ? ' loading="lazy"' : ''}></div>`; }).join('')}</div>${D.banners.length > 1 ? `<div class="bn-pontos" aria-hidden="true">${D.banners.map((b, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}</div>` : '';
+
   $('#app').innerHTML = `
   ${faixa}
   <div class="wrap">
@@ -301,6 +319,7 @@ function render() {
     </header>
     ${D.aviso ? `<div class="aviso">${esc(D.aviso)}</div>` : ''}
   </div>
+  ${bnHtml}
   ${destHtml}
   <div class="barra-topo"><div class="wrap">
     <div class="busca"><input id="busca" type="search" placeholder="${TXT.busca}" autocomplete="off"></div>
@@ -327,6 +346,18 @@ function render() {
     else abrirItem(it.id);
   };
   $('#lista').addEventListener('click', clique);
+  const bn = $('#bn');
+  if (bn) {
+    bn.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) abrirItem(b.dataset.id); });
+    const pts = [...document.querySelectorAll('.bn-pontos i')], cards = [...bn.children];
+    const atual = () => { let m = 0, d = 1e9; cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft - 16 - bn.scrollLeft); if (x < d) { d = x; m = i; } }); return m; };
+    bn.addEventListener('scroll', () => { const a = atual(); pts.forEach((p, i) => p.classList.toggle('on', i === a)); }, {passive:true});
+    if (cards.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let parado = false; const para = () => { parado = true; };
+      ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(ev => bn.addEventListener(ev, para, {passive:true}));
+      const giro = setInterval(() => { if (parado) { clearInterval(giro); return; } if (document.hidden || bn.getBoundingClientRect().bottom < 0) return; const n = (atual() + 1) % cards.length; bn.scrollTo({left: cards[n].offsetLeft - 16, behavior: 'smooth'}); }, 4500);
+    }
+  }
   const tr = document.querySelector('.trilho');
   if (tr) { tr.addEventListener('click', clique); tr.addEventListener('keydown', e => { if (e.key === 'Enter') clique(e); }); }
   $('#lista').addEventListener('keydown', e => { if (e.key === 'Enter') clique(e); });
