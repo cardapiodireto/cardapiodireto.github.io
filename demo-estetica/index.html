@@ -60,6 +60,11 @@ h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:10px;line-hei
 .acoes svg{width:18px;height:18px;flex:none;color:var(--cor)}
 .aviso{margin:12px 12px 0;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--cor2) 22%,var(--card));border:1px solid color-mix(in srgb,var(--cor) 22%,transparent);font-size:13.5px}
 
+/* prévia do /criar/: o item que a pessoa está editando brilha */
+.brilho{animation:brilho 1.5s ease}
+@keyframes brilho{0%,100%{box-shadow:var(--sombra)}20%,55%{box-shadow:0 0 0 3px color-mix(in srgb,var(--cor) 75%,transparent),0 10px 30px -8px color-mix(in srgb,var(--cor) 55%,transparent)}}
+@media (prefers-reduced-motion:reduce){.brilho{animation:none}}
+
 /* banners */
 .banners{padding:16px 0 0}
 .bn-trilho{position:relative;display:flex;gap:10px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 16px}
@@ -380,7 +385,18 @@ function cardItem(it) {
   </div>`;
 }
 
-let obs = null, obsRev = null;
+let obsRev = null, secoes = [], catAtiva = null, quadroCat = 0;
+function marcarCat() {
+  if (!secoes.length) return;
+  let i = secoes[0].id.split('-')[1];
+  for (const sec of secoes) { if (sec.getBoundingClientRect().top <= 130) i = sec.id.split('-')[1]; else break; }
+  if (i === catAtiva) return; catAtiva = i;
+  document.querySelectorAll('#cats button').forEach(b => b.classList.toggle('ativo', b.dataset.cat === i));
+  // centraliza só a barra de categorias (scrollIntoView mexia na página e parava a rolagem no meio)
+  const ativo = document.querySelector('#cats button.ativo'), nav = $('#cats');
+  if (ativo && nav) { const rn = nav.getBoundingClientRect(), ra = ativo.getBoundingClientRect(); nav.scrollBy({left: ra.left + ra.width / 2 - (rn.left + rn.width / 2), behavior: 'smooth'}); }
+}
+addEventListener('scroll', () => { if (!quadroCat) quadroCat = requestAnimationFrame(() => { quadroCat = 0; marcarCat(); }); }, {passive:true});
 function lista(q) {
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const termo = norm(q.trim());
@@ -391,17 +407,8 @@ function lista(q) {
     html += `<section id="cat-${ci}"><h2 class="sec-tit">${c.emoji ? esc(c.emoji) + ' ' : ''}${esc(c.nome)}<small>${its.length} ${its.length === 1 ? 'item' : 'itens'}</small></h2>${its.map(cardItem).join('')}</section>`;
   });
   $('#lista').innerHTML = html || '<div class="vazio">Nada encontrado.</div>';
-  if (obs) obs.disconnect();
-  obs = new IntersectionObserver(ents => {
-    ents.forEach(en => {
-      if (!en.isIntersecting) return;
-      const i = en.target.id.split('-')[1];
-      document.querySelectorAll('#cats button').forEach(b => b.classList.toggle('ativo', b.dataset.cat === i));
-      const ativo = document.querySelector('#cats button.ativo');
-      if (ativo) ativo.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
-    });
-  }, {rootMargin: '-120px 0px -65% 0px'});
-  document.querySelectorAll('#lista section').forEach(s => obs.observe(s));
+  // categoria ativa: a última seção que já passou do topo (conta na mão; o observador falhava dentro da prévia)
+  secoes = [...document.querySelectorAll('#lista section')]; catAtiva = null; marcarCat();
   if (obsRev) obsRev.disconnect();
   obsRev = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); obsRev.unobserve(en.target); } }), {rootMargin: '0px 0px -30px 0px'});
   document.querySelectorAll('.rev').forEach(el => obsRev.observe(el));
@@ -508,6 +515,7 @@ function abrirCarrinho() {
   $('#enviar').onclick = () => enviar(taxa);
 }
 
+let pedidoOk = false;   // a página do /criar/ respondeu que mostrou o pedido de teste
 function enviar(taxa) {
   const nome = $('#nome').value.trim(), end = $('#end') ? $('#end').value.trim() : '';
   const pag = $('#pag') ? $('#pag').value : '', troco = $('#troco') ? $('#troco').value.trim() : '';
@@ -536,6 +544,12 @@ function enviar(taxa) {
   else L.push(tipo === 'entrega' ? (ORC ? 'Entrega em: ' : 'Entregar em: ') + end : 'Vou retirar no local');
   if (!ORC) L.push('Pagamento: ' + pag + (/dinheiro/i.test(pag) && troco ? ' (troco para R$ ' + troco + ')' : ''));
   try { sessionStorage.setItem(CHAVE + '-f', JSON.stringify({n: nome, e: end, l: $('#empresa') ? $('#empresa').value : undefined})); } catch (e) {}
+  if (D.rascunho && parent !== window) {   // prévia do /criar/: o pedido aparece do lado do celular, sem abrir o WhatsApp
+    const txt = L.join('\n'); pedidoOk = false;
+    try { parent.postMessage({cd:'pedido', texto:txt, zap:D.whatsapp || ''}, '*'); } catch (e) {}
+    setTimeout(() => { if (pedidoOk) { fecharFolha(); toast('Pedido de teste enviado ✓'); } else previaPedido(txt); }, 250);
+    return;
+  }
   if (!D.whatsapp) { previaPedido(L.join('\n')); return; }
   window.open('https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
 }
@@ -555,6 +569,35 @@ function previaPedido(txt) {
 }
 
 render();
+// prévia dentro do /criar/: guarda a rolagem entre uma atualização e outra e mostra o que a pessoa está editando
+if (D.rascunho && parent !== window) {
+  const avisa = m => { try { parent.postMessage(m, '*'); } catch (e) {} };
+  let quadro = 0;
+  addEventListener('scroll', () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; avisa({cd:'y', y:Math.round(scrollY)}); }); }, {passive:true});
+  const alvoDe = a => {
+    if (a === 'info') return $('.topo');
+    if (a === 'banners') return document.getElementById('bn');
+    if (a.startsWith('cat:')) return document.getElementById('cat-' + parseInt(a.slice(4), 10));
+    if (a.startsWith('item:')) { const it = itens.find(i => i.nome === a.slice(5)); return it ? document.querySelector('#lista [data-id="' + it.id + '"]') : null; }
+    return null;
+  };
+  addEventListener('message', e => {
+    const m = e.data;
+    if (e.source !== parent || !m || typeof m !== 'object') return;
+    if (m.cd === 'pedido-ok') { pedidoOk = true; return; }
+    if (m.cd !== 'rolar') return;
+    scrollTo({top:+m.y || 0, behavior:'instant'});
+    avisa({cd:'rolado'});
+    const a = typeof m.alvo === 'string' ? m.alvo : '';
+    if (a === 'topo') { if (scrollY > 0) setTimeout(() => scrollTo({top:0, behavior:'smooth'}), 80); return; }
+    const el = a && alvoDe(a); if (!el) return;
+    setTimeout(() => {
+      const r = el.getBoundingClientRect(), cabe = r.top >= 110 && r.bottom <= innerHeight - 16;
+      if (!cabe) scrollTo({top:Math.max(0, r.top + scrollY - (a === 'info' || a === 'banners' ? 20 : 130)), behavior:'smooth'});
+      if (m.brilho) { el.classList.remove('brilho'); void el.offsetWidth; el.classList.add('brilho'); }
+    }, 80);
+  });
+}
 setInterval(() => { const st = status(); const c = document.querySelector('.chip.aberto,.chip.fechado'); if (st && c) { c.className = 'chip ' + (st.on ? 'aberto' : 'fechado'); c.textContent = '● ' + st.t; } }, 60000);
 </script>
 </body>
