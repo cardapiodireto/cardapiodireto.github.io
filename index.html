@@ -59,6 +59,8 @@ nav .curto{display:none}
 .celular{justify-self:center;width:min(330px,88vw);aspect-ratio:9/18.5;border-radius:44px;background:#111;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.1)}
 .celular iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
 .dica-cel{text-align:center;font-size:13px;color:var(--sub);margin-top:12px}
+.sob-cel{text-align:center;margin-top:14px}
+#exemplo-cel{scroll-margin-top:84px}
 section{padding:64px 0;border-top:1px solid var(--linha)}
 .tit{max-width:640px;margin-bottom:32px}
 .tit h2{font-size:clamp(28px,4vw,40px);font-weight:800}
@@ -128,13 +130,14 @@ footer{text-align:center;font-size:13px;color:var(--sub);padding:32px 16px 48px}
     <div class="preco"><b>R$ 129,90</b><span>pagamento único</span></div>
     <div class="ctas">
       <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar o meu cardápio</a>
-      <a class="btn b-sec" id="ver-exemplo" href="https://cardapiodireto.github.io/demo-hamburgueria/" target="_blank" rel="noopener">Testar o exemplo</a>
+      <a class="btn b-sec" id="ver-exemplo" href="#exemplo-cel">Testar o exemplo</a>
     </div>
     <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Você vê tudo pronto antes de pagar.</p>
   </div>
   <div>
-    <div class="celular"><iframe src="https://cardapiodireto.github.io/demo-hamburgueria/" title="Cardápio de exemplo" loading="lazy"></iframe></div>
+    <div class="celular" id="exemplo-cel"><iframe src="https://cardapiodireto.github.io/demo-hamburgueria/" title="Cardápio de exemplo" loading="lazy"></iframe></div>
     <p class="dica-cel">Exemplo funcionando: toque nos itens e monte um pedido.</p>
+    <p class="sob-cel"><a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Quero a minha loja assim</a></p>
   </div>
 </div></header>
 
