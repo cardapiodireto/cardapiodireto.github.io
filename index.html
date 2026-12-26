@@ -25,8 +25,8 @@
 :root{--bg:#faf7f2;--card:#fff;--ink:#1a1a1a;--sub:#5f5a54;--linha:#e8e2d9;--marca:#e85d04;--marca-esc:#c24d03;--zap:#1faa59;--suave:#f3ece2}
 @media (prefers-color-scheme:dark){:root{--bg:#141210;--card:#1e1b18;--ink:#f5f1ea;--sub:#b3aba0;--linha:#2f2a25;--suave:#24201c}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .c{max-width:1080px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
@@ -61,13 +61,44 @@ nav .curto{display:none}
 .dica-cel{text-align:center;font-size:13px;color:var(--sub);margin-top:12px}
 .sob-cel{text-align:center;margin-top:14px}
 #exemplo-cel{scroll-margin-top:84px}
+.h-txt,.h-cel{min-width:0}
+.monta{margin-top:22px}
+.monta .rot{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--linha);background:var(--card);color:var(--ink);font:600 14.5px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.monta input{width:100%;font:600 18px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--marca);border-radius:16px;padding:15px 16px;outline:0;box-shadow:0 0 0 5px color-mix(in srgb,var(--marca) 12%,transparent)}
+.monta input::placeholder{color:color-mix(in srgb,var(--sub) 70%,transparent);font-weight:500}
+.monta input:focus{box-shadow:0 0 0 5px color-mix(in srgb,var(--marca) 26%,transparent)}
+.monta .btn{width:100%;margin-top:12px;font-size:17px;padding:16px 20px}
+.monta .garantia b{color:var(--ink)}
+.palco{position:relative;width:min(330px,88vw);margin:0 auto;scroll-margin-top:72px}
+.palco::before{content:"";position:absolute;inset:6% -18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--marca) 34%,transparent),transparent);z-index:-1}
+.palco .celular{width:100%}
+.h-cel{position:relative;z-index:0}
+.chegou{position:absolute;left:-6px;right:-6px;bottom:26px;background:#fff;color:#111;border-radius:18px;padding:12px 14px;box-shadow:0 22px 50px -14px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);animation:chega .5s cubic-bezier(.2,1.3,.4,1)}
+.chegou[hidden]{display:none}
+.chegou .t{display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}
+.chegou .t i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--zap);display:grid;place-items:center;font-style:normal;font-size:18px}
+.chegou .t small{display:block;color:#666;font-size:12.5px}
+.chegou .t button{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:#777;padding:6px;cursor:pointer}
+.chegou pre{white-space:pre-wrap;font:13px/1.45 Inter,system-ui,sans-serif;background:#dcf8c6;border-radius:12px;padding:10px 12px;margin-top:10px;max-height:210px;overflow:auto}
+@keyframes chega{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.veja-antes{text-align:center;color:var(--sub);margin-top:20px}
+.barra-loja{position:fixed;z-index:20;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transform:translateY(140%);visibility:hidden;transition:transform .3s,visibility .3s}
+.barra-loja.on{transform:none;visibility:visible}
+.barra-loja b{display:block;font-size:15px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra-loja small{font-size:12px;opacity:.75}
+.barra-loja .btn{flex:none;padding:12px 16px}
+html.tem-barra .aj-bt{bottom:88px}
+@media (prefers-reduced-motion:reduce){.chegou{animation:none}}
 section{padding:64px 0;border-top:1px solid var(--linha)}
 .tit{max-width:640px;margin-bottom:32px}
 .tit h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .tit p{color:var(--sub);font-size:17px;margin-top:10px}
 .zapdemo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .chat{background:#e5ddd5;border-radius:20px;padding:20px;max-width:380px}
-@media (prefers-color-scheme:dark){.chat{background:#0b141a}}
+@media (prefers-color-scheme:dark){.chat{background:#0b141a}.celular{box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 2px #4a433b}}
 .bolha{background:#fff;color:#111;border-radius:4px 14px 14px 14px;padding:10px 12px 18px;font-size:14px;line-height:1.45;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){.bolha{background:#202c33;color:#e9edef}}
 .bolha small{position:absolute;right:10px;bottom:4px;font-size:11px;color:#888}
@@ -112,34 +143,49 @@ details p{color:var(--sub);margin-top:10px;font-size:15px}
 .final p{opacity:.75;margin:12px auto 24px;max-width:44ch}
 footer{text-align:center;font-size:13px;color:var(--sub);padding:32px 16px 48px}
 @media (max-width:860px){.hero .c,.zapdemo,.calc{grid-template-columns:1fr}.passos,.grade{grid-template-columns:1fr}.hero{padding-top:24px}.hero .c{gap:30px}.celular{margin-top:0}}
-@media (max-width:560px){.marca{font-size:17px;white-space:nowrap}nav .longo{display:none}nav .curto{display:inline}.hero h1{font-size:clamp(30px,8.6vw,38px)}.selo{margin-bottom:14px}.hero .lead{margin-top:12px}.preco{margin-top:16px}.preco b{font-size:38px}.ctas{flex-direction:column;margin-top:16px}.ctas .btn,.final .btn{width:100%}.final .btn{margin:0 0 10px!important}section{padding:48px 0}.calc{padding:20px}body{padding-bottom:64px}}
+@media (max-width:560px){.marca{font-size:17px;white-space:nowrap}nav .longo{display:none}nav .curto{display:inline}.hero h1{font-size:clamp(30px,8.6vw,38px)}.selo{margin-bottom:14px}.hero .lead{margin-top:10px;font-size:15.5px}.hero{padding-top:18px}.monta{margin-top:16px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.palco .celular{aspect-ratio:auto;height:560px}.preco{margin-top:16px}.preco b{font-size:38px}.ctas{flex-direction:column;margin-top:16px}.ctas .btn,.final .btn{width:100%}.final .btn{margin:0 0 10px!important}section{padding:48px 0}.calc{padding:20px}body{padding-bottom:64px}}
 @media (min-width:561px) and (max-width:860px){.grade{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <nav><div class="c">
   <a class="marca" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
-  <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/"><span class="longo">Montar a minha loja</span><span class="curto">Montar a minha</span></a>
+  <a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/"><span class="longo">Montar a minha loja</span><span class="curto">Montar a minha</span></a>
 </div></nav>
 
 <header class="hero"><div class="c">
-  <div>
-    <span class="selo">Para lanchonetes, pizzarias, açaí, bares e restaurantes</span>
-    <h1>Seu cardápio no celular do cliente. O pedido cai <em>pronto</em> no seu WhatsApp.</h1>
-    <p class="lead">Sem comissão de aplicativo e sem mensalidade. Você monta em poucos minutos e a nossa IA publica na hora.</p>
-    <div class="preco"><b>R$ 129,90</b><span>pagamento único</span></div>
-    <div class="ctas">
-      <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar o meu cardápio</a>
-      <a class="btn b-sec" id="ver-exemplo" href="#exemplo-cel">Testar o exemplo</a>
+  <div class="h-txt">
+    <h1>Digite o nome da sua loja. <em>Veja ela pronta agora.</em></h1>
+    <p class="lead">Cardápio digital com fotos e o pedido chegando organizado no seu WhatsApp. Sem mensalidade e sem comissão.</p>
+    <div class="monta" id="monta">
+      <div class="rot" id="rot-tipo">O que você vende?</div>
+      <div class="chips" role="group" aria-labelledby="rot-tipo"><button type="button" data-tipo="hamburgueria" aria-pressed="true"><span aria-hidden="true">🍔</span>Lanches</button><button type="button" data-tipo="pizzaria" aria-pressed="false"><span aria-hidden="true">🍕</span>Pizzaria</button><button type="button" data-tipo="acai" aria-pressed="false"><span aria-hidden="true">🍇</span>Açaí</button><button type="button" data-tipo="barbearia" aria-pressed="false"><span aria-hidden="true">💈</span>Barbearia</button><button type="button" data-tipo="japones" aria-pressed="false"><span aria-hidden="true">🍣</span>Japonês</button><button type="button" data-tipo="doceria" aria-pressed="false"><span aria-hidden="true">🍰</span>Doces</button><button type="button" data-tipo="manicure" aria-pressed="false"><span aria-hidden="true">💅</span>Unhas</button><button type="button" data-tipo="marmitaria" aria-pressed="false"><span aria-hidden="true">🍱</span>Marmita</button><button type="button" data-tipo="estetica" aria-pressed="false"><span aria-hidden="true">✨</span>Estética</button><button type="button" data-tipo="salao" aria-pressed="false"><span aria-hidden="true">💇‍♀️</span>Salão</button></div>
+      <label class="rot" for="m-nome">Qual é o nome da loja?</label>
+      <input id="m-nome" type="text" maxlength="60" autocomplete="organization" enterkeyhint="done" placeholder="Brasa &amp; Pão">
+      <a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/"><span id="m-bt">Montar a minha loja</span> <span aria-hidden="true">→</span></a>
+      <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span>Ver é de graça. Se gostar, <b>R$ 129,90 uma vez só</b>.</span></p>
     </div>
-    <p class="garantia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Você vê tudo pronto antes de pagar.</p>
   </div>
-  <div>
-    <div class="celular" id="exemplo-cel"><iframe src="https://cardapiodireto.github.io/demo-hamburgueria/" title="Cardápio de exemplo" loading="lazy"></iframe></div>
-    <p class="dica-cel">Exemplo funcionando: toque nos itens e monte um pedido.</p>
-    <p class="sob-cel"><a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Quero a minha loja assim</a></p>
+  <div class="h-cel">
+    <div class="palco" id="exemplo-cel">
+      <div class="celular"><iframe id="ex" src="https://cardapiodireto.github.io/exemplo/" title="Loja de exemplo funcionando"></iframe></div>
+      <div class="chegou" id="chegou" role="status" hidden></div>
+    </div>
+    <p class="dica-cel">👆 Funciona de verdade: toque num item e faça um pedido de teste.</p>
+    <p class="sob-cel"><a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/">Quero a minha loja assim</a></p>
   </div>
 </div></header>
+
+<section><div class="c">
+  <div class="tit"><h2>Escolha o que levar</h2><p>Pagamento único, sem mensalidade. Leve um, dois ou os três.</p></div>
+  <div class="planos" id="precos">
+    <div class="plano dest"><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega pronto no seu WhatsApp, sem comissão.</span><div class="v">R$ 129,90 <small>uma vez</small></div></div>
+    <div class="plano"><span class="ic">🌐</span><b>Site da loja</b><span>Site completo com a sua marca: fotos, destaques, horários, mapa, perguntas frequentes e botão do WhatsApp. Escrito pela IA.</span><div class="v">R$ 230 <small>uma vez</small></div></div>
+    <div class="plano"><span class="ic">✏️</span><b>Logo</b><span>A logo em alta qualidade, pronta pro Instagram, a fachada e as embalagens.</span><div class="v">R$ 49 <small>uma vez</small></div></div>
+  </div>
+  <p class="veja-antes">Você monta e vê tudo pronto antes. Só paga se gostar, por Pix ou cartão.</p>
+  <p style="text-align:center;margin-top:14px"><a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a></p>
+</div></section>
 
 <section><div class="c zapdemo">
   <div>
@@ -187,16 +233,6 @@ Pagamento: Pix<small>20:41</small></div></div>
 </div></section>
 
 <section><div class="c">
-  <div class="tit"><h2>Escolha o que levar</h2><p>Pagamento único, sem mensalidade. Leve um, dois ou os três.</p></div>
-  <div class="planos" id="precos">
-    <div class="plano dest"><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega pronto no seu WhatsApp, sem comissão.</span><div class="v">R$ 129,90 <small>uma vez</small></div></div>
-    <div class="plano"><span class="ic">🌐</span><b>Site da loja</b><span>Site completo com a sua marca: fotos, destaques, horários, mapa, perguntas frequentes e botão do WhatsApp. Escrito pela IA.</span><div class="v">R$ 230 <small>uma vez</small></div></div>
-    <div class="plano"><span class="ic">✏️</span><b>Logo</b><span>A logo em alta qualidade, pronta pro Instagram, a fachada e as embalagens.</span><div class="v">R$ 49 <small>uma vez</small></div></div>
-  </div>
-  <p style="text-align:center;margin-top:22px"><a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a></p>
-</div></section>
-
-<section><div class="c">
   <div class="tit"><h2>Faça a conta da comissão</h2><p>Quanto sai do seu bolso por mês quando o pedido passa por aplicativo.</p></div>
   <div class="calc">
     <div>
@@ -224,11 +260,13 @@ Pagamento: Pix<small>20:41</small></div></div>
   <div class="final">
     <h2>Sua loja no ar hoje.</h2>
     <p>Monte em poucos minutos, veja a prévia, pague e publique na hora.</p>
-    <a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a> <button type="button" class="btn b-sec js-ajuda" style="margin-left:6px">Tirar uma dúvida</button>
+    <a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a> <button type="button" class="btn b-sec js-ajuda" style="margin-left:6px">Tirar uma dúvida</button>
   </div>
 </div></section>
 
 <footer>Cardápio Direto · cardápio digital com pedido no WhatsApp · Ribeirão Preto e região<br>Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é.</footer>
+
+<div class="barra-loja" id="barra-loja" aria-hidden="true"><div><b id="bl-nome"></b><small>R$ 129,90 uma vez só</small></div><a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/" tabindex="-1">Continuar →</a></div>
 
 <script>
 if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
@@ -272,7 +310,69 @@ window.medir = (function (api) {
 })("https://cardapio-direto.cardapio-direto-servidor.workers.dev");
 
 medir('visita');
-document.getElementById('ver-exemplo').addEventListener('click', () => medir('exemplo'));
+/* ---------- a loja da pessoa dentro do celular ---------- */
+(() => {
+  const $ = s => document.querySelector(s), ex = $('#ex'), nome = $('#m-nome'), chips = [...document.querySelectorAll('.chips button')], barra = $('#barra-loja'), card = $('#chegou');
+  const DEMO = [['hamburgueria', 'Brasa & Pão'], ['acai', 'Açaí da Praça'], ['pizzaria', 'Forno da Vila'], ['barbearia', 'Barbearia Central']];
+  let tipo = 'hamburgueria', mexeu = false, vivo = false, espera = 0, giro = 0, passo = 0;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const manda = (t, n) => { if (vivo) ex.contentWindow.postMessage({cd:'loja', tipo:t, nome:n}, location.origin); };
+  const marca = t => chips.forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === t));
+  const nomeDe = t => (DEMO.find(d => d[0] === t) || [, 'Nome da sua loja'])[1];
+  function atualiza(ja) {
+    const n = nome.value.trim(); clearTimeout(espera);
+    espera = setTimeout(() => manda(tipo, n || nomeDe(tipo)), ja ? 0 : 350);
+    $('#m-bt').textContent = n ? 'Continuar com a ' + (n.length > 18 ? 'minha loja' : n) : 'Montar a minha loja';
+    $('#bl-nome').textContent = n || 'Gostou? Faça a sua'; mostraBarra();
+  }
+  function comecou() { if (mexeu) return; mexeu = true; clearInterval(giro); medir('exemplo'); }
+  chips.forEach(b => b.addEventListener('click', () => { comecou(); tipo = b.dataset.tipo; marca(tipo); fecha(); atualiza(true); b.scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'nearest', inline:'center'}); }));
+  nome.addEventListener('input', () => { comecou(); marca(tipo); atualiza(); });
+  // no celular: terminou de digitar, desce até a loja pronta
+  nome.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nome.blur(); atualiza(true); if (innerWidth <= 860) $('#exemplo-cel').scrollIntoView({behavior:calmo ? 'auto' : 'smooth'}); } });
+  // leva o tipo e o nome pro /criar/ (fica só neste navegador)
+  document.querySelectorAll('.js-criar').forEach(a => a.addEventListener('click', () => { if (!mexeu) return; try { localStorage.setItem('cd-inicio', JSON.stringify({tipo, nome:nome.value.trim()})); } catch (e) {} }));
+  // barra de baixo: aparece depois que a pessoa mexeu e os botões do topo saíram da tela
+  let topoFora = false;
+  function mostraBarra() { const on = mexeu && topoFora; barra.classList.toggle('on', on); barra.setAttribute('aria-hidden', !on); barra.querySelector('a').tabIndex = on ? 0 : -1; document.documentElement.classList.toggle('tem-barra', on); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(v => { topoFora = !v[0].isIntersecting; mostraBarra(); }).observe($('#monta .btn'));
+  // o pedido de teste chega do lado, do jeito que cai no WhatsApp da loja
+  let tCard = 0;
+  function chega(titulo, sub, texto) {
+    card.textContent = '';
+    const t = document.createElement('div'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small'), x = document.createElement('button');
+    t.className = 't'; i.textContent = '🛎️'; b.textContent = titulo; s.textContent = sub; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Fechar'); x.onclick = fecha;
+    d.append(b, s); t.append(i, d, x); card.append(t);
+    if (texto) { const p = document.createElement('pre'); p.textContent = texto.replace(/^\(TESTE[^\n]*\n/, '').replace(/\*/g, ''); card.append(p); }
+    card.hidden = false; clearTimeout(tCard); tCard = setTimeout(fecha, texto ? 16000 : 5200);
+  }
+  function fecha() { card.hidden = true; clearTimeout(tCard); }
+  addEventListener('message', e => {
+    if (e.source !== ex.contentWindow || e.origin !== location.origin || !e.data) return;
+    if (e.data.cd === 'exemplo-vivo') { vivo = true; if (mexeu) atualiza(true); }
+    else if (e.data.cd === 'pedido') { comecou(); medir('pedido-teste'); chega('Chegou um pedido no seu WhatsApp', 'agora · pedido de teste', String(e.data.texto)); }
+  });
+  // o aviso pode ter saído antes desta página começar a escutar: o fim do carregamento também vale
+  const acorda = () => { if (vivo || !ex.contentDocument || ex.contentWindow.location.href === 'about:blank') return; vivo = true; if (mexeu) atualiza(true); };
+  ex.addEventListener('load', acorda);
+  if (ex.contentDocument && ex.contentDocument.readyState === 'complete') acorda();
+  // enquanto ninguém mexe, o celular mostra lojas de outros tipos (uma volta só) e um pedido chegando
+  if ('IntersectionObserver' in window) {
+    const o = new IntersectionObserver(v => {
+      if (!v.some(x => x.isIntersecting)) return; o.disconnect();
+      setTimeout(() => { if (!mexeu) chega('Novo pedido no WhatsApp', 'exemplo · 2x Clássico · R$ 59,80'); }, 1800);
+      if (calmo) return;
+      giro = setInterval(() => {
+        if (mexeu || document.hidden) return;
+        passo++; const [t, n] = DEMO[passo % DEMO.length]; tipo = t; marca(t); nome.placeholder = n; fecha(); manda(t, n);
+        if (passo >= DEMO.length) clearInterval(giro);
+      }, 6500);
+    }, {threshold:.35});
+    o.observe($('#exemplo-cel'));
+  }
+  // tocou dentro do celular: para de trocar de loja
+  addEventListener('blur', () => { if (document.activeElement === ex) comecou(); });
+})();
 if ('IntersectionObserver' in window) {
   const o = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { medir('precos'); o.disconnect(); } }, {threshold:.2});
   o.observe(document.getElementById('precos'));

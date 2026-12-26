@@ -270,7 +270,7 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .fechar-prev{display:inline-flex;margin:10px auto 0}
   .ver-prev{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
   .wiz.largo~.ver-prev{display:none}
-  .aba-card{grid-template-columns:1fr}
+  .aba-card{grid-template-columns:1fr}.aba-card>div:last-child{order:-1}
   .aba-card>div:first-child{padding-top:0}
   .aba-card .cel{width:min(340px,92vw);height:640px}
   .logos{grid-template-columns:repeat(2,1fr)}
@@ -434,6 +434,35 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
 .pedido-ia-box summary{cursor:pointer;font-weight:650;font-size:14.5px}.pedido-ia-box summary small{font-weight:500;color:var(--sub)}
 .pedido-ia-box[open] summary{margin-bottom:12px}.pedido-ia-box .pedido-ia{margin:0}
 .barra-pagar{display:none}
+/* marca d'água da prévia: fica nesta página, por cima da loja. A loja publicada não tem nada disso */
+html:not(.edicao) :is(.telas,.navegador,.tela:has(>#res-cardapio),.logos button,.mini-logos button)::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150'%3E%3Cg transform='rotate(-24 115 75)' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%23000' fill-opacity='.2' stroke='%23fff' stroke-opacity='.45' stroke-width='.9'%3E%3Ctext x='115' y='70' font-size='27' letter-spacing='3'%3EPR%C3%89VIA%3C/text%3E%3Ctext x='115' y='88' font-size='11' letter-spacing='1'%3ECARD%C3%81PIO DIRETO%3C/text%3E%3C/g%3E%3C/svg%3E") center}
+html:not(.edicao) .tela:has(>#res-cardapio)::after{top:32px;border-radius:0}
+.navegador{position:relative}html:not(.edicao) .navegador::after{top:38px;border-radius:0}
+.logos button,.mini-logos button{position:relative}
+html:not(.edicao) .mini-logos button::after{background-size:92px 60px}html:not(.edicao) .logos button::after{background-size:150px 98px}
+/* começo no celular: a pergunta "o que a sua loja vende?" aparece sem precisar rolar */
+@media (max-width:1020px){html.inicio #passos,html.inicio #medidor,html.inicio header .ctas{display:none}html.inicio .outro-ex{margin-top:8px}}
+/* pagou: a marca some do que foi comprado */
+html.pago-cardapio :is(.telas,.tela:has(>#res-cardapio))::after,html.pago-site .navegador::after,html.pago-logo :is(.logos button,.mini-logos button)::after{display:none!important}
+html:is(.pago-cardapio,.pago-site,.pago-logo) .nota-marca{display:none}
+.logos img,.mini-logos img,.logo-usos img{pointer-events:none;-webkit-touch-callout:none;user-select:none}
+.nota-marca{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:11px 14px;border-radius:14px;background:#fff4e6;color:#5c2c00;font-size:14px;line-height:1.4}
+.nota-marca b{color:#3d1d00}.nota-marca i{font-style:normal;font-size:20px;line-height:1}
+.lado .leg .mdg{display:block;margin-top:4px;font-size:12.5px;opacity:.85}
+/* o que falta pra publicar */
+.falta{margin:0 0 18px;padding:16px;border-radius:18px;border:1.5px solid var(--linha);background:var(--card)}
+.falta[hidden]{display:none}
+.falta h4{font-size:17px;margin:0 0 10px}
+.falta ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.falta li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+.falta li>i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;font:800 12px Inter,sans-serif;color:#fff}
+.falta li.ok>i{background:var(--ok);border-color:var(--ok)}.falta li.ok{color:var(--sub);font-weight:500}
+.falta li span{flex:1}.falta li .btn{padding:9px 13px;font-size:13.5px}
+.falta.tudo{border-color:var(--ok)}
+.nav-1{display:grid;gap:8px;margin-top:20px}.nav-1 .btn{width:100%;padding:15px 18px;font-size:16px}.nav-1 .lnk{justify-self:center;padding:8px}
+.mais-end{border:1.5px solid var(--linha);border-radius:16px;padding:14px 16px;margin-bottom:6px}
+.mais-end summary{cursor:pointer;font-weight:650;font-size:15px}.mais-end summary small{font-weight:500;color:var(--sub)}.mais-end[open] summary{margin-bottom:14px}
+html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:none}
 @media (max-width:720px){
   .barra-pagar{position:fixed;left:10px;right:10px;bottom:10px;z-index:42;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:18px;background:var(--ink);color:#fff;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .25s}
   html.com-barra .barra-pagar{display:flex}
@@ -457,6 +486,7 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
 .cupom-box p{margin:6px 0 0;font-size:13.5px}
 .cupom-box p.ok{color:#1f7a3a;font-weight:600}
 .cupom-box p.nao{color:#b42318}
+.ver-prev.some{display:none!important}
 </style>
 <script>if (location.hash.startsWith('#editar')) document.documentElement.classList.add('edicao');</script>
 </head>
@@ -477,7 +507,7 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
       <a class="btn b-marca" href="#criar" data-acao="ir-nome">Montar a minha loja</a>
       <button class="btn b-sec" data-acao="exemplo" data-tipo="auto">Ver como fica a minha loja</button>
     </div>
-    <p class="outro-ex">ou veja um <button type="button" class="lnk" data-acao="exemplo" data-tipo="hamburgueria">exemplo de lanchonete</button> ou de <button type="button" class="lnk" data-acao="exemplo" data-tipo="estetica">estética</button></p>
+    <p class="outro-ex">Quer só olhar? Veja um <button type="button" class="lnk" data-acao="exemplo" data-tipo="hamburgueria">exemplo de lanchonete</button> ou de <button type="button" class="lnk" data-acao="exemplo" data-tipo="estetica">estética</button></p>
   </div>
   <div class="tres">
     <div><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega no seu WhatsApp.</span></div>
@@ -508,18 +538,20 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
         <div class="campo"><label for="f-slogan">Frase da loja <button type="button" class="ia" data-acao="slogan">✨ Sugerir</button></label><input type="text" id="f-slogan" data-k="slogan" placeholder="Ex.: Hambúrguer artesanal na brasa" maxlength="80"></div>
         <div class="campo"><label for="f-desc">Sobre a loja <button type="button" class="ia" data-acao="descricao">✨ Escrever pra mim</button></label><textarea id="f-desc" data-k="descricao" rows="3" placeholder="Conte um pouco da história, do que é especial, há quanto tempo atende..." maxlength="600"></textarea><p class="dica">Aparece no site. Se preferir, clique em "Escrever pra mim" e ajuste.</p></div>
         </details>
-        <div class="nav-passo"><span></span><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
-        <p class="dica so-novo" style="text-align:right;margin-top:8px">Só isso por enquanto. Dá pra mudar tudo antes de pagar.</p>
+        <div class="nav-1 so-novo"><button class="btn b-marca" data-acao="ver-pronta">Ver a minha loja pronta ✨</button><button type="button" class="lnk" data-acao="proximo">ou preencher passo a passo</button></div>
+        <p class="dica so-novo" style="text-align:center;margin-top:2px">Só o tipo e o nome. É de graça e não pede cadastro.</p>
+        <div class="nav-passo so-ed"><span></span><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
         <p class="erro-msg"></p>
       </section>
 
       <section class="passo" data-p="2">
         <h2>Contato e horários</h2>
-        <p class="sub">É pra cá que os pedidos vão chegar.</p>
+        <p class="sub">É pra cá que os pedidos vão chegar.<span class="so-novo"> Só o WhatsApp é obrigatório pra publicar.</span></p>
         <div class="dupla">
           <div class="campo"><label for="f-zap">WhatsApp da loja</label><input type="tel" id="f-zap" data-k="whatsapp" maxlength="20" placeholder="(16) 99999-9999" inputmode="tel" autocomplete="tel"></div>
           <div class="campo"><label for="f-insta">Instagram <small>opcional</small></label><input type="text" id="f-insta" data-k="instagram" maxlength="40" placeholder="@sualoja"></div>
         </div>
+        <details class="mais-end" id="mais-end"><summary>Endereço, horários e entrega <small>(já vem com um padrão, confira antes de publicar)</small></summary>
         <div class="campo"><label for="f-end">Endereço <small>opcional</small></label><input type="text" id="f-end" data-k="endereco" maxlength="120" placeholder="Rua, número" autocomplete="street-address"></div>
         <div class="dupla">
           <div class="campo"><label for="f-bairro">Bairro</label><input type="text" id="f-bairro" data-k="bairro" maxlength="60" placeholder="Ex.: Jardim Botânico"></div>
@@ -531,6 +563,7 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
           <div class="dupla" style="margin-top:10px"><div><label class="dica" for="f-taxa">Taxa de entrega (opcional)</label><input type="text" id="f-taxa" data-k="taxa" maxlength="10" placeholder="R$ 0,00" inputmode="decimal"></div><div></div></div>
         </div>
         <div class="campo"><div class="rot">Formas de pagamento</div><div class="chips" id="pags"></div></div>
+        </details>
         <div class="nav-passo"><button class="btn b-sec" data-acao="voltar">Voltar</button><button class="btn b-pri" data-acao="proximo">Continuar</button></div>
         <p class="erro-msg"></p>
       </section>
@@ -547,6 +580,8 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
         <div class="campo"><div class="rot">Banner de capa <small>opcional</small></div>
           <button type="button" class="up capa" data-acao="arquivo" data-alvo="capa"><span class="img" id="up-capa">📷</span><span><b>Enviar o banner de capa</b><small>A imagem larga do topo: fachada, ambiente ou o produto mais bonito.<span class="arraste"> Ou arraste aqui.</span></small></span></button>
           <button type="button" class="tirar" data-acao="tirar" data-alvo="capa" id="tirar-capa" hidden>Tirar o banner de capa</button>
+          <button type="button" class="tirar so-novo" data-acao="capa-pronta" id="bt-capa-pronta" hidden>Usar uma capa pronta</button>
+          <p class="dica so-novo" id="dica-capa" hidden>Colocamos uma capa pronta, com foto ilustrativa. Se tiver uma foto sua, troque: fica ainda melhor.</p>
         </div>
         <div class="campo"><div class="rot">Cor da loja <small id="cor-orig"></small></div><div class="cores" id="cores"></div></div>
         <div class="campo"><div class="rot">Estilo das letras</div><div class="estilos" id="estilos"></div></div>
@@ -580,6 +615,7 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
 
       <section class="passo" data-p="5">
         <div class="aviso-ex so-novo" id="aviso-ex" hidden><span>Isto é um exemplo. Quer ver com o nome da sua loja?</span><button class="btn b-marca b-mini" data-acao="sair-exemplo">Montar a minha loja</button></div>
+        <p class="nota-marca so-novo"><i aria-hidden="true">🔒</i><span><b>A marca d’água “PRÉVIA” sai assim que você paga.</b> Aí você recebe o link da sua loja limpo, pronto pra mandar pros clientes.</span></p>
         <div class="res-top">
           <div><h2 id="res-tit">Sua loja está pronta</h2><p class="sub" style="margin:4px 0 0"><span class="so-novo">Veja o cardápio, o site e a logo. Mudou de ideia? Volte em qualquer etapa.</span><span class="so-ed">Confira como vai ficar. As mudanças só vão pro ar quando você salvar.</span></p></div>
           <div class="abas" id="abas"><button class="on" data-acao="aba" data-aba="cardapio" id="aba-c">Cardápio</button><button data-acao="aba" data-aba="site">Site</button><button data-acao="aba" data-aba="logo">Logo</button></div>
@@ -612,6 +648,7 @@ html.edicao .mais-txt{border:0;padding:0}html.edicao .mais-txt summary{display:n
           <details class="textos so-ed" id="textos-site"><summary>✨ Textos do site: diferenciais, perguntas e convite</summary><p class="dica">A IA escreveu estes textos quando a loja foi publicada. Se algo mudou, corrija aqui. Pra tirar um texto, apague.</p><p class="confira" id="textos-aviso"></p><div id="textos-campos"></div></details>
           <div class="so-ed"><div class="salvar-ed"><small>Sem custo. As mudanças aparecem no mesmo endereço, e o QR code continua valendo.</small><button class="btn b-marca" data-acao="salvar-loja">Salvar e atualizar a loja</button></div></div>
           <div class="so-novo">
+          <div class="falta" id="falta" hidden></div>
           <h3>Escolha o que você quer levar</h3>
           <p class="sub">Pagamento único, sem mensalidade e sem comissão. Pague por Pix ou cartão e a sua loja vai pro ar em poucos minutos.</p>
           <div class="produtos" id="produtos"></div>
@@ -739,6 +776,16 @@ const EXEMPLOS = {
   manicure: [['Unhas','💅',[['Mão','',30],['Pé','',35],['Mão e pé','',60]]],['Alongamento','✨',[['Alongamento em gel','Aplicação completa',150]]]],
   loja: [['Produtos','🛍️',[['Produto 1','Descrição curta do produto',49.9],['Produto 2','Descrição curta do produto',79.9]]]]
 };
+// Fotos dos itens de exemplo (CC0), na ordem dos EXEMPLOS. Só entram na prévia e no exemplo: a loja publicada nunca recebe.
+const FOTOS_EX = {"hamburgueria": ["burger-classico", "burger-bacon", "burger-smash", "batata", "", "", "suco"], "pizzaria": ["pizza-margherita", "pizza-portuguesa", "pizza-especial", "", ""], "acai": ["acai-300", "acai-500", "acai-700", "", "morango", ""], "lanchonete": ["burger-salada", "burger-bacon", "burger-tudo", "batata-porcao", ""], "japones": ["sushi-20", "sushi-40", ""], "doceria": ["bolo-morango", "", "cappuccino", "espresso"], "barbearia": ["corte-cima", "corte-barba", ""], "marmitaria": ["marmita-pq", "marmita-g", ""], "restaurante": ["prato", "", "suco"], "estetica": ["creme", "", "", "", ""], "salao": ["", "", "", "unha-esmalte"], "manicure": ["unha-esmalte", "", "unha-mao", "unha-gel"]};
+const CAPAS_EX = ["hamburgueria", "pizzaria", "acai", "lanchonete", "japones", "doceria", "barbearia", "manicure", "marmitaria", "restaurante", "estetica", "salao", "sobrancelhas"];   // tipos que têm capa pronta em /img/ex/
+const capaEx = (tipo, base) => CAPAS_EX.includes(tipo) ? `${base}/img/ex/capa-${tipo}.webp` : '';
+function fotosEx(S, cats, base) {
+  const f = {}; let k = 0;
+  (EXEMPLOS[S.tipo] || EXEMPLOS.hamburgueria).forEach(c => c[2].forEach(i => { f[i[0]] = (FOTOS_EX[S.tipo] || [])[k++]; }));
+  cats.forEach(c => c.itens.forEach(i => { if (!i.img && f[i.nome]) i.img = `${base}/img/ex/${f[i.nome]}.webp`; }));
+  if (!cats.some(c => c.itens.some(i => i.destaque))) cats[0].itens.forEach(i => { i.destaque = true; });
+}
 const EMO = [[/burg|lanche|x-/i,'🍔'],[/pizza/i,'🍕'],[/bebida|refri|suco|drink/i,'🥤'],[/doce|sobremesa|bolo/i,'🍰'],[/a[çc]a[íi]/i,'🍇'],[/por[çc]/i,'🍟'],[/combo/i,'🍟'],[/sushi|temaki|japon|combinado/i,'🍣'],[/caf[ée]/i,'☕'],[/marmita|prato|almo[çc]o/i,'🍱'],[/facial|pele|rosto/i,'✨'],[/corp|massag|drenag/i,'💆‍♀️'],[/sobrancel|c[íi]lio/i,'👁️'],[/unha|manicure|p[ée]s?$/i,'💅'],[/cabelo|corte|escova/i,'💇‍♀️'],[/barba/i,'🧔'],[/depila/i,'🌸'],[/acompanh|adicion/i,'🍓']];
 const emojiDe = (n, S) => { for (const [r, e] of EMO) if (r.test(n || '')) return e; return (TIPOS[S.tipo] || TIPOS.loja).e; };
 const GENERICOS = new Set(['de','da','do','das','dos','e','&','a','o','the','studio','estudio','espaco','clinica','estetica','salao','barbearia','pizzaria','hamburgueria','lanchonete','acaiteria','acai','restaurante','doceria','marmitaria','loja','cafe','bar','casa','cia','companhia']);
@@ -765,7 +812,7 @@ function mistura(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex
 
 const horasPadrao = g => Object.fromEntries(DIAS.map(d => [d, g === 'comida' ? (d === 'seg' ? null : ['18:00', '23:00']) : (d === 'dom' ? null : d === 'sab' ? ['09:00', '14:00'] : ['09:00', '19:00'])]));
 const itemVazio = () => ({nome:'', preco:'', desc:'', img:''});
-const novo = () => ({nome:'', tipo:'', slogan:'', descricao:'', whatsapp:'', instagram:'', endereco:'', bairro:'', cidade:'Ribeirão Preto', horarios:horasPadrao('comida'), horasMexidas:false, delivery:true, retirada:true, taxa:'', pagamentos:['Pix','Cartão de crédito','Dinheiro'], cor:'', corOrigem:'', estilo:'moderno', logo:'', usarGerada:true, logoModelo:0, capa:'', banners:[], cats:[{nome:'', emoji:'', itens:[itemVazio()]}], leva:{cardapio:true, site:false, logo:false}, pedidoIA:'', passo:1, maxPasso:1, slogIdx:0, exemplo:false});
+const novo = () => ({nome:'', tipo:'', slogan:'', descricao:'', whatsapp:'', instagram:'', endereco:'', bairro:'', cidade:'Ribeirão Preto', horarios:horasPadrao('comida'), horasMexidas:false, delivery:true, retirada:true, taxa:'', pagamentos:['Pix','Cartão de crédito','Dinheiro'], cor:'', corOrigem:'', estilo:'moderno', logo:'', usarGerada:true, logoModelo:0, capa:'', capaPronta:'', banners:[], cats:[{nome:'', emoji:'', itens:[itemVazio()]}], leva:{cardapio:true, site:false, logo:false}, pedidoIA:'', passo:1, maxPasso:1, slogIdx:0, exemplo:false});
 const LIM = {cats:30, itens:100, total:300, fotos:32, banners:5, arquivoMB:15, pixels:40e6};
 // o começo do arquivo (assinatura) tem que ser o do tipo declarado: HTML ou texto com nome de imagem não passa
 const ASSINATURA = {png:'iVBORw0KGgo', jpeg:'/9j/', webp:'UklGR'};
@@ -777,10 +824,11 @@ function sanear(o) { // confere tudo o que veio guardado no navegador antes de u
   const n = novo(), s = {...n}, txt = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   if (!o || typeof o !== 'object') return n;
   Object.entries({nome:60, slogan:80, descricao:600, pedidoIA:600, whatsapp:20, instagram:40, endereco:120, bairro:60, cidade:60, taxa:10}).forEach(([k, max]) => { if (k in o) s[k] = txt(o[k], max); });
-  s.tipo = TIPOS[o.tipo] ? o.tipo : '';
+  s.tipo = temTipo(o.tipo) ? o.tipo : '';
   s.estilo = ESTILOS[o.estilo] ? o.estilo : 'moderno';
   s.cor = corOk(o.cor); s.corOrigem = ['logo', 'manual'].includes(o.corOrigem) && s.cor ? o.corOrigem : '';
   s.logo = imgOk(o.logo); s.capa = imgOk(o.capa);
+  s.capaPronta = o.capaPronta === 'nao' || (s.capa && temTipo(o.capaPronta)) ? o.capaPronta : '';
   s.banners = (Array.isArray(o.banners) ? o.banners : []).filter(b => b && typeof b === 'object' && imgOk(b.img)).slice(0, LIM.banners).map(b => ({img:b.img, item:txt(b.item, 80)}));
   s.usarGerada = !s.logo || o.usarGerada !== false;
   s.logoModelo = [0, 1, 2, 3].includes(o.logoModelo) ? o.logoModelo : 0;
@@ -802,6 +850,7 @@ function sanear(o) { // confere tudo o que veio guardado no navegador antes de u
   s.slogIdx = Number.isInteger(o.slogIdx) && o.slogIdx >= 0 ? o.slogIdx % 1000 : 0;
   return s;
 }
+const temTipo = t => typeof t === 'string' && Object.prototype.hasOwnProperty.call(TIPOS, t);
 const tipoDe = S => TIPOS[S.tipo] || null;
 const grupoDe = S => (tipoDe(S) || {g:'comida'}).g;
 const corDe = S => corOk(S.cor) || (tipoDe(S) || {}).cor || '#e85d04';
@@ -816,9 +865,10 @@ function categoriasDe(S) {
   return {cats:ex, exemplo:true};
 }
 function dadosCardapio(S, lg, op = {}) {
-  const t = tipoDe(S) || TIPOS.hamburgueria, g = t.g, {cats, exemplo} = categoriasDe(S);
+  const t = tipoDe(S) || TIPOS.hamburgueria, g = t.g, {cats, exemplo} = categoriasDe(S), comFotos = !!op.fotosEx && (exemplo || S.exemplo);
+  if (comFotos) fotosEx(S, cats, op.fotosEx);
   const d = {slug:slug(S.nome), nome:(S.nome || '').trim() || 'Nome da sua loja', slogan:(S.slogan || '').trim(), cor:corDe(S), rascunho:!!op.rascunho,
-    faixaTitulo: exemplo ? 'Prévia com itens de exemplo.' : 'Prévia do seu ' + (g === 'servico' ? 'catálogo de serviços.' : 'cardápio.'),
+    faixaTitulo: exemplo ? 'Prévia com itens e fotos de exemplo.' : 'Prévia do seu ' + (g === 'servico' ? 'catálogo de serviços.' : 'cardápio.'),
     faixa: exemplo ? 'Na etapa 4 você troca pelos seus ' + (g === 'servico' ? 'serviços.' : 'produtos.') : 'É assim que o seu cliente vai ver. Pode testar um pedido.',
     whatsapp:zap(S.whatsapp), instagram:instaOk(S.instagram), endereco:[S.endereco, S.bairro].map(s => (s || '').trim()).filter(Boolean).join(' · '),
     horarios:S.horarios, pagamentos:S.pagamentos.length ? S.pagamentos : ['Pix'], categorias:cats,
@@ -829,6 +879,8 @@ function dadosCardapio(S, lg, op = {}) {
   if (d.endereco) d.maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([S.nome, S.endereco, S.bairro, S.cidade].filter(Boolean).join(' '));
   if (lg) { d.logo = lg; d.logoFundo = '#fff'; d.logoAjuste = 'contain'; d.logoMargem = '6px'; }
   if (imgOk(S.capa)) d.capa = S.capa;
+  else if (comFotos && S.capaPronta !== 'nao' && capaEx(S.tipo, op.fotosEx)) d.capa = capaEx(S.tipo, op.fotosEx);
+  if (comFotos && !S.horasMexidas) d.horarios = Object.fromEntries(DIAS.map(k => [k, ['00:00', '23:59']]));   // exemplo sempre aberto
   // banners do topo: o que estiver ligado a um produto abre esse produto ao tocar
   const nomes = new Set(cats.flatMap(c => c.itens.map(i => i.nome)));
   const bn = (S.banners || []).filter(b => imgOk(b.img)).slice(0, LIM.banners).map(b => { const o = {img:b.img}, n = (b.item || '').trim(); if (n && nomes.has(n)) o.item = n; return o; });
@@ -1120,7 +1172,7 @@ const ehServico = () => grupo() === 'servico';
 const corAtual = () => corDe(S);
 const emojiPara = n => emojiDe(n, S);
 const categorias = () => categoriasDe(S);
-const paraCardapio = () => dadosCardapio(S, logoAtual(), {rascunho:true});
+const paraCardapio = () => dadosCardapio(S, logoAtual(), {rascunho:true, fotosEx:ED ? '' : CFG.base});
 const montarCardapio = d => htmlCardapio(d, MODELO, CFG.base);
 const descSugerida = () => descSugeridaDe(S);
 const montarSite = () => htmlSite(S, paraCardapio(), logoAtual(), {previa:true, cardapio:!ED || S.leva.cardapio ? 'previa' : null, extra:ED && ED.extra ? {...ED.extra, vitrine:vitrineDepois(ED.extra.vitrine, ED.antes, S)} : undefined});
@@ -1395,7 +1447,7 @@ function renderUploads() {
   $('#tirar-logo').hidden = !S.logo;
   $('#dica-logos').textContent = S.logo ? 'Prefere uma das nossas? É só clicar:' : 'Ainda não tem logo? Escolha uma destas, feitas com o nome e as cores da loja:';
   const uc = $('#up-capa'); uc.style.backgroundImage = S.capa ? `url('${S.capa}')` : ''; uc.textContent = S.capa ? '' : '📷';
-  $('#tirar-capa').hidden = !S.capa;
+  $('#tirar-capa').hidden = !S.capa; $('#dica-capa').hidden = !(S.capa && S.capaPronta); $('#bt-capa-pronta').hidden = !!S.capa || !capaEx(S.tipo, CFG.base);
 }
 function renderLogos() {
   const sel = i => (!S.logo || S.usarGerada) && S.logoModelo === i;
@@ -1489,6 +1541,17 @@ function renderProdutos() {
   $('#bp-qtd').textContent = ex ? 'Gostou do exemplo?' : $('#tot-qtd').textContent; $('#bp-val').textContent = ex ? 'Monte a sua' : brl(tot);
   return P;
 }
+// o que ainda falta pra publicar, com um toque pra resolver cada coisa
+function renderFalta() {
+  const bx = $('#falta'); if (ED || soOlhando()) { bx.hidden = true; return; }
+  const ser = ehServico(), L = [[!!(S.nome || '').trim(), 'Nome da loja', 'Colocar', 0], [!!zap(S.whatsapp), 'WhatsApp que recebe os pedidos', 'Colocar', 4]];
+  if (S.leva.cardapio || S.leva.site) L.push([!categorias().exemplo, ser ? 'Os seus serviços e valores' : 'Os seus produtos e preços', 'Colocar', 9]);
+  const n = L.filter(x => !x[0]).length;
+  bx.hidden = false; bx.classList.toggle('tudo', !n);
+  if (n) $('#barra-pagar .btn').textContent = 'Publicar a minha';
+  bx.innerHTML = `<h4>${n ? (n === 1 ? 'Falta só 1 coisa pra publicar' : `Faltam só ${n} coisas pra publicar`) : 'Tudo certo! É só escolher e pagar.'}</h4><ul>`
+    + L.map(([ok, t, b, i]) => `<li class="${ok ? 'ok' : ''}"><i aria-hidden="true">${ok ? '✓' : ''}</i><span>${t}</span>${ok ? '' : `<button type="button" class="btn b-pri" data-acao="falta" data-i="${i}">${b}</button>`}</li>`).join('') + '</ul>';
+}
 function renderResultado() {
   const d = paraCardapio(), ser = d.modo === 'agenda', {cats, exemplo} = categorias();
   const n = cats.reduce((s, c) => s + c.itens.length, 0);
@@ -1505,10 +1568,12 @@ function renderResultado() {
   $('#res-cardapio').srcdoc = montarCardapio(d);
   $('#res-site').srcdoc = montarSite();
   $('#site-url').textContent = slug(S.nome) + '.com.br';
-  renderLogos(); renderProdutos(); renderOg();
+  renderLogos(); renderProdutos(); renderFalta(); renderOg();
 }
 
 /* ---------- navegação ---------- */
+let volta5 = false;   // veio da lista do que falta: o botão de continuar volta pra loja pronta
+function voltaPronta(v) { volta5 = v; $$('.passo [data-acao="proximo"].btn').forEach(b => { b.dataset.t = b.dataset.t || b.textContent; b.textContent = v ? 'Pronto, ver a loja' : b.dataset.t; }); }
 let mexeu = false, obsPagar = null;   // a pessoa já preencheu algo (não está só olhando o exemplo)
 function irPara(n, rolar = true) {
   n = Math.max(1, Math.min(5, n));
@@ -1517,6 +1582,7 @@ function irPara(n, rolar = true) {
   $$('.passo').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
   $$('#passos button').forEach(b => { const k = +b.dataset.n; b.classList.toggle('on', k === n); b.classList.toggle('feito', k < n && k <= S.maxPasso); });
   $('#criar').classList.toggle('largo', n === 5);
+  document.documentElement.classList.toggle('inicio', !ED && n === 1 && S.maxPasso < 2);   // primeira visita: só a pergunta na tela, sem etapas nem porcentagem
   $$('.erro-msg').forEach(e => e.textContent = '');
   if (n === 5) renderResultado();
   else { const a = alvoDaEtapa(n); focar(a, false); focarJa(a); }
@@ -1535,7 +1601,7 @@ function validar(n, semZap) {
 }
 const soOlhando = () => !ED && S.exemplo && !mexeu;   // abriu um exemplo e ainda não mexeu: pode ver a loja pronta sem o WhatsApp (pagar continua exigindo)
 function tentar(n) {
-  const e = validar(n - 1, soOlhando());
+  const e = validar(n - 1, !ED);   // o WhatsApp só é cobrado na hora de pagar
   if (e) { irPara(e[0]); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
   if (n === 5 && S.passo !== 5) { animarMontagem(() => irPara(5)); return; }
   irPara(n);
@@ -1562,7 +1628,7 @@ const METAS = [
   [5, 2, () => (S.endereco || '').trim() || (S.bairro || '').trim(), 'coloque o endereço ou o bairro', '#f-end'],
   [3, 2, () => (S.instagram || '').trim(), 'coloque o Instagram da loja', '#f-insta'],
   [8, 3, () => S.logo || (S.maxPasso || 1) > 3, 'envie a sua logo ou foto de perfil, ou escolha uma das nossas', '.up[data-alvo="logo"]'],
-  [6, 3, () => S.capa, 'envie um banner de capa', '.up[data-alvo="capa"]'],
+  [6, 3, () => S.capa && !S.capaPronta, 'envie uma foto sua pra capa', '.up[data-alvo="capa"]'],
   [16, 4, () => Math.min(1, itensReais() / 3), 'coloque pelo menos 3 produtos com preço', '#lista [data-f="nome"][data-ii]'],
   [8, 4, () => S.cats.some(c => c.itens.some(i => i.img)), 'ponha a foto de pelo menos um produto', '#lista .foto']
 ];
@@ -1632,6 +1698,7 @@ function enfeitarPrev() {
   av.style.backgroundColor = corAtual(); av.style.backgroundImage = lg ? `url('${lg}')` : ''; av.textContent = lg ? '' : ((S.nome || '').trim()[0] || '★').toUpperCase();
   const leg = $('#leg-prev'), temItem = itensReais() > 0 && prevModo === 'cardapio';
   leg.innerHTML = temItem && !PV.testou ? '<span class="teste">🛒 Faça um pedido de teste aqui e veja como ele chega no seu WhatsApp</span>' : '<b>Prévia ao vivo.</b> Muda enquanto você preenche.';
+  if (!ED) leg.innerHTML += '<span class="mdg">A marca d’água sai quando você paga.</span>';
 }
 // pedido de teste feito na prévia: aparece do lado do celular, do jeito que chega no WhatsApp da loja
 function mostrarPedido(txt, zapLoja, palco) {
@@ -1648,11 +1715,10 @@ function mostrarPedido(txt, zapLoja, palco) {
   clearTimeout(mostrarPedido.t); mostrarPedido.t = setTimeout(fecha, 14000);
   PV.testou = true; enfeitarPrev(); medir('pedido-teste');
 }
-// no celular a prévia fica escondida atrás de um botão: na primeira escolha de tipo ela abre sozinha uma vez
-function abrirPrevUmaVez() {
-  if (ED || !matchMedia('(max-width:1020px)').matches || $('#lado').classList.contains('aberto')) return;
-  try { if (sessionStorage.getItem('cd-prev-auto')) return; sessionStorage.setItem('cd-prev-auto', '1'); } catch (e) { if (abrirPrevUmaVez.ja) return; abrirPrevUmaVez.ja = 1; }
-  setTimeout(() => { $('#lado').classList.add('aberto'); $('#ver-prev').classList.remove('novo'); medir('previa'); toast('É assim que a sua loja está ficando. Toque em qualquer item e faça um pedido de teste.'); }, 700);
+// escolheu o tipo: leva até o nome, que é a única coisa que falta pra ver a loja pronta
+function vaiProNome() {
+  const n = $('[data-k="nome"]'); if (ED || !n || S.nome.trim() || !matchMedia('(max-width:1020px)').matches) return;
+  setTimeout(() => { n.closest('.campo').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); }, 120);
 }
 function pulsoPrev() {
   [$('#vivo'), $('#cel-prev')].forEach(x => { x.classList.remove('pulsa'); void x.offsetWidth; x.classList.add('pulsa'); });
@@ -1661,6 +1727,7 @@ function pulsoPrev() {
 }
 async function atualizar(ja) {
   medidor();
+  $('#ver-prev').classList.toggle('some', !ED && S.passo === 1);   // na etapa 1 quem manda é o botão grande
   clearTimeout(tPrev);
   tPrev = setTimeout(async () => {
     if (rodando) { atualizar(); return; }
@@ -1691,7 +1758,7 @@ document.addEventListener('input', e => {
       if (!S.cor) renderCores();
       $('#bloco-entrega').hidden = ehServico();
       renderItens();
-      abrirPrevUmaVez(); medir('tipo');
+      vaiProNome(); medir('tipo'); capaPronta();
     }
     if (['tipo', 'nome', 'bairro', 'cidade', 'retirada'].includes(ds.k)) textosAuto();
     if (ds.k === 'whatsapp' && zap(S.whatsapp)) medir('zap');
@@ -1744,6 +1811,18 @@ addEventListener('drop', e => {
   if (!z) { toast('Solte a imagem em cima da logo, da capa, de um banner ou de um produto'); return; }
   receberArquivo(e.dataTransfer.files[0], {tipo:z.dataset.alvo, ci:+z.dataset.ci, ii:+z.dataset.ii, bi:+z.dataset.bi});
 });
+// capa pronta do tipo da loja: entra sozinha enquanto a pessoa não manda a dela nem tira
+async function capaPronta() {
+  const t = S.tipo, url = capaEx(t, CFG.base);
+  if (ED || S.exemplo || S.capaPronta === 'nao' || S.capaPronta === t || (S.capa && !S.capaPronta)) return;
+  if (!url) { if (S.capaPronta) { S.capa = ''; S.capaPronta = ''; renderUploads(); salvar(); atualizar(); } return; }
+  const im = await new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url; });
+  if (!im || S.tipo !== t || S.exemplo || S.capaPronta === 'nao' || (S.capa && !S.capaPronta)) return;
+  try {
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+    S.capa = gravarImg(c); S.capaPronta = t; renderUploads(); salvar(); atualizar(true);
+  } catch (e) {}
+}
 async function receberArquivo(f, a) {
   if (!f || !a) return;
   if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { toast('Use uma imagem JPG, PNG ou WebP.'); return; }
@@ -1754,7 +1833,7 @@ async function receberArquivo(f, a) {
       S.logo = r.url; S.usarGerada = false;
       const cor = corDaImagem(r.canvas); if (cor && S.corOrigem !== 'manual') { S.cor = cor; S.corOrigem = 'logo'; }
       renderCores(); toast(cor ? 'Logo enviada. A cor da loja saiu dela.' : 'Logo enviada');
-    } else if (a.tipo === 'capa') { S.capa = (await lerImagem(f, 1200)).url; toast('Banner de capa enviado'); }
+    } else if (a.tipo === 'capa') { S.capa = (await lerImagem(f, 1200)).url; S.capaPronta = ''; toast('Banner de capa enviado'); }
     else if (a.tipo === 'banner') {
       const b = S.banners[a.bi];
       if (!b && S.banners.length >= LIM.banners) { toast(`Máximo de ${LIM.banners} banners`); return; }
@@ -1803,13 +1882,16 @@ document.addEventListener('click', e => {
   const a = b.dataset.acao, ci = +b.dataset.ci, ii = +b.dataset.ii;
   switch (a) {
     case 'passo': tentar(+b.dataset.n); break;
-    case 'proximo': tentar(S.passo + 1); break;
+    case 'proximo': { const v = volta5; voltaPronta(false); if (v && !validar(1)) { irPara(5, false); $('#falta').scrollIntoView({block:'center'}); } else tentar(v ? 5 : S.passo + 1); break; }
+    case 'ver-pronta': tentar(5); break;
+    case 'falta': irMeta(+b.dataset.i); voltaPronta(true); break;
+    case 'capa-pronta': S.capaPronta = ''; capaPronta(); break;
     case 'voltar': irPara(S.passo - 1); break;
     case 'slogan': { const l = SLOGANS[grupo()] || SLOGANS.loja; S.slogan = l[S.slogIdx++ % l.length]; digitar($('#f-slogan'), S.slogan); salvar(); atualizar(); break; }
     case 'descricao': S.descricao = descSugerida(); digitar($('#f-desc'), S.descricao); salvar(); atualizar(); toast('Texto sugerido. Ajuste do seu jeito.'); break;
     case 'arquivo': alvo = {tipo:b.dataset.alvo, ci, ii, bi:+b.dataset.bi}; $('#arquivo').click(); break;
     case 'tirar-banner': S.banners = S.banners.filter((x, k) => k !== +b.dataset.bi); renderBanners(); salvar(); atualizar(true); toast('Banner tirado'); break;
-    case 'tirar': if (b.dataset.alvo === 'logo') { S.logo = ''; S.usarGerada = true; if (S.corOrigem === 'logo') { S.cor = ''; S.corOrigem = ''; } } else S.capa = ''; renderUploads(); renderCores(); renderLogos(); salvar(); atualizar(true); break;
+    case 'tirar': if (b.dataset.alvo === 'logo') { S.logo = ''; S.usarGerada = true; if (S.corOrigem === 'logo') { S.cor = ''; S.corOrigem = ''; } } else { S.capa = ''; S.capaPronta = 'nao'; } renderUploads(); renderCores(); renderLogos(); salvar(); atualizar(true); break;
     case 'cor': if (!corOk(b.dataset.cor)) break; S.cor = b.dataset.cor; S.corOrigem = 'manual'; renderCores(); salvar(); atualizar(); break;
     case 'logo': S.logoModelo = +b.dataset.i; S.usarGerada = true; renderLogos(); salvar(); atualizar(true); break;
     case 'minha-logo': S.usarGerada = false; renderLogos(); salvar(); atualizar(true); break;
@@ -1823,21 +1905,21 @@ document.addEventListener('click', e => {
     case 'exemplo': exemplo(b.dataset.tipo); break;
     case 'sair-exemplo': {   // troca o exemplo pela loja da pessoa, mantendo o tipo
       const t = S.tipo; S = novo(); S.tipo = t; S.horarios = horasPadrao(grupo()); textosAuto(); marcarCupomTeste();
-      chaveLogos = ''; salvar(); preencher(); irPara(1); atualizar(true); marcarRascunho();
+      chaveLogos = ''; salvar(); preencher(); irPara(1); atualizar(true); marcarRascunho(); capaPronta();
       setTimeout(() => { const f = $('#f-nome'); f.scrollIntoView({block:'center'}); f.focus({preventScroll:true}); }, 450);
       break;
     }
-    case 'ir-pagar': { $('#total').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); const bt = $('#bt-pagar'); setTimeout(() => { bt.classList.remove('chama'); void bt.offsetWidth; bt.classList.add('chama'); }, 500); break; }
+    case 'ir-pagar': { const fl = $('#falta'); if (!fl.hidden && !fl.classList.contains('tudo')) { fl.scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); fl.classList.remove('chama'); void fl.offsetWidth; fl.classList.add('chama'); break; } $('#total').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); const bt = $('#bt-pagar'); setTimeout(() => { bt.classList.remove('chama'); void bt.offsetWidth; bt.classList.add('chama'); }, 500); break; }
     case 'ir-nome': e.preventDefault(); { const f = $('#f-nome'); $('#criar').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => f.focus({preventScroll:true}), 350); } break;
     case 'aba': mostrarAba(b.dataset.aba); break;
     case 'tam-site': $$('[data-acao="tam-site"]').forEach(x => x.classList.toggle('on', x === b)); $('#navegador').classList.toggle('cel-modo', b.dataset.t === 'cel'); break;
-    case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); break;
+    case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); renderFalta(); break;
     case 'cupom': aplicarCupom($('#f-cupom').value, true); break;
     case 'pedir': pagar(); break;
     case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
     case 'salvar-loja': salvarLoja(); break;
     case 'copiar-edicao': copiarEdicao(); break;
-    case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); S = novo(); marcarCupomTeste(); chaveLogos = ''; descAntes = ''; preencher(); irPara(1); atualizar(true); marcarRascunho(); } break;
+    case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); document.documentElement.classList.remove('pago-cardapio', 'pago-site', 'pago-logo'); S = novo(); marcarCupomTeste(); chaveLogos = ''; descAntes = ''; preencher(); irPara(1); atualizar(true); marcarRascunho(); } break;
     case 'ver-prev': $('#lado').classList.add('aberto'); $('#ver-prev').classList.remove('novo'); medir('previa'); if (S.passo < 5) setTimeout(() => focarJa(alvoDaEtapa(S.passo)), 120); break;
     case 'prev-modo': { const m = b.dataset.m === 'site' ? 'site' : 'cardapio'; if (m !== prevModo) PV.y = 0; prevModo = m; $$('#prev-abas button').forEach(x => x.classList.toggle('on', x === b)); atualizar(true); break; }
     case 'meta': irMeta(+b.dataset.i); break;
@@ -1905,8 +1987,8 @@ async function pagar() {
   const P = renderProdutos(), esc_ = P.filter(p => S.leva[p.k]);
   if (!esc_.length) return avisoPedir('Escolha pelo menos um item.');
   const e = validar(2);
-  if (e) { irPara(e[0]); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
-  if ((S.leva.cardapio || S.leva.site) && categorias().exemplo) return avisoPedir(`Coloque os seus ${ehServico() ? 'serviços' : 'produtos'} na etapa 4 antes de pagar.`);
+  if (e) { irPara(e[0]); voltaPronta(e[0] === 2); const m = $(`.passo[data-p="${e[0]}"] .erro-msg`); if (m) m.textContent = e[1]; return; }
+  if ((S.leva.cardapio || S.leva.site) && categorias().exemplo) { irPara(4); voltaPronta(true); $('.passo[data-p="4"] .erro-msg').textContent = `Falta só colocar os seus ${ehServico() ? 'serviços' : 'produtos'}. Pode colar a lista pronta.`; return; }
   if (S.leva.logo && S.logo && !S.usarGerada) return avisoPedir('A logo é pra quem escolhe um dos nossos modelos. Toque num modelo na aba Logo ou tire a logo da lista.');
   if (totalFotos() > LIM.fotos) return avisoPedir(`Use no máximo ${LIM.fotos} fotos de itens.`);
   avisoPedir('');
@@ -1941,6 +2023,7 @@ function renderAcomp(id, j) {
   const pronto = j.estado === 'publicado' && j.noAr, fim = pronto || FIM.includes(j.estado);
   const [tit, txt] = ESTADOS[j.estado] || ESTADOS.aguardando;
   $('#ac-sp').hidden = fim; $('#ac-ok').hidden = !pronto;
+  if (pronto) for (const k of ['cardapio', 'site', 'logo']) if (j.links && j.links[k]) document.documentElement.classList.add('pago-' + k);
   $('#ac-tit').textContent = pronto ? 'A sua loja está no ar!' : tit;
   $('#ac-txt').textContent = pronto ? 'Guarde estes links. Pode divulgar à vontade: os pedidos chegam direto no seu WhatsApp.' : txt;
   const L = $('#ac-links'); L.textContent = '';
@@ -2137,14 +2220,21 @@ renderFixos();
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#editar')) location.reload(); });   // colou o link de edição com esta página já aberta
 if (ED) {
   window.addEventListener('beforeunload', e => { if (mudou()) e.preventDefault(); });
-  $('#mais-txt').open = true;
+  $('#mais-txt').open = $('#mais-end').open = true;
   abrirEdicao();
 } else {
   descAntes = descSugerida(); marcarRascunho();
   // barra de pagar do celular: aparece na etapa 5 enquanto o botão de verdade não está na tela
   if ('IntersectionObserver' in window) { obsPagar = new IntersectionObserver(es => es.forEach(x => document.documentElement.classList.toggle('barra-on', !x.isIntersecting && x.boundingClientRect.top > 0))); obsPagar.observe($('#total')); }
-  preencher(); irPara(S.passo || 1, false); atualizar(true);
+  let ini = null; try { ini = JSON.parse(localStorage.getItem('cd-inicio') || 'null'); localStorage.removeItem('cd-inicio'); } catch (e) {}
+  const jaTem = !S.exemplo && itensReais() > 0;   // rascunho com produtos não é trocado
+  if (ini && temTipo(ini.tipo) && !jaTem) {
+    const zapAntes = S.exemplo ? '' : S.whatsapp;
+    S = novo(); S.tipo = ini.tipo; S.nome = (typeof ini.nome === 'string' ? ini.nome : '').trim().slice(0, 60); S.whatsapp = zapAntes; S.horarios = horasPadrao(grupo()); textosAuto(); chaveLogos = ''; salvar();
+  } else ini = null;
+  preencher(); irPara(S.passo || 1, false); atualizar(true); capaPronta();
   medir('criar');
+  if (ini) { medir('tipo'); if (S.nome) { medir('comecou'); setTimeout(() => tentar(5), 250); } else setTimeout(() => $('[data-acao="ir-nome"]').click(), 250); }
   $('#criar').addEventListener('input', () => { mexeu = true; if (S.exemplo) { S.exemplo = false; $('#aviso-ex').hidden = true; if (S.passo === 5) renderProdutos(); } medir('comecou'); }, {once:true});
   modoPagamento();
   girarPalavra(); placeholderIA();
