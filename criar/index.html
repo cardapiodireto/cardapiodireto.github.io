@@ -255,10 +255,11 @@ textarea{resize:vertical;min-height:84px;line-height:1.45}
 .pedido-ia{margin:0 0 22px;padding:16px;border-radius:16px;background:var(--suave)}.pedido-ia label{display:block;font-weight:700;margin-bottom:8px}.pedido-ia label small{font-weight:500;color:var(--sub)}.pedido-ia textarea{background:var(--card)}
 @keyframes gira{to{transform:rotate(360deg)}}
 .acomp .editar{margin-top:16px;padding:14px;border-radius:14px;background:var(--suave);text-align:left;font-size:14px}.acomp .editar p{margin:4px 0 10px}.acomp .editar input{font-size:13px;padding:9px 11px;margin-bottom:8px}.acomp .editar .btn{width:100%}.acomp .editar .aviso{font-size:12.5px;margin:10px 0 0}.acomp .editar .aviso b{color:var(--ink)}
-html:not(.edicao) .so-ed,html.edicao .so-novo{display:none!important}
+html:not(.edicao) .so-ed,html.edicao .so-novo,html:not(.ed-paga) .so-paga,html.ed-paga .so-gratis{display:none!important}
 .ed-topo{padding:26px 0 14px}.ed-topo h1{font-size:clamp(26px,4vw,40px);font-weight:800;overflow-wrap:anywhere}.ed-topo p{color:var(--sub);margin-top:8px;max-width:62ch}.ed-topo a{font-weight:700;color:var(--marca-esc)}
 .textos{margin:0 0 22px;padding:16px;border-radius:16px;background:var(--suave);scroll-margin-top:76px}.textos summary{font-weight:700;cursor:pointer}.textos input,.textos textarea{background:var(--card);margin-bottom:6px}.textos textarea{min-height:64px}.textos .gr{margin-top:14px}.textos .gr>b{display:block;font-size:14px;margin-bottom:6px}.textos .par{margin-bottom:8px}.textos .confira{color:var(--erro);font-size:13.5px;font-weight:600;margin-top:8px}
 .salvar-ed{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;background:var(--ink);color:#fff}.salvar-ed small{font-size:13.5px;opacity:.8;flex:1 1 220px}
+.mudou{margin:0 0 12px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--linha);background:var(--card);font-size:14.5px}.mudou b{display:block;margin-bottom:8px}.mudou ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.mudou li{padding:5px 11px;border-radius:99px;background:var(--suave);font-weight:600;font-size:13.5px}.mudou p{margin:0;color:var(--sub)}
 footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 @media (max-width:1020px){
   .wiz{grid-template-columns:1fr}
@@ -493,10 +494,10 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
 <body>
 <nav class="topo"><div class="c">
   <a class="marca" href="https://cardapiodireto.github.io/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
-  <button class="btn b-sec b-mini so-novo" data-acao="recomecar">Recomeçar</button><button class="btn b-marca b-mini so-ed" data-acao="salvar-loja">Salvar</button>
+  <button class="btn b-sec b-mini so-novo" data-acao="recomecar">Recomeçar</button><button class="btn b-marca b-mini so-ed" data-acao="salvar-loja"><span class="so-gratis">Salvar</span><span class="so-paga">Conferir e publicar</span></button>
 </div></nav>
 
-<header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Editar a loja</h1><p>Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>. Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
+<header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Ajustes da loja</h1><p><span class="so-gratis">Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>.</span><span class="so-paga">Mude tudo o que quiser e veja ao vivo, sem pagar nada. No fim, a manutenção custa <b>R$ 79 uma vez só</b>, com todas as mudanças juntas.</span> Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
 <header class="hero so-novo"><div class="c">
     <div class="faixa-cupom" id="faixa-cupom" hidden></div>
   <div>
@@ -627,7 +628,7 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
               <h3 style="font-size:24px" id="card-tit">Seu cardápio digital</h3>
               <ul class="lista-ok" id="card-lista"></ul>
               <div class="zap-prev" id="zap-prev" aria-label="Como o link aparece no WhatsApp"></div>
-              <div class="ctas" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn b-marca b-mini" href="#levar"><span class="so-novo">Escolher e publicar ↓</span><span class="so-ed">Salvar ↓</span></a><button class="btn b-sec b-mini" data-acao="aba" data-aba="site">Ver o site →</button><button class="btn b-sec b-mini" data-acao="aba" data-aba="logo">Ver a logo →</button></div>
+              <div class="ctas" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn b-marca b-mini" href="#levar"><span class="so-novo">Escolher e publicar ↓</span><span class="so-ed"><span class="so-gratis">Salvar ↓</span><span class="so-paga">Conferir e pagar ↓</span></span></a><button class="btn b-sec b-mini" data-acao="aba" data-aba="site">Ver o site →</button><button class="btn b-sec b-mini" data-acao="aba" data-aba="logo">Ver a logo →</button></div>
             </div>
             <div><div class="cel-palco" id="palco-res"><div class="cel"><div class="tela"><div class="cel-status" aria-hidden="true"><span class="hora">9:41</span><i class="ilha"></i><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.2a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.2" fill="#fff" stroke="none"/></svg><svg viewBox="0 0 26 12"><rect x=".75" y=".75" width="21.5" height="10.5" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.6" fill="#fff"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#fff" fill-opacity=".45"/></svg></span></div><iframe id="res-cardapio" title="Prévia do cardápio" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div></div></div><p class="leg">Pode clicar: <b>é o cardápio funcionando</b></p></div>
           </div>
@@ -646,7 +647,7 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
 
         <div class="levar" id="levar" style="scroll-margin-top:76px">
           <details class="textos so-ed" id="textos-site"><summary>✨ Textos do site: diferenciais, perguntas e convite</summary><p class="dica">A IA escreveu estes textos quando a loja foi publicada. Se algo mudou, corrija aqui. Pra tirar um texto, apague.</p><p class="confira" id="textos-aviso"></p><div id="textos-campos"></div></details>
-          <div class="so-ed"><div class="salvar-ed"><small>Sem custo. As mudanças aparecem no mesmo endereço, e o QR code continua valendo.</small><button class="btn b-marca" data-acao="salvar-loja">Salvar e atualizar a loja</button></div></div>
+          <div class="so-ed"><div class="mudou so-paga" id="mudou"></div><div class="salvar-ed"><small><span class="so-gratis">Sem custo.</span><span class="so-paga">Um pagamento só, por Pix ou cartão no Mercado Pago. Vale por todas as mudanças desta vez.</span> As mudanças aparecem no mesmo endereço, e o QR code continua valendo.</small><button class="btn b-marca" data-acao="salvar-loja"><span class="so-gratis">Salvar e atualizar a loja</span><span class="so-paga">🔒 Pagar R$ 79 e atualizar</span></button></div></div>
           <div class="so-novo">
           <div class="falta" id="falta" hidden></div>
           <h3>Escolha o que você quer levar</h3>
@@ -657,7 +658,7 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
           <ul class="confia" aria-label="Antes de pagar">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Você só paga depois de ver a loja pronta e funcionando.</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Você paga no site do Mercado Pago, por Pix ou cartão. A gente só recebe a confirmação do pagamento, nunca os dados do seu cartão.</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Depois de pagar, a loja vai pro ar em poucos minutos e você recebe um link só seu pra mudar preços e itens quando quiser.</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Depois de pagar, a loja vai pro ar em poucos minutos. Se precisar mudar algo mais tarde, você ajusta pelo seu link e a manutenção custa R$ 79 por vez.</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Em vez de depoimento, você testa tudo antes: faça um pedido de teste na prévia.</li>
           </ul>
           <p class="priv">Na página da loja ficam públicos o nome, o WhatsApp, o endereço, o Instagram, os produtos e as fotos, e ela pode aparecer no Google. Ao mandar logo e fotos, você confirma que pode usá-las.</p>
@@ -684,10 +685,10 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
 <div class="barra-pagar so-novo" id="barra-pagar" aria-hidden="true"><div class="v"><small id="bp-qtd">Nada escolhido</small><b id="bp-val">R$ 0,00</b></div><button class="btn b-marca" data-acao="ir-pagar" tabindex="-1">Escolher e pagar</button></div>
 <button class="btn b-pri ver-prev" data-acao="ver-prev" id="ver-prev"><span class="av" id="ver-av" aria-hidden="true"></span>Ver a minha loja<i class="ponto"></i></button>
 </main>
-<footer>Cardápio Direto.<br><span class="so-novo">Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga. Aí guardamos os dados da loja (nome, WhatsApp, endereço, produtos, fotos e logo) pra montar a página e pra você poder editar depois. <b>Na página publicada ficam públicos</b> o nome, o WhatsApp, o endereço, o Instagram, os produtos e as fotos, e a página da loja pode aparecer no Google e em outras buscas. Os textos da loja, sem o WhatsApp, passam por uma IA (Anthropic) pra serem revisados. O pagamento é feito no Mercado Pago: nós não vemos nem guardamos dados de cartão, só o valor e o número do pagamento. Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é. Pra apagar o rascunho deste navegador, toque em "Recomeçar".</span><span class="so-ed">Privacidade: nesta página, as suas mudanças só vão pro nosso servidor quando você salva. Nada fica guardado neste navegador.</span></footer>
+<footer>Cardápio Direto.<br><span class="so-novo">Privacidade: o que você preenche fica guardado neste navegador e só vai pro nosso servidor quando você paga. Aí guardamos os dados da loja (nome, WhatsApp, endereço, produtos, fotos e logo) pra montar a página e pra você poder editar depois. <b>Na página publicada ficam públicos</b> o nome, o WhatsApp, o endereço, o Instagram, os produtos e as fotos, e a página da loja pode aparecer no Google e em outras buscas. Os textos da loja, sem o WhatsApp, passam por uma IA (Anthropic) pra serem revisados. O pagamento é feito no Mercado Pago: nós não vemos nem guardamos dados de cartão, só o valor e o número do pagamento. Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é. Pra apagar o rascunho deste navegador, toque em "Recomeçar".</span><span class="so-ed">Privacidade: nesta página, as suas mudanças só vão pro nosso servidor quando você toca em <span class="so-gratis">salvar. Nada fica guardado neste navegador.</span><span class="so-paga">pagar. Aí elas ficam guardadas lá até o pagamento (por até 15 dias), e este navegador guarda o seu link de ajustes, pra você poder voltar.</span></span></footer>
 <input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <div class="toast" id="toast"></div>
-<div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><div class="editar" id="ac-editar" hidden><b>✏️ Guarde o seu link de edição</b><p id="ac-editar-txt"></p><input type="text" id="ac-editar-link" readonly aria-label="Link de edição da loja"><button type="button" class="btn b-pri b-mini" id="ac-editar-bt" data-acao="copiar-edicao">Copiar o link de edição</button><p class="aviso" id="ac-editar-aviso"><b>Quem tiver este link consegue mudar a sua loja, então não divulgue.</b> Se você perder, não dá pra gerar outro. Mande pra você mesmo no WhatsApp ou salve nas suas anotações.</p></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
+<div class="acomp" id="acomp" role="dialog" aria-modal="true" aria-labelledby="ac-tit"><div class="bx"><div class="sp" id="ac-sp"></div><div class="ok" id="ac-ok" hidden>🎉</div><h3 id="ac-tit">Confirmando o pagamento...</h3><p id="ac-txt"></p><div class="links" id="ac-links"></div><div class="editar" id="ac-editar" hidden><b>🔧 Guarde o seu link de ajustes</b><p id="ac-editar-txt"></p><input type="text" id="ac-editar-link" readonly aria-label="Link de ajustes da loja"><button type="button" class="btn b-pri b-mini" id="ac-editar-bt" data-acao="copiar-edicao">Copiar o link de ajustes</button><p class="aviso" id="ac-editar-aviso"><b>Quem tiver este link consegue mudar a sua loja, então não divulgue.</b> Se você perder, não dá pra gerar outro. Mande pra você mesmo no WhatsApp ou salve nas suas anotações.</p></div><p class="nota-ia" id="ac-nota" hidden></p><div class="dom" id="ac-dom" hidden><b>🌐 Dica: tenha um domínio próprio</b><p>Um endereço como <strong id="ac-dom-nome">sualoja.com.br</strong> deixa o seu site mais profissional e fácil de lembrar. Registre o seu no Registro.br (o .com.br sai por cerca de R$ 40 por ano) e use o redirecionamento de domínio pra apontar pro link do site.</p><a class="btn b-sec b-mini" id="ac-dom-link" href="https://registro.br/" target="_blank" rel="noopener">Ver se o domínio está livre</a></div><p class="cod" id="ac-cod"></p><button class="btn b-sec b-mini" id="ac-fechar" data-acao="fechar-acomp" hidden style="margin-top:14px">Fechar</button></div></div>
 <div class="gerando" id="gerando"><div class="bx"><div class="sp"></div><p>Montando a sua loja...</p><small id="ger-txt">Cardápio, site e logo</small><ul class="ger-lista" id="ger-lista"></ul><div class="ger-barra" id="ger-barra"><i></i></div></div></div>
 
 <script>
@@ -1562,13 +1563,13 @@ function renderResultado() {
     exemplo ? `<span><b>Itens de exemplo.</b> Volte na etapa 4 pra colocar os seus.</span>` : `<span><b>${n} ${ser ? 'serviços' : 'itens'}</b> em ${cats.length} ${cats.length > 1 ? 'categorias' : 'categoria'}${cats.some(c => c.itens.some(i => i.img)) ? ', com foto do lado' : ''}.</span>`,
     `<span><b>${ser ? 'Pedido de agendamento' : 'Pedido'} pronto no WhatsApp</b>${d.whatsapp ? '' : ' (falta o número na etapa 2)'}: o cliente escolhe e a mensagem chega organizada.</span>`,
     `<span><b>Link e QR code</b> pra pôr na bio do Instagram, no balcão e nas embalagens.</span>`,
-    `<span><b>Sem comissão e sem mensalidade.</b> Você paga uma vez só.</span>`,
-    `<span><b>Mudou o preço?</b> Depois de publicar, você recebe um link só seu pra mudar preços, itens, horários e fotos.</span>`
-  ].slice(0, ED ? 4 : 5).map(t => `<li>${t}</li>`).join('');
+    `<span><b>Sem comissão e sem mensalidade.</b> A loja você paga uma vez só.</span>`,
+    `<span><b>Mudou algo depois?</b> Você ajusta preços, itens, horários e fotos pelo seu link. A manutenção custa R$ 79 por vez, sem mensalidade.</span>`
+  ].slice(0, ED ? 3 : 5).map(t => `<li>${t}</li>`).join('');
   $('#res-cardapio').srcdoc = montarCardapio(d);
   $('#res-site').srcdoc = montarSite();
   $('#site-url').textContent = slug(S.nome) + '.com.br';
-  renderLogos(); renderProdutos(); renderFalta(); renderOg();
+  renderLogos(); renderProdutos(); renderFalta(); renderOg(); renderMudancas();
 }
 
 /* ---------- navegação ---------- */
@@ -1916,7 +1917,8 @@ document.addEventListener('click', e => {
     case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); renderFalta(); break;
     case 'cupom': aplicarCupom($('#f-cupom').value, true); break;
     case 'pedir': pagar(); break;
-    case 'fechar-acomp': clearTimeout(tAcomp); $('#acomp').classList.remove('on'); break;
+    case 'fechar-acomp': clearTimeout(tAcomp); if (/[?&]manutencao=/.test(location.search)) { location.href = '../ajustes/'; break; }   // quem veio pagar a manutenção não volta pra tela de compra
+      $('#acomp').classList.remove('on'); break;
     case 'salvar-loja': salvarLoja(); break;
     case 'copiar-edicao': copiarEdicao(); break;
     case 'recomecar': if (!ED && confirm('Apagar tudo e começar do zero?')) { localStorage.removeItem(CHAVE); document.documentElement.classList.remove('pago-cardapio', 'pago-site', 'pago-logo'); S = novo(); marcarCupomTeste(); chaveLogos = ''; descAntes = ''; preencher(); irPara(1); atualizar(true); marcarRascunho(); } break;
@@ -1978,7 +1980,7 @@ async function copiarEdicao() {
   const i = $('#ac-editar-link');
   try { await navigator.clipboard.writeText(i.value); }
   catch (e) { i.focus(); i.select(); i.setSelectionRange(0, i.value.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} if (!ok) { toast('Segure o dedo no link pra copiar'); return; } }
-  toast('Link de edição copiado'); esquecerPedido((i.value.split('#editar=')[1] || '').slice(0, 36));
+  toast('Link de ajustes copiado'); esquecerPedido((i.value.split('#editar=')[1] || '').slice(0, 36));
 }
 function avisoPedir(txt) { $('#erro-pagar').textContent = txt; }
 async function pagar() {
@@ -2037,7 +2039,7 @@ function renderAcomp(id, j) {
   }
   const EB = $('#ac-editar'), le = pronto ? linkEdicao(id) : '';
   EB.hidden = !pronto; $('#ac-editar-link').value = le; $('#ac-editar-link').hidden = !le; $('#ac-editar-aviso').hidden = !le; $('#ac-editar-bt').style.display = le ? '' : 'none';
-  $('#ac-editar-txt').textContent = le ? 'É com ele que você muda preços, itens, horários e fotos quando quiser, sem pagar de novo.'
+  $('#ac-editar-txt').textContent = le ? 'É com ele que você muda preços, itens, horários e fotos. ' + (j.precoMudanca ? `Você vê tudo antes, e cada manutenção custa ${brl(j.precoMudanca)}, com todas as mudanças juntas.` : 'Pra sua loja, é sem pagar de novo.')
     : 'O link pra mudar preços, itens e fotos ficou no navegador em que você montou a loja. Abra lá a página ' + location.host + location.pathname + ' pra copiar.';
   const N = $('#ac-nota'); N.textContent = pronto && typeof j.nota === 'string' && j.nota ? '✨ Sobre o seu pedido pra IA: ' + j.nota.slice(0, 300) : ''; N.hidden = !N.textContent;
   const dom = $('#ac-dom'); dom.hidden = !(pronto && j.links && linkOk(j.links.site));
@@ -2071,7 +2073,8 @@ function acompanhar(id, pagamento) {
 }
 function modoPagamento() {
   if (!CFG.api) return;
-  const q = new URLSearchParams(location.search), id = q.get('pedido') || '';
+  const q = new URLSearchParams(location.search), id = q.get('pedido') || '', man = q.get('manutencao') || '';
+  if (ID_OK.test(man)) return acompanharManut(man, [q.get('payment_id'), q.get('collection_id')].find(v => /^\d{1,20}$/.test(v || '')) || '');
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
     const pg = [q.get('payment_id'), q.get('collection_id')].find(v => /^\d{1,20}$/.test(v || '')) || '';
     acompanhar(id, pg);
@@ -2083,8 +2086,77 @@ function modoPagamento() {
     .then(j => { if (['pago', 'gerando', 'publicado'].includes(j.estado)) acompanhar(meu, ''); }).catch(() => {});
 }
 
+/* ---------- manutenção paga: a mudança espera o pagamento no servidor ---------- */
+const MANUTS = 'cd-manutencao';   // {loja: manutenção que ainda não foi paga}
+const lerManuts = () => { try { const o = JSON.parse(localStorage.getItem(MANUTS)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+function guardarManut(loja, id, chave) {
+  const o = lerManuts(); if (id) o[loja] = id; else delete o[loja];
+  try {
+    localStorage.setItem(MANUTS, JSON.stringify(o));
+    if (CHAVE_OK.test(chave || '')) localStorage.setItem(CHAVES, JSON.stringify({...lerChaves(), [loja]:chave}));   // pra voltar aos ajustes depois do Mercado Pago
+  } catch (e) {}
+}
+const ESTADOS_M = {
+  aguardando: ['Confirmando o pagamento...', 'Assim que o Mercado Pago confirmar, a sua loja é atualizada. No Pix leva poucos segundos.'],
+  pago: ['Pagamento aprovado!', 'Estamos atualizando a sua loja. Leva cerca de 1 minuto, deixe esta página aberta.'],
+  aplicada: ['Colocando no ar...', 'As mudanças já foram publicadas. O site mostra a versão nova em cerca de 1 minuto.'],
+  demora: ['Mudanças publicadas', 'O site está demorando um pouco mais pra mostrar a versão nova. Não precisa pagar nem mudar nada de novo.'],
+  recusado: ['O pagamento não foi aprovado', 'As suas mudanças estão guardadas. Pode tentar de novo com outro cartão ou com Pix.'],
+  'nao-pagou': ['A manutenção ainda não foi paga', 'As suas mudanças estão guardadas e a loja continua no ar como estava. Se você já pagou no Pix, espere alguns segundos nesta página.'],
+  'valor-errado': ['Precisamos conferir o seu pagamento', 'O valor pago ficou diferente do total. Guarde o código abaixo e fale com a assistente.'],
+  erro: ['A atualização não terminou', 'O seu pagamento e as suas mudanças estão guardados. Guarde o código abaixo e fale com a assistente.'],
+};
+function acompanharManut(id, pagamento) {
+  const inicio = Date.now(), loja = Object.keys(lerManuts()).find(k => lerManuts()[k] === id) || ''; let falhas = 0, antes = '';
+  const mostra = (est, j) => {
+    const chave = est + (j.atualizada ? '1' : ''); if (chave === antes) return; antes = chave;
+    const pronta = est === 'demora' || (est === 'aplicada' && j.atualizada), ruim = ['valor-errado', 'erro'].includes(est), pagar = ['recusado', 'nao-pagou'].includes(est);
+    telaEd(j.atualizada ? 'A sua loja foi atualizada!' : ESTADOS_M[est][0], j.atualizada ? 'O endereço e o QR code são os mesmos. Quem abriu a loja há pouco pode ver a versão antiga por até 10 minutos.' : ESTADOS_M[est][1], {girando:!pronta && !ruim && !pagar, ok:pronta, fechar:pronta || ruim || pagar ? 'Fechar' : ''});
+    if (pronta) { if (loja) guardarManut(loja, ''); [['cardapio', 'Ver o cardápio'], ['site', 'Ver o site'], ['logo', 'Baixar a logo em alta']].forEach(([k, n]) => { if (j.links && linkOk(j.links[k])) botaoEd(n, $('#ac-links').childElementCount ? 'b-sec' : 'b-pri', j.links[k] + '?v=' + j.versao); }); }
+    if (pagar) {
+      if (checkoutOk(j.checkout)) botaoEd('Pagar a manutenção', 'b-pri', () => { location.href = j.checkout; });
+      if (loja && linkEdicao(loja)) botaoEd('Voltar aos ajustes', 'b-sec', () => { location.href = linkEdicao(loja); });
+    }
+    if (ruim) { $('#ac-cod').textContent = 'Código da manutenção: ' + id.slice(0, 8); if (window.abrirAjuda) botaoEd('Falar com a assistente', 'b-pri', () => { $('#acomp').classList.remove('on'); abrirAjuda('Paguei a manutenção ' + id.slice(0, 8) + ' e a loja não foi atualizada. O que eu faço?'); }); }
+  };
+  telaEd(...ESTADOS_M.aguardando, {girando:true});
+  const passo = async () => {
+    let j = null;
+    try {
+      const r = await fetch(`${CFG.api}/api/manutencao/${id}` + (pagamento ? '?pagamento=' + pagamento : ''), {cache:'no-store'});
+      j = await r.json().catch(() => null);
+      if (r.status === 404) j = {estado:'erro'}; else if (!r.ok || !j) throw new Error('status');
+      falhas = 0;
+    } catch (e) { if (++falhas >= 15) { telaEd('Sem conexão com o servidor', 'Confira a internet e abra esta página de novo. As suas mudanças continuam guardadas.', {fechar:'Fechar'}); return; } }
+    if (j) {
+      // voltou do Mercado Pago sem número de pagamento: provavelmente desistiu ou ainda vai pagar o Pix
+      mostra(j.estado === 'aguardando' && !pagamento ? 'nao-pagou' : j.estado === 'aplicada' && !j.atualizada && Date.now() - inicio > 5 * 60e3 ? 'demora' : ESTADOS_M[j.estado] ? j.estado : 'aguardando', j);
+      if ((j.estado === 'aplicada' && j.atualizada) || ['recusado', 'valor-errado', 'erro'].includes(j.estado)) return;
+    }
+    if (Date.now() - inicio < 30 * 60e3 && $('#acomp').classList.contains('on')) tAcomp = setTimeout(passo, 3000);
+  };
+  passo();
+}
+// o que mudou desde a versão publicada, pra pessoa conferir antes de pagar
+function resumoMudancas() {
+  const A = ED.fatos, dif = (...ks) => ks.some(k => JSON.stringify(S[k]) !== JSON.stringify(A[k])), R = [];
+  const itens = s => s.cats.flatMap(c => c.itens.filter(i => (i.nome || '').trim()).map(i => JSON.stringify([c.nome, i.nome, i.preco, i.desc, i.img])));
+  const a = itens(A), n = itens(S), q = Math.max(n.filter(x => !a.includes(x)).length, a.filter(x => !n.includes(x)).length);
+  const s_ = ehServico() ? ['serviço', 'serviços'] : ['item', 'itens'];
+  if (q) R.push(`${q} ${s_[q > 1 ? 1 : 0]}`); else if (dif('cats')) R.push('Ordem ou nome das categorias');
+  [['Nome', ['nome', 'tipo']], ['WhatsApp ou Instagram', ['whatsapp', 'instagram']], ['Endereço', ['endereco', 'bairro', 'cidade']], ['Horários', ['horarios']], ['Entrega', ['delivery', 'retirada', 'taxa']], ['Formas de pagamento', ['pagamentos']],
+   ['Logo', ['logo', 'usarGerada', 'logoModelo']], ['Capa', ['capa']], ['Cor ou letras', ['cor', 'estilo']], ['Banners', ['banners']]].forEach(([t, ks]) => { if (dif(...ks)) R.push(t); });
+  if (dif('slogan', 'descricao') || JSON.stringify(ED.extra) !== ED.textos) R.push('Textos');
+  return R;
+}
+function renderMudancas() {
+  if (!ED || !ED.preco || !ED.fatos) return;
+  const R = resumoMudancas();
+  $('#mudou').innerHTML = R.length ? `<b>O que você mudou desta vez</b><ul>${R.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p>Você ainda não mudou nada. Volte nas etapas e ajuste o que quiser.</p>';
+}
+
 /* ---------- edição da loja publicada (link secreto) ---------- */
-const apiLoja = op => fetch(`${CFG.api}/api/pedidos/${ED.id}/loja`, {cache:'no-store', ...op, headers:{Authorization:'Bearer ' + ED.chave, ...(op && op.headers)}});
+const apiLoja = (op, busca = '') => fetch(`${CFG.api}/api/pedidos/${ED.id}/loja${busca}`, {cache:'no-store', ...op, headers:{Authorization:'Bearer ' + ED.chave, ...(op && op.headers)}});
 const retrato = () => JSON.stringify([{...S, passo:0, maxPasso:0, slogIdx:0}, ED.extra]);   // pra saber se algo mudou
 const mudou = () => !!ED.salvo && retrato() !== ED.salvo;
 // fatos que os textos da IA podem ter citado: se mudarem, a loja precisa reler os textos antes de salvar
@@ -2118,21 +2190,28 @@ function renderTextos() {
 }
 async function abrirEdicao() {
   telaEd('Abrindo a sua loja...', '', {girando:true});
-  const falhou = txt => { telaEd('Não consegui abrir a edição', txt); botaoEd('Tentar de novo', 'b-pri', () => location.reload()); };
-  if (!CFG.api) return falhou('A edição está sendo configurada. Volte daqui a pouco.');
-  if (!ED.id) return falhou('Este link de edição está incompleto. Copie o link inteiro, do começo ao fim, e abra de novo.');
+  const falhou = txt => { telaEd('Não consegui abrir os ajustes', txt); botaoEd('Tentar de novo', 'b-pri', () => location.reload()); };
+  if (!CFG.api) return falhou('Os ajustes estão sendo configurados. Volte daqui a pouco.');
+  if (!ED.id) return falhou('Este link de ajustes está incompleto. Copie o link inteiro, do começo ao fim, e abra de novo.');
   let j;
   try {
-    const r = await apiLoja(); j = await r.json().catch(() => ({}));
+    const pend = lerManuts()[ED.id];
+    const r = await apiLoja({}, ID_OK.test(pend || '') ? '?manutencao=' + pend : ''); j = await r.json().catch(() => ({}));
     if (!r.ok || !j.loja) return falhou(j.erro || 'O servidor não respondeu. Tente de novo em instantes.');
   } catch (e) { return falhou('Sem conexão com o servidor. Confira a internet e tente de novo.'); }
   S = sanear(j.loja); S.leva = Object.fromEntries(['cardapio', 'site', 'logo'].map(k => [k, j.leva.includes(k)]));
   S.maxPasso = 5;
   ED.versao = j.versao; ED.extra = j.extra ? extraOk(j.extra) : null; ED.logo = imgOk(j.logo); ED.links = j.links;
+  ED.preco = Number(j.preco) > 0 ? Number(j.preco) : 0; document.documentElement.classList.toggle('ed-paga', !!ED.preco);
   marcarSalvo();
+  if (j.pendente && j.pendente.loja) {   // foi pagar e voltou: continua de onde parou
+    const leva = S.leva; S = sanear(j.pendente.loja); S.leva = leva; S.maxPasso = 5;
+    if (ED.extra && j.pendente.extra) ED.extra = extraOk({...ED.extra, ...extraOk(j.pendente.extra), vitrine:ED.extra.vitrine});
+    setTimeout(() => toast('Recuperamos as mudanças que você ainda não pagou'), 900);
+  } else if (ED.preco) guardarManut(ED.id, '');
   const ver = j.links && (j.links.cardapio || j.links.site);
   if (linkOk(ver)) $('#ed-ver').href = ver; else $('#ed-ver').style.display = 'none';
-  $('#ed-nome').textContent = 'Editar: ' + S.nome.trim(); document.title = 'Editar ' + S.nome.trim() + ' · Cardápio Direto';
+  $('#ed-nome').textContent = 'Ajustes: ' + S.nome.trim(); document.title = 'Ajustes de ' + S.nome.trim() + ' · Cardápio Direto';
   const tem = ['cardapio', 'site', 'logo'].filter(k => S.leva[k]);   // só mostra o que foi comprado
   $$('[data-acao="aba"]').forEach(b => { if (!S.leva[b.dataset.aba]) b.style.display = 'none'; });
   if (tem.length < 2) $('#abas').style.display = 'none';
@@ -2146,13 +2225,14 @@ async function salvarLoja() {
   const e = validar(2); if (e) return aviso(e[0], e[1]);
   if ((S.leva.cardapio || S.leva.site) && categorias().exemplo) return aviso(4, `A loja precisa de pelo menos um ${ehServico() ? 'serviço' : 'produto'} com nome.`);
   if (!mudou()) { toast('Nada mudou ainda'); return; }
+  if (ED.preco && S.passo !== 5) { irPara(5, false); $('#levar').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); return; }   // confere antes de pagar
   const fatos = FATOS.filter(([, ks]) => ks.some(k => JSON.stringify(S[k]) !== JSON.stringify(ED.fatos[k]))).map(f => f[0]);
   if (fatos.length && temTextos() && !ED.avisou && JSON.stringify(ED.extra) === ED.textos) {
     ED.avisou = true; irPara(5, false);
     const t = $('#textos-site'); t.open = true; t.scrollIntoView({behavior:'smooth', block:'start'});
-    $('#textos-aviso').textContent = `Você mudou ${fatos.join(' e ')}. Confira se estes textos continuam certos e toque em salvar de novo.`; return;
+    $('#textos-aviso').textContent = `Você mudou ${fatos.join(' e ')}. Confira se estes textos continuam certos e toque ${ED.preco ? 'no botão' : 'em salvar'} de novo.`; return;
   }
-  telaEd('Salvando...', 'Não feche esta página.', {girando:true});
+  if (ED.preco) telaEd('Preparando o pagamento...', 'Você vai pra página segura do Mercado Pago.', {girando:true}); else telaEd('Salvando...', 'Não feche esta página.', {girando:true});
   let j;
   try {
     await gerarLogos();
@@ -2160,11 +2240,12 @@ async function salvarLoja() {
     const L2 = outraLogo ? (await desenharLogos(2048))[S.logoModelo] || {} : {}, alta = L2.url || '';
     const r = await apiLoja({method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({loja:S, logo:logoAtual(), logoAlta:alta, logoPerfil:L2.perfil || '', og:await desenharOg(), icones:await desenharIcones(), extra:ED.extra, versao:ED.versao})});
     j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.versao) return telaEd('As mudanças não foram salvas', j.erro || 'O servidor não respondeu. Tente de novo em instantes.', {fechar:'Voltar'});
+    if (r.ok && ED.preco && checkoutOk(j.checkout) && ID_OK.test(j.manutencao || '')) { guardarManut(ED.id, j.manutencao, ED.chave); ED.indo = true; location.href = j.checkout; return; }
+    if (!r.ok || !j.versao) return telaEd(ED.preco ? 'Não consegui abrir o pagamento' : 'As mudanças não foram salvas', j.erro || 'O servidor não respondeu. Tente de novo em instantes.', {fechar:'Voltar'});
   } catch (err) { return telaEd('As mudanças não foram salvas', 'Sem conexão com o servidor. Confira a internet e tente de novo.', {fechar:'Voltar'}); }
   ED.versao = j.versao; ED.links = j.links; ED.extra = j.extra ? extraOk(j.extra) : null;
   marcarSalvo();
-  renderTextos(); $('#ed-nome').textContent = 'Editar: ' + S.nome.trim();
+  renderTextos(); $('#ed-nome').textContent = 'Ajustes: ' + S.nome.trim();
   telaEd('Mudanças salvas!', 'Agora é só esperar o site mostrar a versão nova. Leva cerca de 1 minuto.', {girando:true, fechar:'Fechar'});
   esperarVersao(j.versao);
 }
@@ -2217,9 +2298,10 @@ function placeholderIA() {
 }
 
 renderFixos();
-window.addEventListener('hashchange', () => { if (location.hash.startsWith('#editar')) location.reload(); });   // colou o link de edição com esta página já aberta
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#editar')) location.reload(); });   // colou o link de ajustes com esta página já aberta
+window.addEventListener('pageshow', e => { if (!e.persisted) return; $('#gerando').classList.remove('on'); if (ED) { ED.indo = false; $('#acomp').classList.remove('on'); } });   // voltou do Mercado Pago pelo botão do navegador
 if (ED) {
-  window.addEventListener('beforeunload', e => { if (mudou()) e.preventDefault(); });
+  window.addEventListener('beforeunload', e => { if (!ED.indo && mudou()) e.preventDefault(); });
   $('#mais-txt').open = $('#mais-end').open = true;
   abrirEdicao();
 } else {
@@ -2243,10 +2325,10 @@ if (ED) {
   if (cupomIni) aplicarCupom(cupomIni, false);
 }
 </script>
-<script>/* Balão "Dúvidas?" com a assistente (IA) do Cardápio Direto. Usado na vitrine e na página /criar/.
-   Fonte: template/ajuda.js. O gerar.py põe este código dentro das duas páginas e troca o endereço do servidor. */
+<script>/* Assistente (IA) do Cardápio Direto. Na página Ajuda (#ajuda-aqui) ela já vem aberta; no /criar/ é o balão "Dúvidas?".
+   Fonte: template/ajuda.js. O gerar.py põe este código dentro das páginas e troca o endereço do servidor. */
 (function (api) {
-  const botoes = document.querySelectorAll('.js-ajuda');
+  const botoes = document.querySelectorAll('.js-ajuda'), lugar = document.getElementById('ajuda-aqui');
   if (!api) { botoes.forEach(b => b.remove()); return; }
   const css = document.createElement('style');
   css.textContent = `
@@ -2274,7 +2356,9 @@ if (ED) {
 .aj-form button{border:0;border-radius:12px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;background:var(--marca,#e85d04);color:#fff;cursor:pointer}
 .aj-form button:disabled{opacity:.5;cursor:default}
 .aj-pe{font-size:11.5px;color:var(--sub,#5f5a54);text-align:center;padding:0 12px 10px}
-@media (max-width:520px){.aj-bt{padding:12px 14px;font-size:18px}.aj-bt .aj-t{display:none}.aj{left:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}`;
+.aj.fixa{position:static;z-index:auto;width:100%;height:min(470px,72vh);box-shadow:0 24px 50px -34px rgba(0,0,0,.45);border-radius:24px}
+.aj.fixa .aj-top button{display:none}
+@media (max-width:520px){.aj.fixa{height:480px}.aj:not(.fixa){left:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}.aj-bt{padding:12px 14px;font-size:18px}.aj-bt .aj-t{display:none}}`;
   document.head.append(css);
 
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -2287,24 +2371,24 @@ if (ED) {
   const msgs = el('div', 'aj-msgs'); msgs.setAttribute('aria-live', 'polite');
   const sug = el('div', 'aj-sug');
   const form = el('form', 'aj-form'), campo = el('textarea'), enviar = el('button', '', 'Enviar');
-  campo.maxLength = 600; campo.placeholder = 'Escreva a sua dúvida...'; campo.setAttribute('aria-label', 'Sua dúvida'); enviar.type = 'submit';
+  campo.maxLength = 600; campo.placeholder = 'Escreva aqui...'; campo.setAttribute('aria-label', 'Sua dúvida'); enviar.type = 'submit';
   form.append(campo, enviar);
   caixa.append(topo, msgs, sug, form, el('p', 'aj-pe', 'Respostas geradas por IA podem ter erros. Não mande senhas nem dados de cartão.'));
-  document.body.append(bt, caixa);
+  if (lugar) { caixa.className = 'aj on fixa'; caixa.setAttribute('role', 'region'); lugar.append(caixa); } else document.body.append(bt, caixa);
 
   const conversa = [];
   let ocupado = false;
   const rolar = () => { msgs.scrollTop = msgs.scrollHeight; };
   const fala = (txt, quem) => { msgs.append(el('div', 'aj-m ' + quem, txt)); rolar(); };
-  fala('Oi! Sou a assistente do Cardápio Direto. Posso tirar dúvidas sobre o cardápio digital, o site, a logo, os preços e o pagamento.', 'ia');
-  ['Quanto custa?', 'Como funciona o pagamento?', 'Preciso de um domínio?', 'Em quanto tempo fica pronto?'].forEach(q => {
+  fala(lugar ? 'Oi! Sou a assistente do Cardápio Direto. O que você quer saber?' : 'Oi! Sou a assistente do Cardápio Direto. Posso tirar dúvidas sobre o cardápio digital, o site, a logo, os preços, o pagamento e os ajustes da loja.', 'ia');
+  (lugar ? ['Quanto custa?', 'Como mudo um preço da loja?', 'Perdi o meu link de ajustes', 'Em quanto tempo fica pronto?'] : ['Quanto custa?', 'Como funciona o pagamento?', 'Preciso de um domínio?', 'Em quanto tempo fica pronto?']).forEach(q => {
     const b = el('button', '', q); b.type = 'button'; b.onclick = () => perguntar(q); sug.append(b);
   });
 
   async function perguntar(txt) {
     txt = String(txt || '').trim().slice(0, 600);
     if (!txt || ocupado) return;
-    ocupado = true; enviar.disabled = true; sug.remove();
+    ocupado = true; enviar.disabled = true; sug.remove(); if (lugar && window.medir) medir('ajuda');
     fala(txt, 'eu'); conversa.push({role:'user', content:txt});
     const dig = el('div', 'aj-dig'); dig.append(el('span'), el('span'), el('span')); msgs.append(dig); rolar();
     try {
@@ -2320,12 +2404,12 @@ if (ED) {
       dig.remove(); ocupado = false; enviar.disabled = false;
     }
   }
-  const abrir = txt => { if (window.medir) medir('ajuda'); caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
+  const abrir = txt => { if (lugar) { caixa.scrollIntoView({block:'center'}); if (txt) perguntar(txt); else campo.focus({preventScroll:true}); return; } if (window.medir) medir('ajuda'); caixa.classList.add('on'); bt.hidden = true; if (txt) perguntar(txt); else campo.focus(); };
   const fecharCaixa = () => { caixa.classList.remove('on'); bt.hidden = false; };
   bt.onclick = () => abrir();
   fechar.onclick = fecharCaixa;
   botoes.forEach(b => b.addEventListener('click', () => abrir()));
-  caixa.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCaixa(); });
+  caixa.addEventListener('keydown', e => { if (e.key === 'Escape' && !lugar) fecharCaixa(); });
   form.addEventListener('submit', e => { e.preventDefault(); const t = campo.value; campo.value = ''; perguntar(t); });
   campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   window.abrirAjuda = abrir;

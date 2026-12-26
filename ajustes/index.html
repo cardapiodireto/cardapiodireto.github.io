@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://cardapio-direto.cardapio-direto-servidor.workers.dev; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ajustes da loja · Cardápio Direto</title>
+<meta name="description" content="Mude preços, itens, fotos e horários da sua loja e veja tudo ao vivo antes de pagar. Manutenção por R$ 79 por vez, sem mensalidade.">
+<link rel="canonical" href="https://cardapiodireto.github.io/ajustes/">
+<meta property="og:title" content="Ajustes da loja · Cardápio Direto">
+<meta property="og:description" content="Mude preços, itens, fotos e horários da sua loja e veja tudo ao vivo antes de pagar. Manutenção por R$ 79 por vez, sem mensalidade.">
+<meta property="og:image" content="https://cardapiodireto.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d04'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Estilo comum da página inicial, de Ajustes e de Ajuda. O gerar.py põe dentro de cada página. */
+:root{--bg:#faf7f2;--card:#fff;--ink:#1a1a1a;--sub:#5f5a54;--linha:#e8e2d9;--marca:#e85d04;--marca-esc:#c24d03;--zap:#1faa59;--suave:#f3ece2}
+@media (prefers-color-scheme:dark){:root{--bg:#141210;--card:#1e1b18;--ink:#f5f1ea;--sub:#b3aba0;--linha:#2f2a25;--marca-esc:#ff8a3d;--suave:#24201c}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:76px}
+body{overflow-x:clip;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+.c{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:14px 20px;border-radius:14px;font-size:15.5px;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:19px;height:19px}
+.b-zap{background:var(--zap);color:#fff}
+.b-zap:hover{background:#18924b}
+.b-sec{background:var(--card);border:1.5px solid var(--linha)}
+.b-sec:hover{border-color:var(--ink)}
+/* menu: no computador fica numa linha; no celular vira duas, e ao rolar só as abas ficam presas no topo */
+.menu{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.menu .c{display:flex;align-items:center;gap:20px;height:62px}
+.marca{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;white-space:nowrap}
+.marca i{width:28px;height:28px;border-radius:8px;background:var(--marca);display:grid;place-items:center}
+.marca i svg{width:16px;height:16px}
+.menu .btn{padding:9px 14px;font-size:14px;white-space:nowrap}
+.menu .curto{display:none}
+.abas-site{display:flex;gap:4px;margin:0 auto}
+.abas-site a{padding:9px 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--sub)}
+.abas-site a:hover{color:var(--ink);background:var(--suave)}
+.abas-site a.on{color:var(--ink);background:var(--suave)}
+@media (max-width:720px){
+  html{scroll-padding-top:60px}
+  .menu{top:-54px}
+  .menu .c{flex-wrap:wrap;gap:0 12px;height:auto;justify-content:space-between}
+  .menu .marca,.menu .btn{margin:9px 0}
+  .menu .marca{font-size:17px;height:36px}
+  .menu .btn{height:36px;padding:0 12px}
+  .menu .longo{display:none}.menu .curto{display:inline}
+  .abas-site{order:3;width:calc(100% + 32px);margin:0 -16px;gap:0;border-top:1px solid var(--linha)}
+  .abas-site a{flex:1;text-align:center;padding:11px 2px 9px;border-radius:0;font-size:14.5px;border-bottom:3px solid transparent}
+  .abas-site a.on{background:none;color:var(--ink);border-bottom-color:var(--marca)}
+}
+@media (max-width:350px){.menu .marca{font-size:14.5px;gap:6px}.marca i{width:24px;height:24px}.menu .btn{padding:0 9px;font-size:12.5px}.abas-site a{font-size:13.5px}}
+section{padding:60px 0;border-top:1px solid var(--linha)}
+.tit{max-width:640px;margin-bottom:26px}
+.tit h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.tit p{color:var(--sub);font-size:17px;margin-top:10px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.passo{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:22px}
+.passo .n{width:34px;height:34px;border-radius:10px;background:var(--marca);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.passo h3{font-size:20px;margin-bottom:6px}
+.passo p{color:var(--sub);font-size:15px}
+details{background:var(--card);border:1px solid var(--linha);border-radius:16px;margin-bottom:10px}
+summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:17px 20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--marca)}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);padding:0 20px 18px;font-size:15px}
+.topo-p{padding:44px 0 34px}
+.topo-p h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:18ch}
+.topo-p>.c>p{color:var(--sub);font-size:clamp(16px,2vw,18.5px);margin-top:12px;max-width:56ch}
+.link{font-weight:700;color:var(--marca-esc);text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--linha);font-size:14px;color:var(--sub);padding:34px 0 48px}
+.rod{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.rod b{color:var(--ink);font-size:16px}.rod p{max-width:38ch;margin-top:4px}
+.rod-l{display:grid;grid-template-columns:auto auto;gap:8px 28px;align-content:start;font-weight:600}
+.rod-l a:hover{color:var(--ink)}
+.rod-p{max-width:1080px;margin:22px auto 0;padding:0 16px;font-size:12.5px}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+@media (max-width:560px){section{padding:44px 0}.topo-p{padding:26px 0 22px}body{padding-bottom:64px}.passo{display:grid;grid-template-columns:34px 1fr;gap:2px 14px;padding:18px}.passo .n{grid-row:1/3;margin:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.abre{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.preco-m{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.preco-m b{white-space:nowrap;font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.preco-m span{color:var(--sub);font-size:15px;max-width:26ch;line-height:1.35}
+.cx{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:24px;box-shadow:0 24px 50px -34px rgba(0,0,0,.4)}
+.cx h2{font-size:23px;margin-bottom:14px}
+.cx label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.cx input{width:100%;font:500 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--linha);border-radius:14px;padding:14px;outline:0}
+.cx input:focus{border-color:var(--marca)}
+.cx form .btn{width:100%;margin-top:10px;border:0;font-family:inherit;cursor:pointer}
+.cx .erro{color:#c0392b;font-size:14px;font-weight:600;margin-top:10px}.cx .erro:empty{display:none}
+@media (prefers-color-scheme:dark){.cx .erro{color:#ff8f80}}
+.cx .dica{color:var(--sub);font-size:14px;margin-top:12px}
+#minhas{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--linha)}#minhas[hidden]{display:none}
+.loja-l{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--suave);margin-top:8px}
+.loja-l b{font-size:16px;overflow-wrap:anywhere}.loja-l small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+.loja-l .btn{padding:10px 14px;flex:none}
+.muda{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
+.muda div{padding:16px 0;border-bottom:1px solid var(--linha)}
+.muda b{display:block;font-size:16.5px}.muda span{color:var(--sub);font-size:14.5px}
+.junta{margin-top:26px;font-size:16px}
+.nova{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nova h2{font-size:26px}.nova p{color:var(--sub);margin-top:4px}
+@media (max-width:860px){.abre{grid-template-columns:1fr;gap:26px}.muda{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.muda{gap:0 20px}.nova .btn{width:100%}.cx{padding:18px}}
+</style>
+</head>
+<body>
+<nav class="menu"><div class="c">
+  <a class="marca" href="https://cardapiodireto.github.io/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
+  <div class="abas-site"><a href="https://cardapiodireto.github.io/" data-aba="inicio">Início</a><a href="https://cardapiodireto.github.io/#precos" data-aba="precos">Preços</a><a href="https://cardapiodireto.github.io/ajustes/" data-aba="ajustes" class="on" aria-current="page">Ajustes</a><a href="https://cardapiodireto.github.io/ajuda/" data-aba="ajuda">Ajuda</a></div>
+  <a class="btn b-zap js-criar" href="https://cardapiodireto.github.io/criar/"><span class="longo">Montar a minha loja</span><span class="curto">Montar a minha</span></a>
+</div></nav>
+<header class="topo-p"><div class="c abre">
+  <div>
+    <h1>Ajuste a sua loja quando precisar.</h1>
+    <p style="color:var(--sub);font-size:17.5px;margin-top:12px;max-width:46ch">Mude preços, itens, fotos e horários e veja tudo ao vivo. Você só paga na hora de colocar no ar.</p>
+    <div class="preco-m"><b>R$ 79</b><span>por manutenção, com todas as mudanças juntas. Sem mensalidade.</span></div>
+  </div>
+  <div class="cx">
+    <h2>Abrir a minha loja</h2>
+    <div id="minhas" hidden></div>
+    <form id="abrir" novalidate>
+      <label for="link">Cole o seu link de ajustes</label>
+      <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui">
+      <button class="btn b-zap" type="submit">Abrir os ajustes</button>
+      <p class="erro" id="erro" role="alert"></p>
+    </form>
+    <p class="dica">Você recebeu esse link na tela final da compra. Ele é só seu: quem tiver o link consegue mexer na loja.</p>
+  </div>
+</div></header>
+
+<section><div class="c">
+  <div class="tit"><h2>Como funciona</h2></div>
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><h3>Abra a loja</h3><p>Pelo seu link de ajustes, no celular ou no computador.</p></div>
+    <div class="passo"><div class="n">2</div><h3>Mude e veja</h3><p>Tudo aparece na hora. Enquanto você mexe, a loja continua no ar como está.</p></div>
+    <div class="passo"><div class="n">3</div><h3>Pague e pronto</h3><p>Pix ou cartão. A loja atualiza sozinha em poucos minutos, no mesmo endereço e com o mesmo QR code.</p></div>
+  </div>
+</div></section>
+
+<section><div class="c">
+  <div class="tit"><h2>O que dá pra mudar</h2></div>
+  <div class="muda">
+    <div><b>Preços e itens</b><span>Mudar, tirar e colocar novos</span></div>
+    <div><b>Fotos e banners</b><span>Produtos, capa e promoções</span></div>
+    <div><b>Horários e entrega</b><span>Dias, taxa e pagamento</span></div>
+    <div><b>WhatsApp e endereço</b><span>Pra onde vão os pedidos</span></div>
+    <div><b>Cores, letras e logo</b><span>A cara da loja</span></div>
+    <div><b>Textos</b><span>Frase, apresentação e perguntas</span></div>
+  </div>
+  <p class="junta"><b>Dica:</b> faça todas as mudanças de uma vez. Entra tudo no mesmo pagamento.</p>
+</div></section>
+
+<section><div class="c" style="max-width:760px">
+  <details><summary>Perdi o meu link de ajustes</summary><p>Abra esta página no mesmo celular ou computador, e no mesmo navegador, em que você comprou: a sua loja aparece aqui em cima. Sem isso, não dá pra gerar outro link.</p></details>
+  <details><summary>E se eu mudar tudo e não pagar?</summary><p>Nada muda na sua loja. Se você já tinha tocado em pagar, as mudanças ficam guardadas por até 15 dias, e você continua de onde parou neste mesmo navegador.</p></details>
+  <details><summary>Posso acrescentar o site ou a logo depois?</summary><p>A manutenção muda o que você já comprou. Ela não acrescenta um produto novo.</p></details>
+  <p style="margin-top:18px">Ficou com dúvida? <a class="link" href="https://cardapiodireto.github.io/ajuda/">Pergunte pra nossa IA</a>.</p>
+</div></section>
+
+<section><div class="c nova"><div><h2>Ainda não tem a sua loja?</h2><p>Monte agora e veja pronta antes de pagar.</p></div><a class="btn b-zap" href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a></div></section>
+<footer><div class="c rod">
+  <div><b>Cardápio Direto</b><p>Cardápio digital, site e logo para pequenas lojas. Ribeirão Preto e região, e todo o Brasil pela internet.</p></div>
+  <div class="rod-l"><a href="https://cardapiodireto.github.io/criar/">Montar a minha loja</a><a href="https://cardapiodireto.github.io/#precos">Preços</a><a href="https://cardapiodireto.github.io/ajustes/">Ajustes da loja</a><a href="https://cardapiodireto.github.io/ajuda/">Ajuda</a></div>
+</div><p class="rod-p">Contamos as visitas de forma anônima, sem cookies e sem guardar quem você é.</p></footer>
+<script>
+if (window.top !== window.self) { try { window.top.location.replace(location.href); } catch (e) { document.documentElement.style.display = 'none'; } }
+/* Contador anônimo de etapas: mostra em que ponto as pessoas desistem (visita, /criar/, cada etapa, pagar).
+   Manda só o nome da etapa e de qual anúncio a pessoa veio. Sem cookie, sem nome, sem endereço de internet guardado.
+   Cada etapa conta uma vez por visita. Pra não contar as suas próprias visitas, abra o site uma vez com ?interno=1.
+   Fonte: template/medir.js. O gerar.py põe este código na vitrine e na página /criar/. */
+window.medir = (function (api) {
+  const nada = () => {};
+  if (!api || navigator.webdriver) return nada;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('interno') === '1') localStorage.setItem('cd-interno', '1');
+    if (q.get('interno') === '0') localStorage.removeItem('cd-interno');
+    if (localStorage.getItem('cd-interno')) return nada;
+    let u = (q.get('utm_content') || '').toLowerCase();
+    if (u === 'link_in_bio') u = 'bio';   // marca que o próprio Instagram põe no link do perfil
+    if (/^[a-z0-9-]{1,20}$/.test(u)) sessionStorage.setItem('cd-origem', u);
+    const feitas = new Set(JSON.parse(sessionStorage.getItem('cd-etapas') || '[]'));
+    return etapa => {
+      if (feitas.has(etapa)) return;
+      feitas.add(etapa);
+      try {
+        sessionStorage.setItem('cd-etapas', JSON.stringify([...feitas]));
+        fetch(api + '/api/etapa', {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+          body:JSON.stringify({etapa, origem:sessionStorage.getItem('cd-origem') || 'direto'})}).catch(nada);
+      } catch (e) { /* medir nunca pode atrapalhar a página */ }
+    };
+  } catch (e) { return nada; }
+})("https://cardapio-direto.cardapio-direto-servidor.workers.dev");
+
+medir('ajustes');
+(() => {
+  const API = "https://cardapio-direto.cardapio-direto-servidor.workers.dev", CRIAR = "https://cardapiodireto.github.io/criar/", $ = s => document.querySelector(s);
+  const LINK = /#editar=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.([0-9a-f]{64})(?![0-9a-f])/i;
+  $('#abrir').addEventListener('submit', e => {
+    e.preventDefault();
+    const m = LINK.exec($('#link').value.trim());
+    if (!m) { $('#erro').textContent = $('#link').value.trim() ? 'Este link não está completo. Copie do começo ao fim e cole de novo.' : 'Cole aqui o link que você recebeu na compra.'; $('#link').focus(); return; }
+    location.href = CRIAR + '#editar=' + m[1].toLowerCase() + '.' + m[2].toLowerCase();
+  });
+  $('#link').addEventListener('input', () => { $('#erro').textContent = ''; });
+  // lojas compradas neste navegador: o link de ajustes ficou guardado aqui
+  let ch = {}; try { ch = JSON.parse(localStorage.getItem('cd-edicao')) || {}; } catch (e) {}
+  const ids = Object.keys(ch).filter(id => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id) && /^[0-9a-f]{64}$/.test(ch[id])).slice(-8);
+  if (!API || !ids.length) return;
+  Promise.all(ids.map(id => fetch(API + '/api/pedidos/' + id, {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || j.estado !== 'publicado' || !j.links) return null;
+    const u = Object.values(j.links)[0], pasta = (/\/([a-z0-9-]+)\/(?:site\/|qr\.html|logo\/[\w.]+)?$/.exec(u) || [])[1];
+    return pasta ? {id, pasta} : null;
+  }).catch(() => null))).then(L => {
+    L = L.filter(Boolean); if (!L.length) return;
+    const box = $('#minhas'), t = document.createElement('label'); t.textContent = L.length > 1 ? 'Lojas compradas neste aparelho' : 'Loja comprada neste aparelho'; box.append(t);
+    L.forEach(({id, pasta}) => {
+      const d = document.createElement('div'), n = document.createElement('b'), s = document.createElement('small'), a = document.createElement('a');
+      d.className = 'loja-l'; n.textContent = pasta.replace(/-/g, ' ').replace(/(^| )(?!(?:d[aeo]s?|e) )\S/g, x => x.toUpperCase()); s.textContent = '/' + pasta + '/'; n.append(s);
+      a.className = 'btn b-zap'; a.href = CRIAR + '#editar=' + id + '.' + ch[id]; a.textContent = 'Ajustar'; d.append(n, a); box.append(d);
+    });
+    box.hidden = false; $('#abrir label').textContent = 'Ou cole o link de outra loja';
+  });
+})();
+</script>
+</body>
+</html>
