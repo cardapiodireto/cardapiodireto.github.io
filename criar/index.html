@@ -44,17 +44,6 @@ nav.topo .c{display:flex;align-items:center;justify-content:space-between;height
 .marca i{width:28px;height:28px;border-radius:8px;background:var(--marca);display:grid;place-items:center}
 .marca i svg{width:16px;height:16px}
 .proto{font-family:Inter;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px;border-radius:99px;margin-left:4px}
-.hero{padding:36px 0 22px}
-.hero .c{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800}
-.hero h1 em{font-style:normal;color:var(--marca)}
-.hero .lead{font-size:clamp(16px,1.9vw,18.5px);color:var(--sub);margin-top:14px;max-width:46ch}
-.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.tres{display:grid;gap:10px}
-.tres div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px -18px rgba(0,0,0,.25)}
-.tres b{font-family:"Bricolage Grotesque";font-size:17px;grid-column:2}
-.tres span{font-size:13.5px;color:var(--sub);grid-column:2}
-.tres .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--suave);grid-row:1/3;grid-column:1}
 .wiz{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start;padding:10px 0 90px;scroll-margin-top:72px}
 .wiz.largo{grid-template-columns:minmax(0,1fr)}
 .wiz.largo .lado{display:none}
@@ -278,7 +267,6 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .produtos{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .hero .c{grid-template-columns:1fr}
   .painel{padding:18px;border-radius:20px}
   .dupla{grid-template-columns:1fr}
   .estilos{grid-template-columns:repeat(2,1fr)}
@@ -288,8 +276,6 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
   .passos button span{display:none}
   .passos button.on span{display:inline}
   .passos button{flex:0 1 auto}.passos button.on{flex:1}
-  .hero{padding:16px 0 4px}.hero h1{font-size:clamp(26px,7.4vw,34px)}.hero .lead{display:none}.hero .lead-cel{display:block;font-size:15px;color:var(--sub);margin-top:8px}.hero .ctas{flex-wrap:nowrap;gap:8px;margin-top:12px}.hero .ctas .btn{flex:1;padding:11px 8px;font-size:13.5px;line-height:1.25}.tres{display:none}
-  .outro-ex{font-size:13px;margin-top:8px}
   .tipos{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tipos label{padding:8px 9px;font-size:13.5px;gap:7px;line-height:1.2}.tipos .e{font-size:18px}
   .navegador iframe{height:600px}
   .marca{font-size:17px}
@@ -298,16 +284,6 @@ footer{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
 /* ---------- camada interativa ---------- */
 @property --giro{syntax:"<angle>";initial-value:0deg;inherits:false}
 @property --loja{syntax:"<color>";initial-value:#e85d04;inherits:true}
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 52% at 16% 36%,color-mix(in srgb,var(--marca) 15%,transparent),transparent 70%),radial-gradient(30% 44% at 84% 26%,rgba(255,183,3,.17),transparent 70%),radial-gradient(26% 40% at 60% 92%,rgba(31,157,85,.08),transparent 70%);animation:nuvem 16s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,rgba(26,26,26,.09) 1px,transparent 0) 0 0/22px 22px;-webkit-mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 75%)}
-@keyframes nuvem{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,4%,0) scale(1.08)}}
-.palavra{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--marca) 22%,transparent) 64%);white-space:nowrap}
-.palavra::after{content:"";display:inline-block;width:.07em;height:.8em;margin-left:.05em;background:var(--marca);vertical-align:-.05em;animation:cursor 1s steps(1) infinite}
-@keyframes cursor{50%{opacity:0}}
-.tres div{transition:transform .2s,box-shadow .2s;animation:sobe .6s cubic-bezier(.2,.8,.2,1) backwards}
-.tres div:nth-child(2){animation-delay:.12s}.tres div:nth-child(3){animation-delay:.24s}
-.tres div:hover{transform:translateY(-3px);box-shadow:0 18px 32px -18px rgba(0,0,0,.35)}
 @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .passos button{transition:background .25s,color .25s}
 .passos button.feito b{font-size:0}
@@ -407,7 +383,7 @@ html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(-
   .medidor .meta{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero::before,.palavra::after,.tres div,.medidor .barra i,.vivo i,.ver-prev .ponto,.lado .cel,.pedido-ia,.painel .passo.on,.digitando,.chama,.cel.pulsa,.zap-card,.lado.aberto>div{animation:none!important}
+  .medidor .barra i,.vivo i,.ver-prev .ponto,.lado .cel,.pedido-ia,.painel .passo.on,.digitando,.chama,.cel.pulsa,.zap-card,.lado.aberto>div{animation:none!important}
   .telas iframe{transition:none}
   html{scroll-behavior:auto}
 }
@@ -415,8 +391,6 @@ html.arrastando [data-acao="arquivo"]{outline:2px dashed color-mix(in srgb,var(-
 .faixa-cupom{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4e6,#ffe9d1);border:1.5px solid #f6b26b;color:#5a2d00;font-size:14.5px;line-height:1.45}
 .faixa-cupom[hidden]{display:none}
 /* conversão 26/12: primeira tela mais leve, exemplo como entrada, etapa 1 curta */
-.lead-cel{display:none}
-.outro-ex{margin-top:12px;font-size:14px;color:var(--sub)}
 .lnk{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 nav.topo [data-acao=recomecar][hidden]{display:none}
 .mais-txt{margin:2px 0 14px;border:1.5px dashed var(--linha);border-radius:14px;padding:11px 14px}
@@ -441,8 +415,6 @@ html:not(.edicao) .tela:has(>#res-cardapio)::after{top:32px;border-radius:0}
 .navegador{position:relative}html:not(.edicao) .navegador::after{top:38px;border-radius:0}
 .logos button,.mini-logos button{position:relative}
 html:not(.edicao) .mini-logos button::after{background-size:92px 60px}html:not(.edicao) .logos button::after{background-size:150px 98px}
-/* começo no celular: a pergunta "o que a sua loja vende?" aparece sem precisar rolar */
-@media (max-width:1020px){html.inicio #passos,html.inicio #medidor,html.inicio header .ctas{display:none}html.inicio .outro-ex{margin-top:8px}}
 /* pagou: a marca some do que foi comprado */
 html.pago-cardapio :is(.telas,.tela:has(>#res-cardapio))::after,html.pago-site .navegador::after,html.pago-logo :is(.logos button,.mini-logos button)::after{display:none!important}
 html:is(.pago-cardapio,.pago-site,.pago-logo) .nota-marca{display:none}
@@ -487,35 +459,79 @@ html.edicao .mais-end{border:0;padding:0}html.edicao .mais-end summary{display:n
 .cupom-box p{margin:6px 0 0;font-size:13.5px}
 .cupom-box p.ok{color:#1f7a3a;font-weight:600}
 .cupom-box p.nao{color:#b42318}
+/* ---------- abertura (26/12): uma loja de verdade na tela e uma pergunta por vez ---------- */
+.ab{display:none}html.inicio .ab{display:block}html.inicio main{display:none}
+.ab-duvida{display:none}html.inicio .ab-duvida{display:inline-flex}html.inicio nav.topo [data-acao=recomecar],html.inicio .aj-bt{display:none}
+.ab{overflow:hidden;overflow:clip}.ab .c{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:calc(100vh - 61px);padding-top:28px;padding-bottom:28px}
+.ab h1{font-size:clamp(34px,4.6vw,56px);font-weight:800;text-wrap:balance}.ab h1 em{font-style:normal;color:var(--marca)}
+.ab-sub{font-size:18px;color:var(--sub);margin-top:14px;max-width:44ch}.ab-sub b{color:var(--ink)}
+.ab-tipos{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-top:22px}.ab-tipos[hidden],.ab-form[hidden],.ab-aviso[hidden]{display:none}
+.ab-tipos button{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:6px 8px;border:1.5px solid var(--linha);border-radius:15px;background:var(--card);font-weight:700;font-size:15px;line-height:1.15;text-align:left;box-shadow:0 6px 16px -12px rgba(0,0,0,.4);transition:transform .1s,border-color .15s}
+.ab-tipos button:active{transform:scale(.96)}.ab-tipos button:hover{border-color:var(--marca)}.ab-tipos button[aria-pressed=true]{border-color:var(--marca);background:color-mix(in srgb,var(--marca) 9%,var(--card))}
+.ab-tipos .e{font-size:20px;line-height:1}.ab-tipos .todos{background:none;border-style:dashed;box-shadow:none;color:var(--sub)}
+.ab-tipos:not(.abertos) .resto{display:none}.ab-tipos.abertos .todos{display:none}
+.ab-form{margin-top:20px;animation:sobe .35s cubic-bezier(.2,.8,.2,1)}
+.ab-esc{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:10px}.ab-esc .lnk{font-size:14px;padding:4px}
+.ab-lin{display:flex;gap:8px}.ab-lin input{flex:1;min-width:0;font-weight:600;font-size:17px;border:2px solid var(--marca);border-radius:15px;padding:13px 14px;background:var(--card);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 12%,transparent)}
+.ab-lin input::placeholder{font-weight:500}.ab-lin input:focus{box-shadow:0 0 0 5px color-mix(in srgb,var(--marca) 24%,transparent)}.ab-lin .btn{flex:none;padding:13px 17px;font-size:16px}
+.ab-form .erro-msg:empty{display:none}.ab-form .erro-msg{margin-top:8px}.ab-preco{font-size:14px;color:var(--sub);margin-top:10px}.ab-preco b{color:var(--ink)}
+.ab-palco{position:relative;isolation:isolate;justify-self:center;width:330px}
+.ab-palco::before{content:"";position:absolute;inset:-4% -24%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--loja) 38%,transparent),transparent);transition:--loja .6s}
+.ab .cel{width:100%;height:min(660px,calc(100vh - 130px));min-height:480px}
+/* a loja aparece um pouco menor do que num celular de verdade, pra caber a capa, o nome e as primeiras fotos */
+.ab .telas iframe{width:121.95%;height:121.95%;transform:scale(.82);transform-origin:0 0}
+.ab-foto{position:absolute;left:0;top:0;width:100%;height:200px;object-fit:cover}
+.ab:not(.minha) .telas::after{display:none!important}.ab .telas::after{top:32px!important}
+.ab-aviso{position:absolute;left:14px;right:14px;bottom:22px;z-index:7;display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:17px;background:#fff;color:#111;box-shadow:0 20px 44px -14px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);font-size:14.5px;line-height:1.25;animation:sobe .45s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.ab-aviso i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--zap);display:grid;place-items:center;font-style:normal;font-size:18px}.ab-aviso b,.ab-aviso small{display:block}.ab-aviso small{color:#666;font-size:12.5px}
+@media (max-width:1020px){
+  html.inicio nav.topo .c{height:52px}
+  .ab .c{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);padding-top:14px;padding-bottom:0;max-width:560px}
+  .ab h1{font-size:clamp(25px,7.5vw,34px)}.ab-sub{font-size:15px;margin-top:7px;line-height:1.4}.ab-tipos{gap:7px;margin-top:12px}.ab-tipos button{min-height:46px;font-size:13.8px;gap:5px;padding:5px 6px}.ab-tipos .e{font-size:18px}
+  .ab-form{margin-top:12px}.ab-esc{margin-bottom:7px}
+  .ab-palco{flex:1;display:flex;justify-self:auto;align-self:center;width:min(360px,100%);min-height:330px}
+  .ab .cel{height:auto;min-height:0;border-radius:36px 36px 0 0;padding:8px 8px 0}.ab .cel::before,.ab .cel::after{display:none}.ab .tela{border-radius:29px 29px 0 0}
+}
+@media (max-width:720px){html.com-barra .aj-bt{left:auto;right:10px}}   /* na loja pronta, o balão não fica em cima da aba Cardápio */
+@media (max-width:374px){.ab-tipos{gap:6px}.ab-tipos button{font-size:13.2px;gap:4px;padding:5px 5px}}
+@media (max-width:350px){.ab-tipos{gap:5px}.ab-tipos button{font-size:12.4px;gap:4px;padding:5px 4px}.ab-tipos .e{font-size:15px}.ab-lin .btn{padding:13px 12px}}
+@media (prefers-reduced-motion:reduce){.ab-form,.ab-aviso{animation:none}}
 .ver-prev.some{display:none!important}
 </style>
-<script>if (location.hash.startsWith('#editar')) document.documentElement.classList.add('edicao');</script>
+<script>
+// antes de desenhar: quem edita vê os ajustes; quem chega sem rascunho adiantado vê a abertura (o irPara confirma depois)
+(h => {
+  if (location.hash.startsWith('#editar')) return h.add('edicao');
+  let r = ''; try { r = localStorage.getItem('cd-criar-v1') || ''; } catch (e) {}
+  if (!/[?&](pedido|manutencao)=/.test(location.search) && !/"maxPasso":[2-5]/.test(r)) h.add('inicio');
+})(document.documentElement.classList);
+</script>
 </head>
 <body>
 <nav class="topo"><div class="c">
   <a class="marca" href="https://cardapiodireto.github.io/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>Cardápio Direto</a>
-  <button class="btn b-sec b-mini so-novo" data-acao="recomecar">Recomeçar</button><button class="btn b-marca b-mini so-ed" data-acao="salvar-loja"><span class="so-gratis">Salvar</span><span class="so-paga">Conferir e publicar</span></button>
+  <button class="btn b-sec b-mini so-novo ab-duvida js-ajuda" type="button">Dúvidas?</button><button class="btn b-sec b-mini so-novo" data-acao="recomecar">Recomeçar</button><button class="btn b-marca b-mini so-ed" data-acao="salvar-loja"><span class="so-gratis">Salvar</span><span class="so-paga">Conferir e publicar</span></button>
 </div></nav>
 
 <header class="ed-topo so-ed"><div class="c"><h1 id="ed-nome">Ajustes da loja</h1><p><span class="so-gratis">Mude preços, itens, horários, fotos e o que mais quiser, e toque em <b>Salvar e atualizar a loja</b>.</span><span class="so-paga">Mude tudo o que quiser e veja ao vivo, sem pagar nada. No fim, a manutenção custa <b>R$ 79 uma vez só</b>, com todas as mudanças juntas.</span> Até lá, a loja continua no ar como está. <a id="ed-ver" href="#" target="_blank" rel="noopener">Ver a loja</a></p></div></header>
-<header class="hero so-novo"><div class="c">
-    <div class="faixa-cupom" id="faixa-cupom" hidden></div>
-  <div>
-    <h1 id="hero-tit">Veja a sua <span class="palavra" id="palavra">loja</span> <em>pronta antes de pagar.</em></h1>
-    <p class="lead">Conte como é a sua loja, mande a logo e as fotos dos produtos, e veja ao vivo o seu cardápio digital, o seu site e a sua logo. Você só paga pelo que escolher, depois de ver tudo pronto.</p>
-    <p class="lead-cel">Escolha o tipo, digite o nome e o seu cardápio aparece. Pagamento único, sem mensalidade.</p>
-    <div class="ctas">
-      <a class="btn b-marca" href="#criar" data-acao="ir-nome">Montar a minha loja</a>
-      <button class="btn b-sec" data-acao="exemplo" data-tipo="auto">Ver como fica a minha loja</button>
-    </div>
-    <p class="outro-ex">Quer só olhar? Veja um <button type="button" class="lnk" data-acao="exemplo" data-tipo="hamburgueria">exemplo de lanchonete</button> ou de <button type="button" class="lnk" data-acao="exemplo" data-tipo="estetica">estética</button></p>
+<div class="c so-novo"><div class="faixa-cupom" id="faixa-cupom" hidden></div></div>
+<section class="ab so-novo" id="ab" aria-label="Comece pela sua loja"><div class="c">
+  <div class="ab-txt">
+    <h1 id="ab-tit">Cardápio com fotos e <em>pedido no WhatsApp.</em></h1>
+    <p class="ab-sub" id="ab-sub">Sem comissão e sem mensalidade. <b>Toque no que você vende</b> e veja como fica.</p>
+    <div class="ab-tipos" id="ab-tipos" role="group" aria-label="O que você vende?"></div>
+    <form class="ab-form" id="ab-form" hidden>
+      <div class="ab-esc"><span id="ab-tipo"></span><button type="button" class="lnk" data-acao="ab-trocar">trocar</button></div>
+      <div class="ab-lin"><input type="text" id="ab-nome" data-k="nome" maxlength="60" autocomplete="organization" enterkeyhint="go" placeholder="Nome da loja" aria-label="Qual é o nome da sua loja?"><button class="btn b-zap">Ver pronta</button></div>
+      <p class="erro-msg" id="ab-erro" role="alert"></p>
+      <p class="ab-preco">Ver é de graça. Se gostar, <b id="ab-valor"></b>. <button type="button" class="lnk" data-acao="exemplo" data-tipo="auto">Ver um exemplo antes</button></p>
+    </form>
   </div>
-  <div class="tres">
-    <div><span class="ic">📱</span><b>Cardápio digital</b><span>Link e QR code. O pedido chega no seu WhatsApp.</span></div>
-    <div><span class="ic">🌐</span><b>Site da loja</b><span>Com a sua marca, fotos, horários e endereço.</span></div>
-    <div><span class="ic">✏️</span><b>Logo</b><span>Opções na hora, com as cores da sua loja.</span></div>
+  <div class="ab-palco" id="ab-palco">
+    <div class="cel"><div class="tela"><div class="telas"><img class="ab-foto" id="ab-foto" src="../img/ex/capa-hamburgueria.webp" alt="" fetchpriority="high" width="640" height="200"><iframe id="ab-a" title="Loja de exemplo funcionando" tabindex="-1" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe><iframe id="ab-b" title="Loja de exemplo funcionando" tabindex="-1" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe></div></div></div>
+    <div class="ab-aviso" id="ab-aviso" role="status" hidden><i aria-hidden="true">🛎️</i><div><b>Novo pedido no WhatsApp</b><small>exemplo · 2x Clássico · R$ 59,80</small></div></div>
   </div>
-</div></header>
+</div></section>
 
 <main class="c">
 <div class="wiz" id="criar">
@@ -1430,6 +1446,8 @@ async function renderOg() {
 
 /* ---------- telas ---------- */
 function renderFixos() {
+  $('#ab-valor').textContent = `${brl(CFG.precos.cardapio)} uma vez só`;
+  $('#ab-tipos').innerHTML = [...AB_ORDEM, ...Object.keys(TIPOS).filter(k => !AB_ORDEM.includes(k))].map((k, i) => `<button type="button" data-acao="ab-tipo" data-t="${k}" aria-pressed="false"${i < 5 ? '' : ' class="resto"'}><span class="e" aria-hidden="true">${TIPOS[k].e}</span>${AB_NOMES[k] || TIPOS[k].n}</button>`).join('') + '<button type="button" class="todos" data-acao="ab-todos">+ Ver todos</button>';
   $('#tipos').innerHTML = Object.entries(TIPOS).map(([k, t]) => `<label><input type="radio" name="tipo" value="${k}" data-k="tipo"><span class="e">${t.e}</span>${t.n}</label>`).join('');
   $('#pags').innerHTML = PAGS.map(p => `<label><input type="checkbox" data-pg="${p}">${p}</label>`).join('');
   $('#estilos').innerHTML = Object.entries(ESTILOS).map(([k, e]) => `<label><input type="radio" name="estilo" value="${k}" data-k="estilo"><span class="aa" style="font-family:${e.f.replace(/"/g, "'")};font-weight:${e.w}">Aa</span><small>${e.n}</small></label>`).join('');
@@ -1583,7 +1601,8 @@ function irPara(n, rolar = true) {
   $$('.passo').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
   $$('#passos button').forEach(b => { const k = +b.dataset.n; b.classList.toggle('on', k === n); b.classList.toggle('feito', k < n && k <= S.maxPasso); });
   $('#criar').classList.toggle('largo', n === 5);
-  document.documentElement.classList.toggle('inicio', !ED && n === 1 && S.maxPasso < 2);   // primeira visita: só a pergunta na tela, sem etapas nem porcentagem
+  const ini = !ED && n === 1 && S.maxPasso < 2;   // primeira visita: a abertura, com a loja na tela, sem etapas nem porcentagem
+  document.documentElement.classList.toggle('inicio', ini); abertura(ini);
   $$('.erro-msg').forEach(e => e.textContent = '');
   if (n === 5) renderResultado();
   else { const a = alvoDaEtapa(n); focar(a, false); focarJa(a); }
@@ -1593,7 +1612,7 @@ function irPara(n, rolar = true) {
   const av = $('#aviso-ex'); if (av) av.hidden = !(n === 5 && soOlhando());
   document.documentElement.classList.toggle('com-barra', n === 5 && !ED);
   if (n === 5 && obsPagar) { const t = $('#total'); obsPagar.unobserve(t); requestAnimationFrame(() => obsPagar.observe(t)); }   // o botão só passa a existir na tela agora
-  if (rolar) $('#criar').scrollIntoView({behavior:'smooth', block:'start'});
+  if (rolar) { if (ini) scrollTo({top:0, behavior:'instant'}); else $('#criar').scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 function validar(n, semZap) {
   if (n >= 1 && (!(S.nome || '').trim() || !S.tipo)) return [1, !S.tipo ? 'Escolha o que a loja faz.' : 'Coloque o nome da loja.'];
@@ -1672,6 +1691,44 @@ let tPrev, rodando = false, prevModo = 'cardapio';
 // Duas telas: a nova carrega escondida, volta pra mesma rolagem e só então aparece (sem piscar e sem voltar ao topo).
 const PV = {f:[$('#cel-frame'), $('#cel-frame-b')], i:0, y:0, alvo:'', brilho:false, espera:null, mostrar:null, testou:false};
 const telaVisivel = () => PV.f[PV.i];
+/* ---------- abertura: a loja de verdade dentro do celular, desde o primeiro segundo ----------
+   Usa a mesma prévia do resto da página (PV), só que em outro celular. Vale enquanto a pessoa não passou da etapa 1. */
+const AB = {on:false, trocando:false, f:[$('#ab-a'), $('#ab-b')], lado:PV.f, tocou:false};
+const AB_NOMES = {hamburgueria:'Hambúrguer', acai:'Açaí', marmitaria:'Marmita', doceria:'Doces', sobrancelhas:'Cílios', salao:'Salão', manicure:'Unhas', loja:'Outros'};
+// os nomes compridos ficam na primeira coluna, pra caber tudo no celular pequeno; tipo novo entra no fim sozinho
+const AB_ORDEM = ['hamburgueria', 'pizzaria', 'acai', 'barbearia', 'estetica', 'doceria', 'lanchonete', 'japones', 'salao', 'restaurante', 'marmitaria', 'manicure', 'sobrancelhas', 'loja'];
+function pintarAbertura() {
+  const nome = !!S.tipo && !AB.trocando, q = TIPOS[S.tipo];
+  $('#ab-tipos').hidden = nome; $('#ab-form').hidden = !nome;
+  $('#ab-tit').innerHTML = nome ? 'Agora com o <em>nome da sua loja.</em>' : 'Cardápio com fotos e <em>pedido no WhatsApp.</em>';
+  $('#ab-sub').innerHTML = nome ? 'Veja tudo pronto: cardápio, site e logo.' : 'Sem comissão e sem mensalidade. <b>Toque no que você vende</b> e veja como fica.';
+  if (q) $('#ab-tipo').textContent = q.e + ' ' + q.n;
+  $$('#ab-tipos [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.tipo));
+  $('#ab').classList.toggle('minha', !!S.nome.trim());   // com o nome da pessoa, a marca d'água da prévia aparece
+  if (nome) $('#ab-aviso').hidden = true;
+}
+function abertura(on) {
+  if (on !== AB.on) {
+    AB.on = on; AB.trocando = false; clearTimeout(tPrev);
+    if (PV.espera) PV.espera.onload = null;
+    PV.f = on ? AB.f : AB.lado; PV.f.forEach((f, i) => { f.classList.toggle('vis', !on && i === 0); }); PV.i = 0; PV.y = 0; PV.espera = null;
+    if (on) prevModo = 'cardapio';
+    $$('#prev-abas button').forEach(b => b.classList.toggle('on', b.dataset.m === prevModo));
+    atualizar(true);
+  }
+  if (on) pintarAbertura();
+}
+// o que aparece no celular da abertura: uma loja de exemplo e, depois do toque, a loja do tipo escolhido
+function dadosAbertura() {
+  let d;
+  if (S.tipo) d = paraCardapio();
+  else d = dadosCardapio(sanear({tipo:'hamburgueria', nome:'Brasa & Pão', slogan:'Hambúrguer artesanal na brasa'}), '', {rascunho:true, fotosEx:CFG.base});
+  d.faixaTitulo = S.tipo ? 'Itens de exemplo.' : 'Loja de exemplo.';
+  d.faixa = S.tipo ? 'Você troca pelos seus.' : 'Toque num item e veja o pedido.';
+  return d;
+}
+// mexeu na loja da abertura: conta uma vez e tira o aviso da frente
+const medirToque = () => { if (!AB.on) return; AB.tocou = true; $('#ab-aviso').hidden = true; medir('exemplo'); };
 function trocarPrevia(html) {
   const nova = PV.f[1 - PV.i], velha = PV.f[PV.i], alvo = PV.alvo, brilho = PV.brilho;
   PV.alvo = ''; PV.brilho = false;
@@ -1716,11 +1773,6 @@ function mostrarPedido(txt, zapLoja, palco) {
   clearTimeout(mostrarPedido.t); mostrarPedido.t = setTimeout(fecha, 14000);
   PV.testou = true; enfeitarPrev(); medir('pedido-teste');
 }
-// escolheu o tipo: leva até o nome, que é a única coisa que falta pra ver a loja pronta
-function vaiProNome() {
-  const n = $('[data-k="nome"]'); if (ED || !n || S.nome.trim() || !matchMedia('(max-width:1020px)').matches) return;
-  setTimeout(() => { n.closest('.campo').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); }, 120);
-}
 function pulsoPrev() {
   [$('#vivo'), $('#cel-prev')].forEach(x => { x.classList.remove('pulsa'); void x.offsetWidth; x.classList.add('pulsa'); });
   clearTimeout(pulsoPrev.t); pulsoPrev.t = setTimeout(() => $('#vivo').classList.remove('pulsa'), 700);
@@ -1734,9 +1786,10 @@ async function atualizar(ja) {
     if (rodando) { atualizar(); return; }
     rodando = true;
     try {
-      const mudou = await gerarLogos();
+      const mudou = AB.on && !S.tipo ? false : await gerarLogos();   // a abertura não espera a logo pra mostrar a primeira loja
       if (mudou) renderLogos();
-      trocarPrevia(prevModo === 'site' ? montarSite() : montarCardapio(paraCardapio()));
+      trocarPrevia(prevModo === 'site' ? montarSite() : montarCardapio(AB.on ? dadosAbertura() : paraCardapio()));
+      $('#ab').style.setProperty('--loja', corAtual());
       $('#prev-c').textContent = ehServico() ? 'Serviços' : 'Cardápio';
       $('#lado').style.setProperty('--loja', corAtual());
       enfeitarPrev();
@@ -1759,8 +1812,10 @@ document.addEventListener('input', e => {
       if (!S.cor) renderCores();
       $('#bloco-entrega').hidden = ehServico();
       renderItens();
-      vaiProNome(); medir('tipo'); capaPronta();
+      medir('tipo'); capaPronta();
     }
+    if (ds.k === 'nome') $$('[data-k="nome"]').forEach(x => { if (x !== el) x.value = S.nome; });
+    if (AB.on) pintarAbertura();
     if (['tipo', 'nome', 'bairro', 'cidade', 'retirada'].includes(ds.k)) textosAuto();
     if (ds.k === 'whatsapp' && zap(S.whatsapp)) medir('zap');
   } else if (ds.h) {
@@ -1866,13 +1921,14 @@ function exemploItens() {
   return (EXEMPLOS[S.tipo] || EXEMPLOS.hamburgueria).map(([nome, emoji, its]) => ({nome, emoji, itens:its.map(([n, d, p]) => ({nome:n, preco:String(p).replace('.', ','), desc:d || '', img:''}))}));
 }
 function exemplo(t) {
-  if (t === 'auto') t = S.tipo && grupo() === 'servico' ? 'estetica' : 'hamburgueria';   // o exemplo mais perto do tipo já escolhido
+  if (t === 'auto') t = S.tipo || 'hamburgueria';   // o exemplo do tipo já escolhido
   const E = {
     hamburgueria: {nome:'Brasa & Pão', slogan:'Hambúrguer artesanal na brasa', endereco:'Rua de Exemplo, 123', bairro:'Centro', instagram:'brasaepao', estilo:'forte'},
     estetica: {nome:'Bella Pele Estética', slogan:'Cuidado de verdade, do jeito que você merece', endereco:'Rua de Exemplo, 789', bairro:'Jardim Botânico', instagram:'bellapele', estilo:'elegante'}
-  }[t];
+  }[t] || {nome:{pizzaria:'Forno da Vila', acai:'Açaí da Praça', lanchonete:'Lanchonete da Praça', marmitaria:'Marmita da Casa', japones:'Sushi da Vila', doceria:'Doces da Praça', restaurante:'Restaurante da Vila', sobrancelhas:'Estúdio do Olhar', salao:'Salão da Praça', barbearia:'Barbearia Central', manicure:'Esmalteria da Vila'}[t] || 'Loja da Praça', endereco:'Rua de Exemplo, 123', bairro:'Centro'};
+  mexeu = false;   // está só olhando de novo
   S = Object.assign(novo(), E, {tipo:t, whatsapp:'', exemplo:true}); marcarCupomTeste();
-  S.horarios = horasPadrao(grupo()); S.cats = exemploItens(); S.descricao = descSugerida();
+  S.horarios = horasPadrao(grupo()); S.cats = exemploItens(); S.descricao = descSugerida(); if (!S.slogan) textosAuto();
   chaveLogos = ''; salvar(); preencher(); atualizar(true);
   setTimeout(() => tentar(5), 120);
 }
@@ -1907,11 +1963,17 @@ document.addEventListener('click', e => {
     case 'sair-exemplo': {   // troca o exemplo pela loja da pessoa, mantendo o tipo
       const t = S.tipo; S = novo(); S.tipo = t; S.horarios = horasPadrao(grupo()); textosAuto(); marcarCupomTeste();
       chaveLogos = ''; salvar(); preencher(); irPara(1); atualizar(true); marcarRascunho(); capaPronta();
-      setTimeout(() => { const f = $('#f-nome'); f.scrollIntoView({block:'center'}); f.focus({preventScroll:true}); }, 450);
+      setTimeout(() => $('#ab-nome').focus({preventScroll:true}), 250);
       break;
     }
     case 'ir-pagar': { const fl = $('#falta'); if (!fl.hidden && !fl.classList.contains('tudo')) { fl.scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); fl.classList.remove('chama'); void fl.offsetWidth; fl.classList.add('chama'); break; } $('#total').scrollIntoView({behavior:calmo ? 'auto' : 'smooth', block:'center'}); const bt = $('#bt-pagar'); setTimeout(() => { bt.classList.remove('chama'); void bt.offsetWidth; bt.classList.add('chama'); }, 500); break; }
-    case 'ir-nome': e.preventDefault(); { const f = $('#f-nome'); $('#criar').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => f.focus({preventScroll:true}), 350); } break;
+    case 'ab-todos': $('#ab-tipos').classList.add('abertos'); { const p = $('#ab-tipos .resto'); if (p) p.focus({preventScroll:true}); } break;
+    case 'ab-trocar': AB.trocando = true; $('#ab-tipos').classList.add('abertos'); pintarAbertura(); break;
+    case 'ab-tipo': {   // o mesmo caminho da etapa 1: marca a opção e avisa a página
+      const r = $(`#tipos input[value="${b.dataset.t}"]`); AB.trocando = false; r.checked = true; r.dispatchEvent(new Event('input', {bubbles:true})); atualizar(true);
+      scrollTo({top:0, behavior:'instant'}); if (matchMedia('(min-width:1021px)').matches) $('#ab-nome').focus({preventScroll:true});
+      break;
+    }
     case 'aba': mostrarAba(b.dataset.aba); break;
     case 'tam-site': $$('[data-acao="tam-site"]').forEach(x => x.classList.toggle('on', x === b)); $('#navegador').classList.toggle('cel-modo', b.dataset.t === 'cel'); break;
     case 'leva': S.leva[b.dataset.prod] = !S.leva[b.dataset.prod]; salvar(); renderProdutos(); renderFalta(); break;
@@ -1941,11 +2003,11 @@ function mostrarAba(k) {
 window.addEventListener('message', e => {
   const m = e.data, src = e.source, daPrevia = PV.f.some(f => f.contentWindow === src), doResultado = src === $('#res-cardapio').contentWindow;
   if (m && typeof m === 'object') {
-    if (m.cd === 'y' && src === telaVisivel().contentWindow && Number.isFinite(m.y)) PV.y = Math.max(0, Math.min(m.y, 1e6));
+    if (m.cd === 'y' && src === telaVisivel().contentWindow && Number.isFinite(m.y)) { PV.y = Math.max(0, Math.min(m.y, 1e6)); if (PV.y > 30) medirToque(); }
     else if (m.cd === 'rolado' && PV.espera && src === PV.espera.contentWindow) PV.mostrar();
     else if (m.cd === 'pedido' && typeof m.texto === 'string' && (daPrevia || doResultado)) {
       try { src.postMessage({cd:'pedido-ok'}, '*'); } catch (er) {}
-      mostrarPedido(m.texto, String(m.zap || ''), doResultado ? $('#palco-res') : $('#palco-prev'));
+      medirToque(); mostrarPedido(m.texto, String(m.zap || ''), doResultado ? $('#palco-res') : AB.on ? $('#ab-palco') : $('#palco-prev'));
     }
     return;
   }
@@ -2268,21 +2330,6 @@ function esperarVersao(v) {
   passo();
 }
 
-function girarPalavra() {
-  const el = $('#palavra'), h1 = $('#hero-tit'); if (!el || !h1 || calmo) return;
-  const P = ['loja', 'hamburgueria', 'pizzaria', 'esmalteria', 'barbearia', 'lanchonete', 'marmitaria', 'doceria'];
-  const reservar = () => { const a = el.textContent; h1.style.minHeight = ''; el.textContent = 'hamburgueria'; h1.style.minHeight = h1.offsetHeight + 'px'; el.textContent = a; };
-  reservar(); addEventListener('resize', () => { clearTimeout(reservar.t); reservar.t = setTimeout(reservar, 200); });
-  let i = 0, j = P[0].length, apagando = false;
-  const tick = () => {
-    if (document.hidden) return setTimeout(tick, 1000);
-    if (!apagando && j === P[i].length) { apagando = true; return setTimeout(tick, 1900); }
-    if (apagando && j === 0) { apagando = false; i = (i + 1) % P.length; return setTimeout(tick, 250); }
-    j += apagando ? -1 : 1; el.textContent = P[i].slice(0, j) || '\u200b';
-    setTimeout(tick, apagando ? 40 : 80);
-  };
-  setTimeout(tick, 1800);
-}
 function placeholderIA() {
   const el = $('#f-ia'); if (!el || calmo) return;
   const X = ['Ex.: Quero um site escuro e chique. Destaque o X-Bacon e o açaí de 500 ml.', 'Ex.: Conte que atendemos desde 2015 e que tudo é feito na hora.', 'Ex.: Use um tom leve e divertido e destaque o combo da casa.', 'Ex.: Destaque o design de sobrancelhas e conte que atendo com hora marcada.'];
@@ -2316,10 +2363,21 @@ if (ED) {
   } else ini = null;
   preencher(); irPara(S.passo || 1, false); atualizar(true); capaPronta();
   medir('criar');
-  if (ini) { medir('tipo'); if (S.nome) { medir('comecou'); setTimeout(() => tentar(5), 250); } else setTimeout(() => $('[data-acao="ir-nome"]').click(), 250); }
-  $('#criar').addEventListener('input', () => { mexeu = true; if (S.exemplo) { S.exemplo = false; $('#aviso-ex').hidden = true; if (S.passo === 5) renderProdutos(); } medir('comecou'); }, {once:true});
+  if (ini) { medir('tipo'); if (S.nome) { medir('comecou'); setTimeout(() => tentar(5), 250); } }
+  const tocou = () => { if (mexeu) return; mexeu = true; if (S.exemplo) { S.exemplo = false; $('#aviso-ex').hidden = true; if (S.passo === 5) renderProdutos(); } medir('comecou'); };
+  $('#criar').addEventListener('input', tocou); $('#ab').addEventListener('input', tocou);
+  $('#ab-form').addEventListener('submit', e => {
+    e.preventDefault(); const f = $('#ab-nome');
+    if (!S.nome.trim()) { $('#ab-erro').textContent = 'Escreva o nome da loja pra ver ela pronta.'; f.focus(); return; }
+    f.blur(); tentar(5);
+  });
+  addEventListener('blur', () => setTimeout(() => { if (AB.f.includes(document.activeElement)) medirToque(); }, 0));   // tocou dentro da loja da abertura
+  // enquanto a pessoa olha, chega um pedido: é isso que o produto faz
+  setTimeout(() => { if (!AB.on || AB.tocou || S.tipo) return; const a = $('#ab-aviso'); a.hidden = false; setTimeout(() => { a.hidden = true; }, 5500); }, 2400);
+  // ficou 5 segundos com a página na frente: separa quem leu de quem abriu sem querer
+  let seg = 0; const tFicou = setInterval(() => { if (!document.hidden && ++seg === 5) { clearInterval(tFicou); medir('ficou'); } }, 1000);
   modoPagamento();
-  girarPalavra(); placeholderIA();
+  placeholderIA();
   let cupomIni = new URLSearchParams(location.search).get('cupom') || '';
   if (!cupomIni) try { cupomIni = localStorage.getItem('cd-cupom') || ''; } catch (e) {}
   if (cupomIni) aplicarCupom(cupomIni, false);
